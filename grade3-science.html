@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 3 Science</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2E7D6B; --on-brand:#FFFFFF;
+    --q1:#2E7D6B; --q2:#A9761F; --q3:#BC5A38; --q4:#46579E;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#6FC0AC; --on-brand:#0C2520;
+      --q1:#6FC0AC; --q2:#D6A94F; --q3:#E38A65; --q4:#8C9AD8;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#6FC0AC; --on-brand:#0C2520;
+    --q1:#6FC0AC; --q2:#D6A94F; --q3:#E38A65; --q4:#8C9AD8;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch;}
+  .mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+  .mast .meta b{color:var(--ink-soft); font-weight:500;}
+
+  .note{display:flex; align-items:flex-start; gap:.6rem; background:color-mix(in srgb,var(--q2) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--q2) 35%,transparent); border-radius:12px; padding:.8rem 1.1rem; margin-bottom:1.6rem; font-size:.88rem; color:var(--ink-soft); line-height:1.55;}
+  .note .lbl{color:var(--q2); font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; flex:none;}
+  .note ul{margin:.4rem 0 0; padding-left:1.1rem;}
+  .note li{margin-bottom:.2rem;}
+  .note li b{color:var(--ink);}
+
+  section{margin-bottom:2.6rem;}
+  .shead{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.1rem; padding-bottom:.6rem; border-bottom:1px solid var(--line);}
+  .shead h2{font-size:1.6rem;}
+  .shead .cap{color:var(--ink-soft); font-size:.9rem; max-width:58ch;}
+  .count{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+
+  .qcard{border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:1.1rem;}
+  .qcard .qhead{background:color-mix(in srgb,var(--qc) 11%,var(--surface)); border-bottom:1px solid color-mix(in srgb,var(--qc) 28%,var(--line)); padding:.9rem 1.2rem;}
+  .qcard .qn{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qcard .qt{font-family:"Fraunces",serif; font-size:1.3rem; margin-top:.2rem;}
+  .qcard .qd{font-size:.88rem; color:var(--ink-soft); margin-top:.35rem; max-width:80ch;}
+  .qcard .qbody{padding:1rem 1.2rem 1.15rem; background:var(--surface-2);}
+  .blk{margin-bottom:1rem;} .blk:last-child{margin-bottom:0;}
+  .blk h4{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.5rem;}
+
+  .lrow{display:flex; gap:.8rem; padding:.55rem 0; border-bottom:1px solid var(--line-soft);}
+  .lrow:last-child{border-bottom:none;}
+  .lrow .lk{flex:none; width:2.5rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--qc); font-weight:500; padding-top:.1rem;}
+  .lrow .lx{flex:1; min-width:0;}
+  .lrow .lt{font-size:.94rem; font-weight:500;}
+  .lrow .lq{font-size:.85rem; color:var(--ink-soft); font-style:italic; margin-top:.1rem;}
+  .lrow .ld{font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--ink-faint); margin-top:.15rem;}
+
+  .std{display:flex; gap:.7rem; padding:.4rem 0; border-bottom:1px solid var(--line-soft); font-size:.84rem;}
+  .std:last-child{border-bottom:none;}
+  .std .sc{flex:none; width:5.4rem; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--qc); font-weight:500;}
+  .std .sd{color:var(--ink-soft); line-height:1.5;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:.3rem;}
+  .chip{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:.2rem .5rem; border-radius:6px; background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);}
+
+  .vocab{font-size:.84rem; line-height:1.6;}
+  .vocab b{color:var(--ink); font-weight:500;}
+  .vocab span{color:var(--ink-soft);}
+
+
+  .eq{margin:0; padding-left:1.1rem; font-size:.88rem; color:var(--ink-soft); line-height:1.6;}
+  .eq li{margin-bottom:.2rem;}
+  .eq li b{color:var(--ink); font-weight:500;}
+  .objrow{border:1px solid var(--line); border-radius:10px; padding:.6rem .8rem; margin-bottom:.6rem; background:var(--surface);}
+  .objhead{font-size:.92rem; font-weight:600; color:var(--qc); margin-bottom:.4rem;}
+  .objcols{display:grid; grid-template-columns:1fr 1fr; gap:.3rem 1.2rem;}
+  .ol{font-family:"IBM Plex Mono",monospace; font-size:9.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); display:block; margin-bottom:.2rem;}
+  .objcols ul{margin:0; padding-left:1rem; font-size:.82rem; color:var(--ink-soft); line-height:1.55;}
+  .objcols ul li{margin-bottom:.18rem;}
+  .objcols ul li b{color:var(--ink); font-weight:500;}
+  @media (max-width:760px){ .objcols{grid-template-columns:1fr;} }
+  .folder{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2rem; box-shadow:var(--shadow);}
+  .folder h3{font-size:1.05rem; margin-bottom:.6rem;}
+  .fl{display:flex; flex-direction:column;}
+  .fl a{display:flex; align-items:baseline; gap:.5rem; padding:.55rem .2rem; border-bottom:1px solid var(--line-soft); font-size:.9rem;}
+  .fl a:last-child{border-bottom:none;}
+  .fl a .arw{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:11px;}
+
+  .foot{border-top:1px solid var(--line); margin-top:1.6rem; padding-top:1.3rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+
+  @media (max-width:700px){ .lrow{flex-direction:column; gap:.2rem;} .std{flex-direction:column; gap:.1rem;} }
+  @media (prefers-reduced-motion:no-preference){
+    .mast{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  }
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+<style>
+  /* Grade 3 additions (not on the Grade 4 page) */
+  .g3note{font-size:.84rem;color:var(--ink-soft);line-height:1.55;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--q3);border-radius:10px;padding:.75rem .95rem;margin:.9rem 0 1.2rem;}
+  .g3note b{color:var(--ink);font-weight:600;}
+  .g3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;}
+  .g3grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .g3chips{display:flex;flex-wrap:wrap;gap:4px 6px;margin:.35rem 0 .2rem;}
+  .g3chips span,.g3chips a{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);background:var(--surface-2);text-decoration:none;}
+  .g3chips a{color:var(--brand,var(--q1));}
+  .g3list{margin:.3rem 0 .5rem;padding-left:1.1rem;font-size:.86rem;color:var(--ink-soft);line-height:1.5;}
+  .g3h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:.7rem 0 .2rem;}
+  .g3wk{width:100%;border-collapse:collapse;font-size:.86rem;}
+  .g3wk th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);}
+  .g3wk td{padding:.55rem .5rem;border-bottom:1px solid var(--line-soft,var(--line));vertical-align:top;color:var(--ink-soft);line-height:1.45;}
+  .g3wk td b{color:var(--ink);font-weight:600;}
+  .g3wk .dt{white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink);}
+  .g3wk .ts{display:inline-block;margin:.15rem .25rem 0 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--q2) 14%,transparent);color:var(--ink);}
+  .g3scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  @media (max-width:760px){.g3grid,.g3grid.two{grid-template-columns:1fr;} .g3wk{font-size:.82rem;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 3 Science across all four quarters, read from the district's Scope and Sequence documents.</h2>
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Bridgeport Public Schools · Science</div>
+    <h1>Grade 3 Science</h1>
+    <p class="sub">Four quarters, four units: playground forces, life cycles for survival, surviving in changing environments, weather impacts. Lessons, day counts, NGSS codes and vocabulary come straight from the district&rsquo;s Grade 3 Scope &amp; Sequence.</p>
+    <div class="meta">
+      <span><b>Quarters</b> 4</span>
+      <span><b>Core text</b> Science Tech Book (Discovery Education)</span>
+      <span><b>Source</b> K&ndash;6 Science Curriculum, SY 2025&ndash;2026</span>
+    </div>
+  </header>
+  <div class="note">
+    <span class="lbl">Read first</span>
+    <div>
+      The Grade 3 science files used here come from the district&rsquo;s <b>SY 2025&ndash;2026</b> science folder (the Quarter 4 pacing calendar is labeled 2024&ndash;25). Treat any dates inside them as an older calendar; the units, lessons and standards are the plan. Each quarter links its Scope &amp; Sequence, Unit Plan and, where there is one, its pacing calendar. There is no Quarter 1 pacing calendar in the folder.
+    </div>
+  </div>
+
+  <section id="q1">
+    <div class="shead">
+      <div><h2>Quarter 1 &mdash; Playground Forces</h2><span class="cap">Students will conduct and investigate the motion of objects based on the amount of force applied to them.</span></div>
+      <span class="count">3 lessons &middot; up to 49 days</span>
+    </div>
+    <div class="qcard" style="--qc:var(--q1);">
+      <div class="qhead">
+        <div class="qn">Science Tech Book &middot; Quarter 1</div>
+        <div class="qt">Playground Forces</div>
+        <div class="qd">Students will conduct and investigate the motion of objects based on the amount of force applied to them. They will learn the difference between balanced vs. unbalanced forces and provide evidence of the effects of both. Students will learn the cause and effect of electric and magnetic forces that can cause objects to attract and repel each other.</div>
+      </div>
+      <div class="qbody">
+        <div class="blk"><h4>Lessons</h4><div class="lrow"><div class="lk">1.1</div><div class="lx"><div class="lt">Moving Objects</div><div class="ld">16–18 days</div></div></div><div class="lrow"><div class="lk">1.2</div><div class="lx"><div class="lt">Static Forces</div><div class="ld">12–14 days</div></div></div><div class="lrow"><div class="lk">1.3</div><div class="lx"><div class="lt">Magnetic Force</div><div class="ld">15–17 days</div></div></div></div>
+        <div class="blk"><h4>NGSS standards</h4><div class="std"><span class="sc">3-PS2-1</span><span class="sd">Plan and investigate the effects of balanced and unbalanced forces on the motion of an object.</span></div><div class="std"><span class="sc">3-PS2-2</span><span class="sd">Make observations and/or measurements of an object’s motion to provide evidence that a pattern can be used to predict future motion.</span></div><div class="std"><span class="sc">3-PS2-3</span><span class="sd">Ask questions to determine cause and effect relationships of electric or magnetic interactions between two objects not in contact with each other.</span></div><div class="std"><span class="sc">3-PS2-4</span><span class="sd">Define a simple design problem that can be solved by applying scientific ideas about magnets.</span></div></div>
+        <div class="blk"><h4>Assessment</h4><div class="vocab"><b>District quarterly</b> <span>&mdash; Science Quarterly Assessment, <b>Nov 9 – 13</b> (one-week district window, Grades 3&ndash;12).</span></div><div class="vocab" style="margin-top:.3rem;"><b>Summative</b> <span>&mdash; Performance-Based Assessment: 3-PS2-3, 3-PS2-4 discoveryeducation.com) · Performance-Based Assessment: 3-PS2-3, 3-PS2-4 (Spanish Version) (discoveryeducation.com)</span></div><div class="vocab" style="margin-top:.3rem;"><b>Formative</b> <span>&mdash; Interactive Labs: · Gravity | Discovery Education · Changing Direction | Discovery Education Activity 18 · About Force | Discovery Education Activity 13 · Changing the Speed of Motion | Discovery Education · Pulling Your Weight | Discovery Education · Static Electricity | Discovery Education · What do you already know about Moving Objects? Balanced vs. Unbalanced Student Edition Pages 13-15 | Discovery Education Activity 4 · Balanced Forces Student Edition Page 21 | Discovery Education Activity 8 · Force and Motion Student Edition Page 37 | Discovery Education Activity 16</span></div></div>
+        <div class="blk"><h4>Vocabulary by week</h4><div class="vocab" style="margin-top:.25rem;"><b>Week 1</b> <span>&mdash; Spanish cognates: fuerza, gravedad, force, push, pull</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 2</b> <span>&mdash; Gravity, motion</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 3</b> <span>&mdash; Work, pendulum, attract, friction, interact, lightning</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 4</b> <span>&mdash; Negative charge, positive charge, neutral, repel</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 5</b> <span>&mdash; Stored energy, static electricity, Spanish cognates: atraer, interactuar, neutro</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 6</b> <span>&mdash; Spanish cognates: atraer, electroiman, magnetico, palo</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 7</b> <span>&mdash; Contact, magnetic field, pole</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 8</b> <span>&mdash; Repel, electromagnet, magnetic</span></div></div>
+        <div class="blk"><h4>District files</h4><div class="vocab"><a href="https://drive.google.com/file/d/1l-b3j4nHs68z2rRSyZl_GAWU2FT7AoO1/view" target="_blank" rel="noopener">Scope &amp; Sequence</a> · <a href="https://drive.google.com/file/d/1Vnfc8LTtFE6EBXmSORT9x9Hz4t_vIuxD/view" target="_blank" rel="noopener">Unit Plan</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="q2">
+    <div class="shead">
+      <div><h2>Quarter 2 &mdash; Life Cycles for Survival</h2><span class="cap">In this unit, Life Cycles for Survival, students will explore the many ways in which organisms grow and change throughout their life cycles and how organisms depend on each other for survival.</span></div>
+      <span class="count">3 lessons &middot; up to 42 days</span>
+    </div>
+    <div class="qcard" style="--qc:var(--q2);">
+      <div class="qhead">
+        <div class="qn">Science Tech Book &middot; Quarter 2</div>
+        <div class="qt">Life Cycles for Survival</div>
+        <div class="qd">In this unit, Life Cycles for Survival, students will explore the many ways in which organisms grow and change throughout their life cycles and how organisms depend on each other for survival. Students will examine how plants and animals change and grow throughout their life cycle. In addition, students will look for patterns in how traits are passed won from parents to offspring and determine how those traits help organisms survive. Finally, students will examine how organisms can cooperate and help each other survive.</div>
+      </div>
+      <div class="qbody">
+        <div class="blk"><h4>Lessons</h4><div class="lrow"><div class="lk">2.1</div><div class="lx"><div class="lt">Life Cycles</div><div class="ld">&ldquo;How are life cycles of various organisms the same and different?&rdquo; · 14 days</div></div></div><div class="lrow"><div class="lk">2.2</div><div class="lx"><div class="lt">Inherited Traits</div><div class="ld">&ldquo;How do the traits offspring inherit help them survive?&rdquo; · 15 days</div></div></div><div class="lrow"><div class="lk">2.3</div><div class="lx"><div class="lt">Working in Groups</div><div class="ld">&ldquo;Why do some animals form groups?&rdquo; · 13 days</div></div></div></div>
+        <div class="blk"><h4>NGSS standards</h4><div class="std"><span class="sc">3-LS1-1</span><span class="sd">Develop models to describe that organisms have unique and diverse life cycles, but all have in common birth, growth, reproduction, and death.</span></div><div class="std"><span class="sc">3-LS3-1</span><span class="sd">Analyze and interpret data to provide evidence that plants and animals have traits inherited from parents and that variation of these traits exists in a group of similar organisms.</span></div><div class="std"><span class="sc">3-LS4-2</span><span class="sd">Use evidence to construct an explanation for how the variations in characteristics among individuals of the same species may provide advantages in surviving, finding mates, and reproducing.</span></div><div class="std"><span class="sc">3-LS2-1</span><span class="sd">Construct an argument that some animals form groups that help members survive</span></div></div>
+        <div class="blk"><h4>Assessment</h4><div class="vocab"><b>District quarterly</b> <span>&mdash; Science Quarterly Assessment, <b>Jan 25 – 29</b> (one-week district window, Grades 3&ndash;12).</span></div><div class="vocab" style="margin-top:.3rem;"><b>Summative</b> <span>&mdash; Life Cycles Life Cycles: Summative Assessment (discoveryeducation.com) · Inherited Traits Inherited Traits: Summative Assessment (discoveryeducation.com) · Working in Groups Working in Groups: Practice Assessment (discoveryeducation.com)</span></div><div class="vocab" style="margin-top:.3rem;"><b>Formative</b> <span>&mdash; Concept 2.1. Life Cycles · Act. 5 - Student Edition Pages 17-19 | Discovery Education · Act. 10 - Student Edition Pages 30-31 | Discovery Education · Act. 13 - Student Edition Page 35 | Discovery Education · Act. 15 - Student Edition Pages 38-39 | Discovery Education · Act. 17 - Student Edition Pages 43-47 | Discovery Education · Concept 2.2. Inherited Traits · Act. 3 - Student Edition Pages 56-59 | Discovery Education · Act. 8 - Student Edition Pages 72-73 | Discovery Education · Act. 11- Student Edition Pages 78-79 | Discovery Education</span></div></div>
+        <div class="blk"><h4>Vocabulary by week</h4><div class="vocab" style="margin-top:.25rem;"><b>Week 1</b> <span>&mdash; Cycle, extinct, germination, life cycle, mature Spanish cognates: ciclo, maduro</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 2</b> <span>&mdash; Metamorphosis, offspring, organism, seed, seedling</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 3</b> <span>&mdash; Adaptation, camouflage, characteristic Spanish cognates: camuflaje, character, organismo, habitat, presa</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 4</b> <span>&mdash; Generation, inherit, offspring</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 5</b> <span>&mdash; Organism, pollen, trait, pollination</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 6</b> <span>&mdash; Behavior, population, adapt</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 7</b> <span>&mdash; Colony, trait, species</span></div></div>
+        <div class="blk"><h4>District files</h4><div class="vocab"><a href="https://drive.google.com/file/d/13TpUD-jCrUIYap6pZUtRezzjAIvcUFo1/view" target="_blank" rel="noopener">Scope &amp; Sequence</a> · <a href="https://drive.google.com/file/d/1255H72jcBh7bNOHfE4qzmURE6dWDMcK_/view" target="_blank" rel="noopener">Unit Plan</a> · <a href="https://drive.google.com/file/d/1pT2n6WEyogZnrPVnR26fnVxuZi8Sn6BN/view" target="_blank" rel="noopener">Pacing calendar (2025&ndash;26 dates)</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="q3">
+    <div class="shead">
+      <div><h2>Quarter 3 &mdash; Surviving in Changing Environments</h2><span class="cap">In this unit, Surviving in Changing Environments, students will learn how fossils provide clues about ancient environments.</span></div>
+      <span class="count">3 lessons &middot; up to 42 days</span>
+    </div>
+    <div class="qcard" style="--qc:var(--q3);">
+      <div class="qhead">
+        <div class="qn">Science Tech Book &middot; Quarter 3</div>
+        <div class="qt">Surviving in Changing Environments</div>
+        <div class="qd">In this unit, Surviving in Changing Environments, students will learn how fossils provide clues about ancient environments. Students will learn how an environment can affect how an organism survives and how natural and human actions can have positive and negatives effects on the environment.</div>
+      </div>
+      <div class="qbody">
+        <div class="blk"><h4>Lessons</h4><div class="lrow"><div class="lk">3.1</div><div class="lx"><div class="lt">Understanding Fossils</div><div class="ld">&ldquo;How Can Fossils Help Us Understand Ancient Environment?&rdquo; · 14 days</div></div></div><div class="lrow"><div class="lk">3.2</div><div class="lx"><div class="lt">Interactions in the Environment</div><div class="ld">&ldquo;How Does the Environment Affect Where Plants and Animals Survive?&rdquo; · 13 days</div></div></div><div class="lrow"><div class="lk">3.3</div><div class="lx"><div class="lt">Environmental Changes</div><div class="ld">&ldquo;How Does the Environment Change Over Time?&rdquo; · 15 days</div></div></div></div>
+        <div class="blk"><h4>NGSS standards</h4><div class="std"><span class="sc">3-LS3-2</span><span class="sd">Use evidence to support the explanation that traits can be influenced by the environment.</span></div><div class="std"><span class="sc">3-LS4-1</span><span class="sd">Analyze and interpret data from fossils to provide evidence of the organisms and the environments in which they lived long ago.</span></div><div class="std"><span class="sc">3-LS4-3</span><span class="sd">Construct an argument with evidence that in a particular habitat some organisms can survive well, some survive less well, and some cannot survive at all.</span></div><div class="std"><span class="sc">3-LS4-4</span><span class="sd">Make a claim about the merit of a solution to a problem caused when the environment changes and the types of plants and animals that live there may change.</span></div></div>
+        <div class="blk"><h4>Assessment</h4><div class="vocab"><b>District quarterly</b> <span>&mdash; Science Quarterly Assessment, <b>Apr 5 – 9</b> (one-week district window, Grades 3&ndash;12).</span></div><div class="vocab" style="margin-top:.3rem;"><b>Summative</b> <span>&mdash; Concept 3.1 Understanding Fossils · Understanding Fossils: Summative Assessment · Concept 3.2 Interactions in the Environment · Interactions in the Environment: Summative Assessment · Concept 3.3 Environmental Changes · Environmental Changes: Summative Assessment</span></div><div class="vocab" style="margin-top:.3rem;"><b>Formative</b> <span>&mdash; Concept 3.1 Understanding Fossils · Act. 5 Student Edition Pages 18-21 | Discovery Education · Act. 13 Student Edition Pages 38-39 | Discovery Education · Act. 15 Student Edition Pages 42-45 | Discovery Education · Act. 17 Student Edition Pages 49-51 | Discovery Education · Concept 3.2 Interactions in the Environment · Act. 5 Student Edition Pages 68-73 | Discovery Education · Act. 14 Student Edition Page 103 | Discovery Education · Act. 20 Student Edition Pages 122-125 | Discovery Education · Act. 22 Student Edition Pages 131-133 | Discovery Education</span></div></div>
+        <div class="blk"><h4>Vocabulary by week</h4><div class="vocab" style="margin-top:.25rem;"><b>Week 1</b> <span>&mdash; Air, chemical weathering, deposition Spanish cognates: aire</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 2</b> <span>&mdash; Erosion, heat, sediment, soil,</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 3</b> <span>&mdash; Water, weathering, behavior, camouflage, nutrients Spanish cognates: erosión</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 4</b> <span>&mdash; Coral reef, desert, energy, environment, grassland, habitat</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 5</b> <span>&mdash; Organism, predator, reproduce, survive, temperature (general), water Spanish cognates: aire, camuflaje, desierto, energía, hábitat</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 6</b> <span>&mdash; Community, ecosystem, environment, food web, habitat Spanish cognates: hábitat, organismo, reproducir, sobrevivir, temperatura</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 7</b> <span>&mdash; Natural, pollution, recycle, water</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 8</b> <span>&mdash; Spanish cognates: aire, comunidad, hábitat, natural</span></div></div>
+        <div class="blk"><h4>District files</h4><div class="vocab"><a href="https://drive.google.com/file/d/1_750qkFih7XpDtmGJObDKGtxNWfI18kn/view" target="_blank" rel="noopener">Scope &amp; Sequence</a> · <a href="https://drive.google.com/file/d/1_kT-dFPLClIkpSH7pgPxqO8c-umxOgpz/view" target="_blank" rel="noopener">Unit Plan</a> · <a href="https://drive.google.com/file/d/1AFr2GgHA38i51Szghwcu8_G0-nGs_HNm/view" target="_blank" rel="noopener">Pacing calendar (2025&ndash;26 dates)</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="q4">
+    <div class="shead">
+      <div><h2>Quarter 4 &mdash; Weather Impacts</h2><span class="cap">In the unit, Weather Impacts, students will learn: Climate is a pattern of weather conditions that occur over a longer period of time in a specific region.</span></div>
+      <span class="count">3 lessons &middot; up to 45 days</span>
+    </div>
+    <div class="qcard" style="--qc:var(--q4);">
+      <div class="qhead">
+        <div class="qn">Science Tech Book &middot; Quarter 4</div>
+        <div class="qt">Weather Impacts</div>
+        <div class="qd">In the unit, Weather Impacts, students will learn: Climate is a pattern of weather conditions that occur over a longer period of time in a specific region. Weather changes day-to-day and includes heat(temperature), water (precipitation), air pressure and wind speed. Koppen Climate Classification System used to classify common climates around the world. Cool air is associated with high pressure and warm air is associated with low pressure. Wind blows from an air of high pressure to low pressure. Severe weather can happen anywhere and includes events like thunderstorms, tornadoes, and hurricanes.</div>
+      </div>
+      <div class="qbody">
+        <div class="blk"><h4>Lessons</h4><div class="lrow"><div class="lk">4.1</div><div class="lx"><div class="lt">Regional Climates</div><div class="ld">&ldquo;How does knowing the climate of different regions help predict the type of weather that a region generally experiences?&rdquo; · 15 days</div></div></div><div class="lrow"><div class="lk">4.2</div><div class="lx"><div class="lt">Predicting Weather</div><div class="ld">&ldquo;How is weather data gathered and used to forecast the weather?&rdquo; · 15 days</div></div></div><div class="lrow"><div class="lk">4.3</div><div class="lx"><div class="lt">Weather Hazards</div><div class="ld">&ldquo;How do safety actions protect people in different kinds of severe weather?&rdquo; · 15 days</div></div></div></div>
+        <div class="blk"><h4>NGSS standards</h4><div class="std"><span class="sc">3-ESS3-1</span><span class="sd">Make a claim about the merit of a design solution that reduces the impacts of a weather-related hazard.</span></div><div class="std"><span class="sc">3-ESS2-1</span><span class="sd">Represent data in tables and graphical displays to describe typical weather conditions expected during a particular season.</span></div><div class="std"><span class="sc">3-5-ETS1-1</span><span class="sd">Define a simple design problem reflecting a need or a want that includes specified criteria for success and constraints on materials, time, or cost.</span></div><div class="std"><span class="sc">3-5-ETS1-2</span><span class="sd">Generate and compare multiple possible solutions to a problem based on how well each is likely to meet the criteria and constraints of the problem.</span></div><div class="std"><span class="sc">3-5-ETS1-3</span><span class="sd">Plan and carry out fair tests in which variables are controlled, and failure points are considered to identify aspects of a model or prototype that can be improved.</span></div></div>
+        <div class="blk"><h4>Assessment</h4><div class="vocab"><b>District quarterly</b> <span>&mdash; no Grade 3 window on the district calendar after Quarter 4.</span></div><div class="vocab" style="margin-top:.3rem;"><b>Summative</b> <span>&mdash; Concept 4.1 Regional Climates · Regional Climates: Summative Assessment · Concept 4.2 Predicting Weather · Predicting Weather: Summative Assessment · Concept 4.3 Weather Hazards · Weather Hazards: Summative Assessment</span></div><div class="vocab" style="margin-top:.3rem;"><b>Formative</b> <span>&mdash; Concept 4.1 Regional Climates · Act. 5 Student Edition Pages 16-19 | Discovery Education · Act. 8 Student Edition Pages 24-26 | Discovery Education · Act. 13 Student Edition Pages 40-41 | Discovery Education · Act. 15 Student Edition Pages 47-49 | Discovery Education · Concept 4.2 Predicting Weather · Act. 5 Student Edition Pages 63-64 | Discovery Education · Act. 10 Student Edition Pages 80-81 | Discovery Education · Act. 14 Student Edition Pages 88-91 | Discovery Education · Concept 4.3 Weather Hazards</span></div></div>
+        <div class="blk"><h4>Vocabulary by week</h4><div class="vocab" style="margin-top:.25rem;"><b>Week 1</b> <span>&mdash; Atmosphere, climate, coast, equator, forecast, cloud,</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 2</b> <span>&mdash; Heat, humidity, precipitation, prediction, rain,</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 3</b> <span>&mdash; Water, air pressure, barometer, data, defect</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 4</b> <span>&mdash; Meteorologist, observe, predict, weather</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 5</b> <span>&mdash; Wind, drought, hurricane, lightning</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 6</b> <span>&mdash; Tornado, rain, condensation, precipitation, evaporation, fog</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 7</b> <span>&mdash; Gas, matter, liquid, states of matter, water vapor, observe</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 8</b> <span>&mdash; Hail, thunderstorm, cumulus cloud, freeze, melt, boil</span></div><div class="vocab" style="margin-top:.25rem;"><b>Week 9</b> <span>&mdash; Season, snowstorm, pattern, Fahrenheit</span></div></div>
+        <div class="blk"><h4>District files</h4><div class="vocab"><a href="https://drive.google.com/file/d/1OLY-wjm2oHPpR8tYDI_Cj4_R9PD1vVHw/view" target="_blank" rel="noopener">Scope &amp; Sequence</a> · <a href="https://drive.google.com/file/d/1RZym3orm2QWlRl4KwkSCETJs2SixrRod/view" target="_blank" rel="noopener">Unit Plan</a> · <a href="https://drive.google.com/file/d/1X3fkjYjMmYqF5qxSqqEXuJwXMy-KvMhA/view" target="_blank" rel="noopener">Pacing calendar (2024&ndash;25 dates)</a></div></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot"><b>Where this comes from.</b> Read by <code>tools/build-science.py</code> from the district&rsquo;s Grade 3 Scope &amp; Sequence documents (Word originals, downloaded from the Curriculum Warehouse on Dec 1, 2026). Day counts are the district&rsquo;s per-lesson estimates. Science Quarterly Assessment windows come from the <a href="grade3-assessment.html">Assessments page</a>. Built Dec 1, 2026.</p>
+</div>
+</body>
+</html>

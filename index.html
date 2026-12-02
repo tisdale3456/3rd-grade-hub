@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 3 Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2C524C; --brand-soft:#4A736C; --on-brand:#FFFFFF;
+    --lit:#46579E; --math:#BC5A38; --week:#2C524C; --ss:#A9761F; --sci:#2E7D6B; --sbac:#6E4A86;
+    --now-tint:#E4EDEA;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 8px 24px rgba(35,37,44,.06);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#7FB3AA; --brand-soft:#9AC7BF; --on-brand:#12211E;
+      --lit:#8C9AD8; --math:#E38A65; --week:#7FB3AA; --ss:#D6A94F; --sci:#6FC0AC; --sbac:#C9A3DC;
+      --now-tint:#20302C;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 10px 30px rgba(0,0,0,.3);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#7FB3AA; --brand-soft:#9AC7BF; --on-brand:#12211E;
+    --lit:#8C9AD8; --math:#E38A65; --week:#7FB3AA; --ss:#D6A94F; --sci:#6FC0AC; --sbac:#C9A3DC;
+    --now-tint:#20302C;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 10px 30px rgba(0,0,0,.3);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.6rem,5vw,3.6rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:3px; border-radius:6px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  
+  /* masthead */
+  .mast{margin-bottom:2rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.16em; text-transform:uppercase;}
+  .mast .kicker .dot{width:7px;height:7px;border-radius:50%;background:var(--brand);}
+  .mast h1{font-size:clamp(3rem,10vw,5.5rem); line-height:.98; margin:.4rem 0 .3rem; letter-spacing:-.02em;}
+  .mast .sub{font-size:1.1rem; color:var(--ink-soft); max-width:56ch;}
+  
+  /* live now hero */
+  .now{display:block; background:var(--surface); border:1px solid var(--line); border-left:6px solid var(--week); border-radius:16px; padding:1.3rem 1.5rem 1.4rem; box-shadow:var(--shadow); margin-bottom:2.6rem;}
+  .now:hover{border-color:var(--brand-soft);}
+  .now .tag{display:flex; align-items:center; gap:.5rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--week); font-weight:500; margin-bottom:.5rem;}
+  .now .tag .live{width:7px;height:7px;border-radius:50%;background:var(--week); animation:pulse 2.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  @media (prefers-reduced-motion:reduce){.now .tag .live{animation:none}}
+  .now .wk{font-family:"Fraunces",serif; font-size:1.7rem; color:var(--ink); margin-bottom:.1rem;}
+  .now .dates{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-faint); margin-bottom:1rem;}
+  .now .lanes{display:grid; grid-template-columns:1fr 1fr; gap:.9rem;}
+  .now .lane{border-radius:11px; padding:.75rem .9rem; background:var(--surface-2); border:1px solid var(--line-soft);}
+  .now .lane .lh{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.25rem;}
+  .now .lane.lit .lh{color:var(--lit);} .now .lane.math .lh{color:var(--math);}
+  .now .lane .lv{font-size:.96rem; color:var(--ink);}
+  .now .assess{margin-top:.9rem; display:flex; flex-wrap:wrap; gap:.35rem; align-items:center;}
+  .now .assess .lbl{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint);}
+  .now .assess .pill{font-family:"IBM Plex Mono",monospace; font-size:11px; background:var(--now-tint); color:var(--week); border:1px solid color-mix(in srgb,var(--week) 30%,transparent); border-radius:20px; padding:.12rem .55rem;}
+  .now .assess .none{font-size:12px; color:var(--ink-faint); font-style:italic;}
+  .now .go{margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--brand); display:inline-flex; align-items:center; gap:.4rem;}
+  
+  /* explore cards */
+  .eyebrow{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:1rem;}
+  .cards{display:grid; grid-template-columns:1fr 1fr 1fr; gap:1rem; margin-bottom:2.8rem;}
+  .card{display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--line); border-radius:15px; padding:1.2rem 1.2rem 1.3rem; box-shadow:var(--shadow); border-top:4px solid var(--ac); transition:transform .15s ease, border-color .15s ease;}
+  .card:hover{transform:translateY(-3px); border-color:var(--ac);}
+  .card.lit{--ac:var(--lit)} .card.math{--ac:var(--math)} .card.week{--ac:var(--week)} .card.ss{--ac:var(--ss)} .card.sci{--ac:var(--sci)} .card.sbac{--ac:var(--sbac)}
+  .card .ci{font-size:1.4rem; margin-bottom:.5rem;}
+  .card h3{font-size:1.35rem; margin-bottom:.3rem;}
+  .card .cd{font-size:.9rem; color:var(--ink-soft); line-height:1.5; flex:1;}
+  .card .cmeta{margin-top:.9rem; display:flex; gap:.3rem; flex-wrap:wrap;}
+  .card .cmeta .m{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:.12rem .45rem; border-radius:6px; color:var(--ac); background:color-mix(in srgb,var(--ac) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--ac) 28%,transparent);}
+  .card .open{margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.04em; color:var(--ac); display:inline-flex; align-items:center; gap:.35rem;}
+  
+  /* upcoming / structure */
+  .next{background:var(--surface); border:1px dashed var(--line); border-radius:14px; padding:1.2rem 1.4rem; margin-bottom:2.4rem;}
+  .next h3{font-size:1.15rem; margin-bottom:.6rem;}
+  .next ul{margin:0; padding:0; list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:.5rem .9rem;}
+  .next li{font-size:.9rem; color:var(--ink-soft); display:flex; gap:.5rem; align-items:baseline;}
+  .next li .s{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); border:1px solid var(--line); border-radius:5px; padding:.05rem .35rem; flex:none;}
+  
+  .foot{border-top:1px solid var(--line); padding-top:1.4rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:76ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+  .foot a{color:var(--brand);}
+  
+  @media (max-width:760px){
+    .now .lanes{grid-template-columns:1fr;}
+    .cards{grid-template-columns:1fr;}
+    .next ul{grid-template-columns:1fr;}
+  }
+    .card.soon{opacity:.6;cursor:default;} .card.soon:hover{transform:none;box-shadow:none;} .card.soon .open{font-style:italic;}
+  .now.tests .lanes{display:none;}
+</style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 3 curriculum hub: literacy, math and this week, testing windows, SBAC, assessments and small-group resources.</h2>
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Bridgeport Public Schools · 2026–27</div>
+    <h1>Grade 3</h1>
+    <p class="sub">One place for the Grade 3 year: literacy and math from the district's own Grade 3 plans, this week on one track, every test window and what each test asks, and the small-group toolkit.</p>
+  </header>
+
+  <a class="now tests" id="nowcard" href="grade3-assessment.html">
+    <div class="tag"><span class="live"></span> <span id="nowtag">This week</span></div>
+    <div class="wk" id="nowweek">Nov 30 – Dec 4</div>
+    <div class="dates" id="nowdates">as of Dec 1, 2026</div>
+    <div class="assess" id="nowassess"><span class="lbl">Testing</span><span class="none">none this week</span></div>
+    <div class="go">Open every Grade 3 testing window →</div>
+  </a>
+
+  <div class="eyebrow">SBAC and testing</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
+    <a class="card sbac" href="https://script.google.com/macros/s/AKfycbxrwQXThAHJB74EP4-Ryme5516DVrQ8S4Z28vKvMik4lPaGt4o5NX6w--wGwKHB9i2-bA/exec?p=grade3-sbac.html" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">
+      <div class="ci">🎯</div>
+      <h3>🔒 SBAC</h3>
+      <div class="cd">Smarter Balanced for Grade 3: this year&#x27;s interim windows and what&#x27;s next, every test in plain words, and the practice sites.</div>
+      <div class="cmeta"><span class="m">38 tests</span><span class="m">1 practice site</span><span class="m">next up</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card sbac" href="grade3-interim-calendar.html">
+      <div class="ci">🗓️</div>
+      <h3>IAB &amp; FIAB Calendar</h3>
+      <div class="cd">Grade 3 reading and math interim blocks on one month-by-month calendar, each on its district test window, plus a list of every window for Grades 3–6.</div>
+      <div class="cmeta"><span class="m">11 Grade 3 blocks</span><span class="m">Grades 3–6 list</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card sbac" href="https://script.google.com/macros/s/AKfycbxrwQXThAHJB74EP4-Ryme5516DVrQ8S4Z28vKvMik4lPaGt4o5NX6w--wGwKHB9i2-bA/exec?p=sbac/index.html" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">
+      <div class="ci">📚</div>
+      <h3>🔒 Test Library</h3>
+      <div class="cd">Everything we know about the real Grade 3 tests: the playbook, test maps, official item data and blueprints, task models, sample items and scored answers.</div>
+      <div class="cmeta"><span class="m">Grade 3</span><span class="m">55 files</span><span class="m">official PDFs</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card week" href="grade3-assessment.html">
+      <div class="ci">📋</div>
+      <h3>Assessments</h3>
+      <div class="cd">Every testing window — DIBELS, QPS, FIAB, IAB, SBAC, Science Quarterly — with what each one measures and which is next.</div>
+      <div class="cmeta"><span class="m">21 windows</span><span class="m">live marker</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <div class="eyebrow">Small groups</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
+    <a class="card lit" href="grade3-routines.html">
+      <div class="ci">🧰</div>
+      <h3>Small-Group Toolkit</h3>
+      <div class="cd">Everything from HILL&#x27;s small-group training (Grades 3–6) in one place: which plan fits each group, the steps to teach, every routine with its card and videos, and the files.</div>
+      <div class="cmeta"><span class="m">3 plans</span><span class="m">15 routines</span><span class="m">14 files</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card lit" href="https://script.google.com/macros/s/AKfycbxrwQXThAHJB74EP4-Ryme5516DVrQ8S4Z28vKvMik4lPaGt4o5NX6w--wGwKHB9i2-bA/exec?p=grade3-hill-notes.html" data-hq-private="1" title="Private: opens only when signed in to the teachers' Google account">
+      <div class="ci">📝</div>
+      <h3>🔒 HILL Training Notes</h3>
+      <div class="cd">A teacher&#x27;s summary of HILL&#x27;s six Small Group Training courses for the intermediate grades, course by course.</div>
+      <div class="cmeta"><span class="m">6 courses</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <div class="eyebrow">The three views</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
+    <a class="card lit" href="grade3-literacy.html">
+      <div class="ci">📖</div>
+      <h3>Literacy</h3>
+      <div class="cd">Wonders Grade 3 and the extended writing projects: the whole year, quarter by quarter, all six units with their Teacher Edition parts, and week by week through Unit 3.</div>
+      <div class="cmeta"><span class="m">6 units</span><span class="m">18 genre studies</span><span class="m">18 weeks</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card math" href="grade3-math.html">
+      <div class="ci">➗</div>
+      <h3>Math</h3>
+      <div class="cd">HMH Into Math Grade 3 in the district&#x27;s order: the year, each quarter with real dates and standards, all 21 modules, and every lesson opening its page in the Teacher and Student Editions.</div>
+      <div class="cmeta"><span class="m">21 modules</span><span class="m">100 lessons</span><span class="m">TE + SE pages</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card week" href="grade3-week.html">
+      <div class="ci">🧭</div>
+      <h3>This Week</h3>
+      <div class="cd">Both subjects on one week-by-week track for the whole year, with every testing window, opening on the current school week.</div>
+      <div class="cmeta"><span class="m">43 weeks</span><span class="m">Live</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <div class="eyebrow">Teaching resources and other subjects</div>
+  <div class="cards">
+    <a class="card math" href="grade3-unitplans.html">
+      <div class="ci">📐</div>
+      <h3>Unit Plans</h3>
+      <div class="cd">Every Grade 3 math unit plan, mapped onto this year&#x27;s module order: the 2026–27 module plans, plus the older 2024–25 plans, slides, intellectual prep and exit tickets on SharePoint.</div>
+      <div class="cmeta"><span class="m">21 modules</span><span class="m">2026–27 + 2024–25</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card math" href="grade3-lessons.html">
+      <div class="ci">🧮</div>
+      <h3>Lessons</h3>
+      <div class="cd">Every Grade 3 math lesson&#x27;s I Can, learning and language objectives and vocabulary, with its homework page and book pages.</div>
+      <div class="cmeta"><span class="m">100 lessons</span><span class="m">20 modules</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card sci" href="grade3-science.html">
+      <div class="ci">🔬</div>
+      <h3>Science</h3>
+      <div class="cd">The Grade 3 district science units by quarter: lessons and day counts, NGSS codes, weekly vocabulary and assessments.</div>
+      <div class="cmeta"><span class="m">4 units</span><span class="m">NGSS</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card ss" href="grade3-socialstudies.html">
+      <div class="ci">🌎</div>
+      <h3>Social Studies</h3>
+      <div class="cd">Connecticut in three units across the year, with Units 1 and 2 in full: standards, essential questions, topics and resources.</div>
+      <div class="cmeta"><span class="m">3 units</span><span class="m">12 topics</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <p class="foot"><b>Where this comes from.</b> Test windows: the district's ELA Grades 3–8 FIAB/IAB/SBAC schedule (updated 7/29/2026) and Math IAB Schedule 26.27 (read Nov 18, 2026). SBAC: the Grade 3 knowledge base and the Smarter Balanced item portal. Small groups: HILL for Literacy's Small Group Training for Intermediate Grades. Literacy, Math and This Week: the district's Grade 3 ELA and math pacing guides, Week at a Glance (Quarters 1–2) and module plans, from the Curriculum Warehouse (Dec 1, 2026). Lessons: the HMH Into Math Grade 3 Teacher Edition. Science: the district's Grade 3 science Scope &amp; Sequence (SY 2025–26). Social studies: the Grade 3 pacing calendar and Unit 1–2 planning organizers (2026–27). Unit plans: the 2026–27 module plans and the 2024–25 warehouse folders. Built Dec 1, 2026 by <code>tools/build-hub.py</code>.</p>
+</div>
+<script>
+(function(){
+  var W=[["2026-09-08", "2026-09-11", "QPS"], ["2026-09-22", "2026-10-06", "BOY DIBELS"], ["2026-09-28", "2026-10-02", "Reading FIAB · Make & Support Inferences — Literary"], ["2026-10-19", "2026-10-23", "Reading IAB · Read Literary Text"], ["2026-10-27", "2026-11-02", "Math FIAB · Number & Operations in Base Ten"], ["2026-11-09", "2026-11-13", "Science Quarterly Assessment"], ["2026-12-07", "2026-12-11", "Reading FIAB · Make & Support Inferences — Informational"], ["2026-12-22", "2027-01-08", "Math IAB · Operations & Algebraic Thinking"], ["2027-01-11", "2027-01-15", "Reading IAB · Read Informational Text"], ["2027-01-11", "2027-01-25", "MOY DIBELS"], ["2027-01-25", "2027-01-29", "QPS"], ["2027-01-25", "2027-01-29", "Science Quarterly Assessment"], ["2027-02-04", "2027-02-10", "Math FIAB · Multiply & Divide within 100"], ["2027-03-01", "2027-03-05", "Reading FIAB · Research: Use Evidence"], ["2027-03-15", "2027-03-19", "Reading IAB · Research"], ["2027-03-18", "2027-03-24", "Math FIAB · Number & Operations — Fractions"], ["2027-04-05", "2027-04-09", "Science Quarterly Assessment"], ["2027-04-09", "2027-04-22", "Math IAB · Measurement & Data"], ["2027-04-19", "2027-04-19", "SBAC Performance Task practice"], ["2027-05-17", "2027-05-28", "EOY DIBELS"], ["2027-05-27", "2027-06-01", "QPS"]], FIRST="2026-08-24", LAST="2027-06-17";
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function key(d){ var m=d.getMonth()+1, x=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x; }
+  function txt(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
+  try{
+    var t=new Date(); t.setHours(12,0,0,0);
+    var wd=t.getDay(); if(wd===0) t.setDate(t.getDate()+1); if(wd===6) t.setDate(t.getDate()+2);
+    var mon=new Date(t); mon.setDate(t.getDate()-(t.getDay()-1)); var fri=new Date(mon); fri.setDate(mon.getDate()+4);
+    var ms=key(mon), fs=key(fri);
+    var label=MON[mon.getMonth()]+' '+mon.getDate()+' – '+(mon.getMonth()===fri.getMonth()?'':MON[fri.getMonth()]+' ')+fri.getDate();
+    txt('nowtag', (fs<FIRST||ms>LAST) ? 'Outside the school year' : (wd===0||wd===6 ? 'Next school week' : 'This week'));
+    txt('nowweek', label);
+    txt('nowdates', 'as of today');
+    var box=document.getElementById('nowassess'); if(!box) return;
+    box.innerHTML='<span class="lbl">Testing</span>';
+    var n=0;
+    W.forEach(function(w){ if(w[0]<=fs && w[1]>=ms){ var s=document.createElement('span'); s.className='pill'; s.textContent=w[2]; box.appendChild(s); n++; } });
+    if(!n){ var x=document.createElement('span'); x.className='none'; x.textContent='none this week'; box.appendChild(x); }
+  }catch(err){ txt('nowdates','(live week unavailable — open Assessments)'); }
+})();
+</script>
+</body>
+</html>

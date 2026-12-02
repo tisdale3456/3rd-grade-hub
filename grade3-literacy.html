@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 3 Literacy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2C524C; --brand-soft:#4A736C; --on-brand:#FFFFFF;
+    --q1:#46579E; --q2:#A9761F; --q3:#BC5A38; --q4:#57843A;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1040px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#7FB3AA; --brand-soft:#9AC7BF; --on-brand:#12211E;
+      --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#7FB3AA; --brand-soft:#9AC7BF; --on-brand:#12211E;
+    --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--ground); color:var(--ink);
+    font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.4rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none; text-underline-offset:3px; text-decoration-thickness:1px;}
+  a:hover{text-decoration:underline;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:3px;}
+  
+  /* ---------- masthead ---------- */
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.6rem; margin-bottom:2.4rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+  .mast h1{font-size:clamp(2.5rem,7vw,4rem); line-height:1.02; margin:.5rem 0 .2rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.06rem; color:var(--ink-soft); max-width:60ch;}
+  .mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1.1rem; font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-faint);}
+  .mast .meta span{display:inline-flex; align-items:center; gap:.4rem;}
+  .mast .meta b{color:var(--ink-soft); font-weight:500;}
+  
+  /* ---------- zoom breadcrumb ---------- */
+  .zoombar{display:flex; flex-wrap:wrap; align-items:stretch; gap:.35rem; margin-bottom:3rem; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:.5rem;}
+  .zoombar .step{flex:1 1 140px; display:flex; flex-direction:column; gap:.15rem; padding:.65rem .8rem; border-radius:9px; text-decoration:none;}
+  .zoombar .step:hover{background:var(--surface-2);}
+  .zoombar .step .n{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; color:var(--ink-faint);}
+  .zoombar .step .l{font-family:"Fraunces",serif; font-size:1.05rem; color:var(--ink);}
+  .zoombar .step .scale{height:3px; border-radius:2px; margin-top:.35rem; background:var(--brand);}
+  .zoombar .step[data-w="1"] .scale{width:100%} .zoombar .step[data-w="2"] .scale{width:52%}
+  .zoombar .step[data-w="3"] .scale{width:22%}
+  
+  /* ---------- section frame ---------- */
+  section{margin-bottom:3.6rem; scroll-margin-top:1.2rem;}
+  .shead{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.3rem; padding-bottom:.7rem; border-bottom:1px solid var(--line);}
+  .shead .t{display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap;}
+  .shead h2{font-size:1.9rem; letter-spacing:-.01em;}
+  .shead .cap{color:var(--ink-soft); font-size:.95rem; max-width:48ch;}
+  .count{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+  
+  /* ---------- year strip ---------- */
+  .strip{display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem;}
+  .qband{position:relative; border-radius:12px; padding:1rem .95rem 1.05rem; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--qc); overflow:hidden;}
+  .qband .qn{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qband .qm{font-family:"Fraunces",serif; font-size:1.15rem; margin:.15rem 0 .7rem; color:var(--ink);}
+  .qband .units{display:flex; gap:.35rem; flex-wrap:wrap; margin-bottom:.7rem;}
+  .upill{font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:500; padding:.12rem .5rem; border-radius:20px; color:var(--qc); background:color-mix(in srgb,var(--qc) 14%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 30%,transparent);}
+  .upill.cont{opacity:.62; font-style:italic;}
+  .qband .asmt{font-size:12.5px; color:var(--ink-faint); line-height:1.45; border-top:1px dashed var(--line); padding-top:.55rem;}
+  .q1{--qc:var(--q1)} .q2{--qc:var(--q2)} .q3{--qc:var(--q3)} .q4{--qc:var(--q4)}
+  
+  .spine{display:flex; flex-wrap:wrap; gap:.5rem; margin-top:1rem; align-items:center;}
+  .spine .lbl{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-right:.2rem;}
+  .chip{font-family:"IBM Plex Mono",monospace; font-size:12px; padding:.2rem .55rem; border-radius:7px; background:var(--surface); border:1px solid var(--line); color:var(--ink-soft);}
+  .chip b{color:var(--ink); font-weight:500;}
+  
+  /* ---------- quarter panels ---------- */
+  .qgrid{display:grid; grid-template-columns:repeat(2,1fr); gap:1rem;}
+  .qcard{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; display:flex; flex-direction:column;}
+  .qcard .top{padding:.9rem 1.1rem; border-bottom:1px solid var(--line-soft); display:flex; align-items:baseline; justify-content:space-between; gap:.6rem; border-left:4px solid var(--qc);}
+  .qcard .top .q{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qcard .top .mo{font-family:"Fraunces",serif; font-size:1.25rem; color:var(--ink);}
+  .qcard .body{padding:1rem 1.1rem 1.15rem; display:flex; flex-direction:column; gap:.9rem; flex:1;}
+  .uline{display:flex; gap:.7rem;}
+  .uline .mark{flex:none; width:1.9rem; height:1.9rem; border-radius:8px; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-weight:500; color:var(--qc); background:color-mix(in srgb,var(--qc) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 26%,transparent);}
+  .uline .txt{flex:1;}
+  .uline .rt{font-size:.98rem; color:var(--ink); line-height:1.4;}
+  .uline .rt .tag{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--qc); margin-left:.4rem; opacity:.85;}
+  .uline .wr{font-size:.85rem; color:var(--ink-soft); margin-top:.15rem;}
+  .uline .wr i{font-style:normal; color:var(--ink-faint);}
+  
+  /* ---------- month-anchored testing ---------- */
+  .bymonth{margin-top:.2rem; border-top:1px dashed var(--line); padding-top:.8rem;}
+  .bymonth .th{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.65rem;}
+  .morow{display:grid; grid-template-columns:4.6rem 1fr; gap:.6rem; padding:.35rem 0; border-top:1px solid var(--line-soft);}
+  .morow:first-of-type{border-top:none;}
+  .morow .mn{font-family:"Fraunces",serif; font-size:1rem; color:var(--qc); padding-top:.05rem;}
+  .morow .ev{display:flex; flex-direction:column; gap:.32rem;}
+  .evrow{display:flex; gap:.5rem; align-items:baseline; font-size:.86rem;}
+  .evrow .d{font-family:"IBM Plex Mono",monospace; font-size:11.5px; color:var(--ink); flex:none; min-width:5.3rem; font-variant-numeric:tabular-nums;}
+  .evrow .nm{color:var(--ink-soft);}
+  .evrow .kind{font-size:9.5px; font-family:"IBM Plex Mono",monospace; letter-spacing:.05em; text-transform:uppercase; padding:.05rem .3rem; border-radius:5px; border:1px solid var(--line); color:var(--ink-faint); align-self:center;}
+  .quiet{font-size:.83rem; color:var(--ink-faint); font-style:italic; padding-top:.1rem;}
+  
+  /* ---------- units ---------- */
+  .ugrid{display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem;}
+  .ucard{background:var(--surface); border:1px solid var(--line); border-radius:13px; padding:1.05rem 1.05rem 1.1rem; display:flex; flex-direction:column; gap:.55rem; box-shadow:var(--shadow);}
+  .ucard .hd{display:flex; align-items:center; gap:.6rem;}
+  .ucard .num{font-family:"Fraunces",serif; font-size:1.5rem; color:var(--qc); line-height:1;}
+  .ucard .span{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-faint); border:1px solid var(--line); border-radius:20px; padding:.12rem .5rem; margin-left:auto;}
+  .ucard .rd{font-family:"Fraunces",serif; font-size:1.12rem; line-height:1.25; color:var(--ink);}
+  .ucard .wp{font-size:.85rem; color:var(--ink-soft); margin-top:auto; padding-top:.55rem; border-top:1px solid var(--line-soft);}
+  .ucard .wp b{color:var(--ink); font-weight:500;}
+  .ucard .genre{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--qc); margin-top:.2rem;}
+
+  /* ---------- unit-plan tables ---------- */
+  .u1table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden; margin-top:.6rem;}
+  .u1table th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-faint); text-align:left; font-weight:500; padding:.55rem .8rem; border-bottom:1px solid var(--line); background:var(--surface-2);}
+  .u1table td{padding:.6rem .8rem; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:.83rem; color:var(--ink-soft); line-height:1.45;}
+  .u1table tr:last-child td{border-bottom:none;}
+  .u1table td.wk{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink); font-weight:500; white-space:nowrap;}
+  .u1table td b{color:var(--ink); font-weight:500;}
+
+  /* ---------- footer ---------- */
+  .foot{border-top:1px solid var(--line); margin-top:1rem; padding-top:1.6rem;}
+  .foot .fh{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.9rem;}
+  .links{display:grid; grid-template-columns:repeat(2,1fr); gap:.5rem .9rem; margin-bottom:1.6rem;}
+  .links a{display:flex; align-items:baseline; gap:.5rem; padding:.55rem .3rem; border-bottom:1px solid var(--line-soft); font-size:.93rem;}
+  .links a .arw{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:12px;}
+  .prov{font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:74ch;}
+  .prov b{color:var(--ink-soft); font-weight:500;}
+  
+  @media (max-width:760px){
+    .strip{grid-template-columns:repeat(2,1fr);}
+    .qgrid{grid-template-columns:1fr;}
+    .ugrid{grid-template-columns:1fr;}
+    .links{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    section,.mast,.zoombar{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  }
+  </style>
+<style>
+  /* Grade 3 additions (not on the Grade 4 page) */
+  .g3note{font-size:.84rem;color:var(--ink-soft);line-height:1.55;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--q3);border-radius:10px;padding:.75rem .95rem;margin:.9rem 0 1.2rem;}
+  .g3note b{color:var(--ink);font-weight:600;}
+  .g3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;}
+  .g3grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .g3chips{display:flex;flex-wrap:wrap;gap:4px 6px;margin:.35rem 0 .2rem;}
+  .g3chips span,.g3chips a{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);background:var(--surface-2);text-decoration:none;}
+  .g3chips a{color:var(--brand,var(--q1));}
+  .g3list{margin:.3rem 0 .5rem;padding-left:1.1rem;font-size:.86rem;color:var(--ink-soft);line-height:1.5;}
+  .g3h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:.7rem 0 .2rem;}
+  .g3wk{width:100%;border-collapse:collapse;font-size:.86rem;}
+  .g3wk th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);}
+  .g3wk td{padding:.55rem .5rem;border-bottom:1px solid var(--line-soft,var(--line));vertical-align:top;color:var(--ink-soft);line-height:1.45;}
+  .g3wk td b{color:var(--ink);font-weight:600;}
+  .g3wk .dt{white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink);}
+  .g3wk .ts{display:inline-block;margin:.15rem .25rem 0 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--q2) 14%,transparent);color:var(--ink);}
+  .g3scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  @media (max-width:760px){.g3grid,.g3grid.two{grid-template-columns:1fr;} .g3wk{font-size:.82rem;}}
+</style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Bridgeport Public Schools · Literacy</div>
+    <h1>Grade 3 Literacy</h1>
+    <p class="sub">The 2026–27 Grade 3 year at four zoom levels: the whole year, each quarter with its testing month by month, the six Wonders units, and week by week where the district has posted a Week at a Glance.</p>
+    <div class="meta">
+      <span><b>Program</b> McGraw-Hill Wonders</span>
+      <span><b>Units</b> 6 across 4 quarters</span>
+      <span><b>Framework</b> <a href="https://drive.google.com/file/d/1EyctFS-PAI0UePVY7jyRAGdtMH1stWw_/view" target="_blank" rel="noopener">Gr. 3–6 instructional framework</a></span>
+    </div>
+  </header>
+
+  <nav class="zoombar" aria-label="Zoom levels from widest to narrowest">
+    <a class="step" href="#year" data-w="1"><span class="n">01 · WIDEST</span><span class="l">The year</span><span class="scale"></span></a>
+    <a class="step" href="#quarter" data-w="2"><span class="n">02 · BY MONTH</span><span class="l">By quarter</span><span class="scale"></span></a>
+    <a class="step" href="#unit" data-w="3"><span class="n">03</span><span class="l">The 6 units</span><span class="scale"></span></a>
+    <a class="step" href="#inside" data-w="3"><span class="n">04</span><span class="l">Inside the units</span><span class="scale"></span></a>
+    <a class="step" href="#weeks" data-w="3"><span class="n">05 · CLOSEST</span><span class="l">Week by week</span><span class="scale"></span></a>
+    <a class="step" href="#phonics" data-w="3"><span class="n">06</span><span class="l">Foundational</span><span class="scale"></span></a>
+    <a class="step" href="#standards" data-w="3"><span class="n">07 · CCSS</span><span class="l">Standards</span><span class="scale"></span></a>
+  </nav>
+
+  <section id="year">
+    <div class="shead">
+      <div class="t"><h2>The year</h2><span class="cap">Six Wonders units spread across four quarters, with the reading tests running underneath.</span></div>
+      <span class="count">01 / 04</span>
+    </div>
+    <div class="strip">
+      <div class="qband q1">
+        <div class="qn">Quarter 1</div>
+        <div class="qm">through Nov 7</div>
+        <div class="units"><span class="upill">U1</span><span class="upill">U2</span></div>
+        <div class="asmt">QPS · BOY DIBELS · FIAB · IAB</div>
+      </div>
+      <div class="qband q2">
+        <div class="qn">Quarter 2</div>
+        <div class="qm">Nov 10 – Jan 23</div>
+        <div class="units"><span class="upill cont">U2</span><span class="upill">U3</span></div>
+        <div class="asmt">FIAB · IAB · MOY DIBELS · QPS</div>
+      </div>
+      <div class="qband q3">
+        <div class="qn">Quarter 3</div>
+        <div class="qm">Jan 26 – Apr 2</div>
+        <div class="units"><span class="upill">U4</span><span class="upill">U5</span></div>
+        <div class="asmt">FIAB · IAB</div>
+      </div>
+      <div class="qband q4">
+        <div class="qn">Quarter 4</div>
+        <div class="qm">Apr 13 – Jun 17</div>
+        <div class="units"><span class="upill cont">U5</span><span class="upill">U6</span></div>
+        <div class="asmt">EOY DIBELS · QPS</div>
+      </div>
+    </div>
+
+    <div class="spine">
+      <span class="lbl">Testing spine</span>
+      <span class="chip"><b>DIBELS</b> BOY · MOY · EOY</span>
+      <span class="chip"><b>QPS</b> Sep · Jan · May–Jun</span>
+      <span class="chip"><b>FIAB</b> ×3 interim blocks</span>
+      <span class="chip"><b>IAB</b> ×3 interim blocks</span>
+      <span class="chip"><b>SBAC</b> May — <a href="grade3-assessment.html">see every window</a></span>
+    </div>
+  </section>
+
+
+  <section id="quarter">
+    <div class="shead">
+      <div class="t"><h2>By quarter</h2><span class="cap">Each unit with its exact dates from the Grade 3 pacing guide, and every reading test window month by month.</span></div>
+      <span class="count">02 / 04</span>
+    </div>
+    <div class="qgrid">
+      <div class="qcard q1" style="--qc:var(--q1)">
+        <div class="top"><span class="q">Quarter 1</span><span class="mo">through Nov 7</span></div>
+        <div class="body">
+          <div class="uline"><div class="mark">1</div><div class="txt"><div class="rt">Community and Culture</div><div class="wr">Aug 27 – Oct 16 · Writing · <i>Extended Project —</i> Personal Narrative</div></div></div>
+          <div class="uline"><div class="mark">2</div><div class="txt"><div class="rt">How People Shape Their World <span class="tag">runs into Q2</span></div><div class="wr">Oct 19 – Dec 4 · Writing · <i>Extended Project —</i> Expository Essay</div></div></div>
+          <div class="bymonth">
+            <div class="th">Month by month</div>
+            <div class="morow"><div class="mn">Aug</div><div class="ev"><span class="quiet">No district reading test</span></div></div>
+            <div class="morow"><div class="mn">Sep</div><div class="ev">
+              <div class="evrow"><span class="d">9/8 – 9/11</span><span class="nm">QPS</span><span class="kind">screen</span></div>
+              <div class="evrow"><span class="d">9/22 – 10/6</span><span class="nm">BOY DIBELS</span><span class="kind">screen</span></div>
+              <div class="evrow"><span class="d">9/28 – 10/2</span><span class="nm">FIAB · Make &amp; Support Inferences — Literary</span><span class="kind">interim</span></div>
+            </div></div>
+            <div class="morow"><div class="mn">Oct</div><div class="ev">
+              <div class="evrow"><span class="d">10/19 – 10/23</span><span class="nm">IAB · Read Literary Text</span><span class="kind">interim</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qcard q2" style="--qc:var(--q2)">
+        <div class="top"><span class="q">Quarter 2</span><span class="mo">Nov 10 – Jan 23</span></div>
+        <div class="body">
+          <div class="uline"><div class="mark">2</div><div class="txt"><div class="rt">How People Shape Their World <span class="tag">continued</span></div><div class="wr">Oct 19 – Dec 4 · Writing · <i>Extended Project —</i> Expository Essay</div></div></div>
+          <div class="uline"><div class="mark">3</div><div class="txt"><div class="rt">Exploring the Natural and Human World</div><div class="wr">Dec 7 – Jan 22 · Writing · <i>Extended Project —</i> Feature Article</div></div></div>
+          <div class="bymonth">
+            <div class="th">Month by month</div>
+            <div class="morow"><div class="mn">Nov</div><div class="ev"><span class="quiet">No district reading test</span></div></div>
+            <div class="morow"><div class="mn">Dec</div><div class="ev">
+              <div class="evrow"><span class="d">12/7 – 12/11</span><span class="nm">FIAB · Make &amp; Support Inferences — Informational</span><span class="kind">interim</span></div>
+            </div></div>
+            <div class="morow"><div class="mn">Jan</div><div class="ev">
+              <div class="evrow"><span class="d">1/11 – 1/15</span><span class="nm">IAB · Read Informational Text</span><span class="kind">interim</span></div>
+              <div class="evrow"><span class="d">1/11 – 1/25</span><span class="nm">MOY DIBELS</span><span class="kind">screen</span></div>
+              <div class="evrow"><span class="d">1/25 – 1/29</span><span class="nm">QPS</span><span class="kind">screen</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qcard q3" style="--qc:var(--q3)">
+        <div class="top"><span class="q">Quarter 3</span><span class="mo">Jan 26 – Apr 2</span></div>
+        <div class="body">
+          <div class="uline"><div class="mark">4</div><div class="txt"><div class="rt">Adapting, Learning, and Leading by Example</div><div class="wr">Jan 25 – Mar 5 · Writing · <i>Extended Project —</i> Realistic Fiction</div></div></div>
+          <div class="uline"><div class="mark">5</div><div class="txt"><div class="rt">Responsible Choices and Resources <span class="tag">runs into Q4</span></div><div class="wr">Mar 8 – Apr 23 · Writing · <i>Extended Project —</i> Biography</div></div></div>
+          <div class="bymonth">
+            <div class="th">Month by month</div>
+            <div class="morow"><div class="mn">Feb</div><div class="ev"><span class="quiet">No district reading test</span></div></div>
+            <div class="morow"><div class="mn">Mar</div><div class="ev">
+              <div class="evrow"><span class="d">3/1 – 3/5</span><span class="nm">FIAB · Research: Use Evidence</span><span class="kind">interim</span></div>
+              <div class="evrow"><span class="d">3/15 – 3/19</span><span class="nm">IAB · Research</span><span class="kind">interim</span></div>
+            </div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="qcard q4" style="--qc:var(--q4)">
+        <div class="top"><span class="q">Quarter 4</span><span class="mo">Apr 13 – Jun 17</span></div>
+        <div class="body">
+          <div class="uline"><div class="mark">5</div><div class="txt"><div class="rt">Responsible Choices and Resources <span class="tag">continued</span></div><div class="wr">Mar 8 – Apr 23 · Writing · <i>Extended Project —</i> Biography</div></div></div>
+          <div class="uline"><div class="mark">6</div><div class="txt"><div class="rt">Setting Goals and Finding Joy</div><div class="wr">Apr 26 – Jun 1 · Writing · <i>Extended Project —</i> Research Report</div></div></div>
+          <div class="bymonth">
+            <div class="th">Month by month</div>
+            <div class="morow"><div class="mn">Apr</div><div class="ev"><span class="quiet">No district reading test</span></div></div>
+            <div class="morow"><div class="mn">May</div><div class="ev">
+              <div class="evrow"><span class="d">5/17 – 5/28</span><span class="nm">EOY DIBELS</span><span class="kind">screen</span></div>
+              <div class="evrow"><span class="d">5/27 – 6/1</span><span class="nm">QPS</span><span class="kind">screen</span></div>
+            </div></div>
+            <div class="morow"><div class="mn">Jun</div><div class="ev"><span class="quiet">No district reading test</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="unit">
+    <div class="shead">
+      <div class="t"><h2>The 6 units</h2><span class="cap">Each Wonders unit with its days, skill focus and genres, paired with one extended writing project.</span></div>
+      <span class="count">03 / 04</span>
+    </div>
+    <div class="ugrid">
+      <div class="ucard" style="--qc:var(--q1)">
+        <div class="hd"><span class="num">1</span><span class="span">Quarter 1 · Aug 27 – Oct 16 · 34 days</span></div>
+        <div class="rd">Community and Culture</div>
+        <div class="g3h">Skill focus</div><div class="g3chips"><span>Ask and Answer Questions</span><span>Sequencing</span><span>Word Choice</span><span>Author’s Voice</span><span>Main Idea and Key Details</span></div>
+        <div class="g3h">Genres</div><div class="g3chips"><span>Narrative Nonfiction</span><span>Realistic Fiction</span><span>Argumentative Text</span></div>
+        <div class="wp"><b>Extended Writing Project</b> <span class="genre">Personal Narrative</span></div>
+      </div>
+      <div class="ucard" style="--qc:var(--q1)">
+        <div class="hd"><span class="num">2</span><span class="span">Q1 → Q2 · Oct 19 – Dec 4 · 31 days</span></div>
+        <div class="rd">How People Shape Their World</div>
+        <div class="g3h">Skill focus</div><div class="g3chips"><span>Reread</span><span>Author’s POV</span><span>Make, confirm, or Revise Predictions</span><span>Theme</span><span>Cause and Effect</span></div>
+        <div class="g3h">Genres</div><div class="g3chips"><span>Expository Text</span><span>Historical Fiction</span><span>Poetry</span></div>
+        <div class="wp"><b>Extended Writing Project</b> <span class="genre">Expository Essay</span></div>
+      </div>
+      <div class="ucard" style="--qc:var(--q2)">
+        <div class="hd"><span class="num">3</span><span class="span">Quarter 2 · Dec 7 – Jan 22 · 26 days</span></div>
+        <div class="rd">Exploring the Natural and Human World</div>
+        <div class="g3h">Skill focus</div><div class="g3chips"><span>Problem and Solution</span><span>Text Structure</span><span>Summarize</span><span>Sequence</span><span>Point of View</span></div>
+        <div class="g3h">Genres</div><div class="g3chips"><span>Expository Text</span><span>Folktale</span></div>
+        <div class="wp"><b>Extended Writing Project</b> <span class="genre">Feature Article</span></div>
+      </div>
+      <div class="ucard" style="--qc:var(--q3)">
+        <div class="hd"><span class="num">4</span><span class="span">Quarter 3 · Jan 25 – Mar 5 · 27 days</span></div>
+        <div class="rd">Adapting, Learning, and Leading by Example</div>
+        <div class="g3h">Skill focus</div><div class="g3chips"><span>Ask and answer Questions</span><span>Point of View</span><span>Figurative Language</span><span>Compare and Contrast</span><span>Author’s Message</span><span>Theme</span><span>Imagery</span></div>
+        <div class="g3h">Genres</div><div class="g3chips"><span>Realistic Fiction</span><span>Expository Text</span><span>Poetry</span></div>
+        <div class="wp"><b>Extended Writing Project</b> <span class="genre">Realistic Fiction</span></div>
+      </div>
+      <div class="ucard" style="--qc:var(--q3)">
+        <div class="hd"><span class="num">5</span><span class="span">Q3 → Q4 · Mar 8 – Apr 23 · 28 days</span></div>
+        <div class="rd">Responsible Choices and Resources</div>
+        <div class="g3h">Skill focus</div><div class="g3chips"><span>Ask and Answer Question</span><span>Author’s POV</span><span>Cause and Effect</span><span>Summarize</span><span>POV</span><span>Voice</span></div>
+        <div class="g3h">Genres</div><div class="g3chips"><span>Biography</span><span>Fairy Tale</span><span>Argumentative Text</span></div>
+        <div class="wp"><b>Extended Writing Project</b> <span class="genre">Biography</span></div>
+      </div>
+      <div class="ucard" style="--qc:var(--q4)">
+        <div class="hd"><span class="num">6</span><span class="span">Quarter 4 · Apr 26 – Jun 1 · 27 days</span></div>
+        <div class="rd">Setting Goals and Finding Joy</div>
+        <div class="g3h">Skill focus</div><div class="g3chips"><span>Problem and Solution</span><span>Imagery</span><span>Make Predictions</span><span>Theme</span><span>Point of View</span></div>
+        <div class="g3h">Genres</div><div class="g3chips"><span>Biography</span><span>Myth/Drama</span><span>Poetry</span></div>
+        <div class="wp"><b>Extended Writing Project</b> <span class="genre">Research Report</span></div>
+      </div>
+    </div>
+    <p class="g3note"><b>After Unit 6 (June 2 to the last day):</b> EOY or Extension Projects; Continue Small Group Foundational Skills.</p>
+  </section>
+
+
+  <section id="inside">
+    <div class="shead">
+      <div class="t"><h2>Inside the units</h2><span class="cap">Every unit's three genre studies, each opening its Grade 3 Teacher Edition part, with the unit's writing and grammar.</span></div>
+      <span class="count">18 genre studies</span>
+    </div>
+    <div class="qgrid">
+      <div class="qcard" style="--qc:var(--q1)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 1 · Aug 27 – Oct 16</span><span class="mo" style="font-size:1.25rem;">Community and Culture</span></div>
+        <div class="body">
+          <div class="bymonth">
+            <div class="th">Three genre studies</div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 1</div><div class="ev"><div class="evrow"><span class="nm">Narrative Nonfiction</span><span class="kind"><a href="https://drive.google.com/file/d/1WIGYiwL_P-o4fN_cUpt-gfxb9rkQXWa8/view" target="_blank" rel="noopener">Teacher Edition 1A</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 2</div><div class="ev"><div class="evrow"><span class="nm">Realistic Fiction</span><span class="kind"><a href="https://drive.google.com/file/d/1tOnnk472KjfaUytALvb-4UZPdIGYsUbi/view" target="_blank" rel="noopener">Teacher Edition 1B</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 3</div><div class="ev"><div class="evrow"><span class="nm">Argumentative Text</span><span class="kind"><a href="https://drive.google.com/file/d/1nlF_60mCi_CzN8-MYSefQRKD2yMbv3TQ/view" target="_blank" rel="noopener">Teacher Edition 1C</a></span></div></div></div>
+          </div>
+          <div class="g3h">Writing &amp; grammar</div>
+          <p style="margin:.1rem 0 .4rem; font-size:.86rem; color:var(--ink-soft);"><b style="color:var(--ink); font-weight:500;">Personal Narrative</b> · Sentence and Fragments, Commands and Exclamations, Subjects, Predicates, Simple and Compound sentences</p>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/1AQu9MaKBd6SmYqniqtnqfbKoOyhvNozX/view" target="_blank" rel="noopener">Reading/Writing Companion Units 1-2</a><a href="https://drive.google.com/file/d/1gCeJM2gnOB8pxHbAmS65ZsBZjGEgfZo7/view" target="_blank" rel="noopener">Literature Anthology</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=10" target="_blank" rel="noopener">Practice Book Wk 1 · p.10</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=24" target="_blank" rel="noopener">Practice Book Wk 2 · p.24</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=38" target="_blank" rel="noopener">Practice Book Wk 3 · p.38</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=52" target="_blank" rel="noopener">Practice Book Wk 4 · p.52</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=66" target="_blank" rel="noopener">Practice Book Wk 5 · p.66</a><a href="https://drive.google.com/file/d/19y1abN1Ur8nUMvJNQBCM5S9sc05QX75P/view" target="_blank" rel="noopener">District Unit 1 plan</a></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q1)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 2 · Oct 19 – Dec 4</span><span class="mo" style="font-size:1.25rem;">How People Shape Their World</span></div>
+        <div class="body">
+          <div class="bymonth">
+            <div class="th">Three genre studies</div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 1</div><div class="ev"><div class="evrow"><span class="nm">Expository Text</span><span class="kind"><a href="https://drive.google.com/file/d/16dY-r5GXWK-ZHZKUiXR8cCM2EIsVR5my/view" target="_blank" rel="noopener">Teacher Edition 2A</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 2</div><div class="ev"><div class="evrow"><span class="nm">Historical Fiction</span><span class="kind"><a href="https://drive.google.com/file/d/1pPtBojo1Ed-a1Zw0OgX1cTNtDNCTGVhT/view" target="_blank" rel="noopener">Teacher Edition 2B</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 3</div><div class="ev"><div class="evrow"><span class="nm">Poetry</span><span class="kind"><a href="https://drive.google.com/file/d/1uBj9yqfUnFz4yH5JQ_ebqTTBQruShoJY/view" target="_blank" rel="noopener">Teacher Edition 2C</a></span></div></div></div>
+          </div>
+          <div class="g3h">Writing &amp; grammar</div>
+          <p style="margin:.1rem 0 .4rem; font-size:.86rem; color:var(--ink-soft);"><b style="color:var(--ink); font-weight:500;">Expository Essay</b> · Nouns, Commas, Apostrophe</p>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/1AQu9MaKBd6SmYqniqtnqfbKoOyhvNozX/view" target="_blank" rel="noopener">Reading/Writing Companion Units 1-2</a><a href="https://drive.google.com/file/d/1gCeJM2gnOB8pxHbAmS65ZsBZjGEgfZo7/view" target="_blank" rel="noopener">Literature Anthology</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=80" target="_blank" rel="noopener">Practice Book Wk 1 · p.80</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=94" target="_blank" rel="noopener">Practice Book Wk 2 · p.94</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=108" target="_blank" rel="noopener">Practice Book Wk 3 · p.108</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=122" target="_blank" rel="noopener">Practice Book Wk 4 · p.122</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=136" target="_blank" rel="noopener">Practice Book Wk 5 · p.136</a><a href="https://drive.google.com/file/d/1hJyFpn6HMuxL2lHckEiwM72wI1iqvoru/view" target="_blank" rel="noopener">District Unit 2 plan</a></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q2)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 3 · Dec 7 – Jan 22</span><span class="mo" style="font-size:1.25rem;">Exploring the Natural and Human World</span></div>
+        <div class="body">
+          <div class="bymonth">
+            <div class="th">Three genre studies</div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 1</div><div class="ev"><div class="evrow"><span class="nm">Expository Text</span><span class="kind"><a href="https://drive.google.com/file/d/11AIhWMp_g2FF1bf64FA2S2aXauJLot06/view" target="_blank" rel="noopener">Teacher Edition 3A</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 2</div><div class="ev"><div class="evrow"><span class="nm">Folktale</span><span class="kind"><a href="https://drive.google.com/file/d/1zgeEP1eWKpYb3GZEPfz_ceOmKNMzgjrZ/view" target="_blank" rel="noopener">Teacher Edition 3B</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 3</div><div class="ev"><div class="evrow"><span class="nm">Expository Text</span><span class="kind"><a href="https://drive.google.com/file/d/10MqAvISv_Sgzh0HO4XJ-0Gf0mt6HND-j/view" target="_blank" rel="noopener">Teacher Edition 3C</a></span></div></div></div>
+          </div>
+          <div class="g3h">Writing &amp; grammar</div>
+          <p style="margin:.1rem 0 .4rem; font-size:.86rem; color:var(--ink-soft);"><b style="color:var(--ink); font-weight:500;">Feature Article</b> · Verbs, Quotation Marks</p>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/1-iexY6dIkaf3iG8bSWd3vJfHSmWnksfS/view" target="_blank" rel="noopener">Reading/Writing Companion Units 3-4</a><a href="https://drive.google.com/file/d/1gCeJM2gnOB8pxHbAmS65ZsBZjGEgfZo7/view" target="_blank" rel="noopener">Literature Anthology</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=150" target="_blank" rel="noopener">Practice Book Wk 1 · p.150</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=164" target="_blank" rel="noopener">Practice Book Wk 2 · p.164</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=178" target="_blank" rel="noopener">Practice Book Wk 3 · p.178</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=192" target="_blank" rel="noopener">Practice Book Wk 4 · p.192</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=206" target="_blank" rel="noopener">Practice Book Wk 5 · p.206</a></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q3)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 4 · Jan 25 – Mar 5</span><span class="mo" style="font-size:1.25rem;">Adapting, Learning, and Leading by Example</span></div>
+        <div class="body">
+          <div class="bymonth">
+            <div class="th">Three genre studies</div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 1</div><div class="ev"><div class="evrow"><span class="nm">Realistic Fiction</span><span class="kind"><a href="https://drive.google.com/file/d/1gL5SwY_aJP7yBf6-p2OroUHaTtA_mSdU/view" target="_blank" rel="noopener">Teacher Edition 4A</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 2</div><div class="ev"><div class="evrow"><span class="nm">Expository Text</span><span class="kind"><a href="https://drive.google.com/file/d/1aKW5TzyQOLbWrhxd3K1aFhUM2TcAJYFr/view" target="_blank" rel="noopener">Teacher Edition 4B</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 3</div><div class="ev"><div class="evrow"><span class="nm">Poetry</span><span class="kind"><a href="https://drive.google.com/file/d/1QfZFrj362nRv0hIC9pziMED735KyZFde/view" target="_blank" rel="noopener">Teacher Edition 4C</a></span></div></div></div>
+          </div>
+          <div class="g3h">Writing &amp; grammar</div>
+          <p style="margin:.1rem 0 .4rem; font-size:.86rem; color:var(--ink-soft);"><b style="color:var(--ink); font-weight:500;">Realistic Fiction</b> · Verbs, Contractions with Not, Complex Sentences</p>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/1-iexY6dIkaf3iG8bSWd3vJfHSmWnksfS/view" target="_blank" rel="noopener">Reading/Writing Companion Units 3-4</a><a href="https://drive.google.com/file/d/1gCeJM2gnOB8pxHbAmS65ZsBZjGEgfZo7/view" target="_blank" rel="noopener">Literature Anthology</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=220" target="_blank" rel="noopener">Practice Book Wk 1 · p.220</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=234" target="_blank" rel="noopener">Practice Book Wk 2 · p.234</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=248" target="_blank" rel="noopener">Practice Book Wk 3 · p.248</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=262" target="_blank" rel="noopener">Practice Book Wk 4 · p.262</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=276" target="_blank" rel="noopener">Practice Book Wk 5 · p.276</a></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q3)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 5 · Mar 8 – Apr 23</span><span class="mo" style="font-size:1.25rem;">Responsible Choices and Resources</span></div>
+        <div class="body">
+          <div class="bymonth">
+            <div class="th">Three genre studies</div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 1</div><div class="ev"><div class="evrow"><span class="nm">Biography</span><span class="kind"><a href="https://drive.google.com/file/d/19nZdTBDglPR2aCZwqHtl2-fBPHlKFOc6/view" target="_blank" rel="noopener">Teacher Edition 5A</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 2</div><div class="ev"><div class="evrow"><span class="nm">Fairy Tale</span><span class="kind"><a href="https://drive.google.com/file/d/1Gj3_QkOxGwKo4BsHrrurN7TN8USIsjqo/view" target="_blank" rel="noopener">Teacher Edition 5B</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 3</div><div class="ev"><div class="evrow"><span class="nm">Argumentative Text</span><span class="kind"><a href="https://drive.google.com/file/d/1z_M6etdnP1AAWlHZXl7Agv7s2NpfZ-Nc/view" target="_blank" rel="noopener">Teacher Edition 5C</a></span></div></div></div>
+          </div>
+          <div class="g3h">Writing &amp; grammar</div>
+          <p style="margin:.1rem 0 .4rem; font-size:.86rem; color:var(--ink-soft);"><b style="color:var(--ink); font-weight:500;">Biography</b> · Pronouns</p>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/1M7FNOK3ThVTMOaQbGQxiqUKlrf8ZC06D/view" target="_blank" rel="noopener">Reading/Writing Companion Units 5-6</a><a href="https://drive.google.com/file/d/1gCeJM2gnOB8pxHbAmS65ZsBZjGEgfZo7/view" target="_blank" rel="noopener">Literature Anthology</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=290" target="_blank" rel="noopener">Practice Book Wk 1 · p.290</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=304" target="_blank" rel="noopener">Practice Book Wk 2 · p.304</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=318" target="_blank" rel="noopener">Practice Book Wk 3 · p.318</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=332" target="_blank" rel="noopener">Practice Book Wk 4 · p.332</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=346" target="_blank" rel="noopener">Practice Book Wk 5 · p.346</a></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q4)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 6 · Apr 26 – Jun 1</span><span class="mo" style="font-size:1.25rem;">Setting Goals and Finding Joy</span></div>
+        <div class="body">
+          <div class="bymonth">
+            <div class="th">Three genre studies</div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 1</div><div class="ev"><div class="evrow"><span class="nm">Biography</span><span class="kind"><a href="https://drive.google.com/file/d/1Q5ndu5lvvHqBHmXgePhHWbthum0JwKiW/view" target="_blank" rel="noopener">Teacher Edition 6A</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 2</div><div class="ev"><div class="evrow"><span class="nm">Myth / Drama</span><span class="kind"><a href="https://drive.google.com/file/d/1JQ1LiCDHYiWBegInf_ug8_GeSWhyqOzP/view" target="_blank" rel="noopener">Teacher Edition 6B</a></span></div></div></div>
+            <div class="morow"><div class="mn" style="font-size:.74rem;">GS 3</div><div class="ev"><div class="evrow"><span class="nm">Poetry</span><span class="kind"><a href="https://drive.google.com/file/d/1UHg0lBrU1_qqUWTpyTDLUWGBuWobviol/view" target="_blank" rel="noopener">Teacher Edition 6C</a></span></div></div></div>
+          </div>
+          <div class="g3h">Writing &amp; grammar</div>
+          <p style="margin:.1rem 0 .4rem; font-size:.86rem; color:var(--ink-soft);"><b style="color:var(--ink); font-weight:500;">Research Report</b> · Adjectives, Adverbs, Prepositions</p>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/1M7FNOK3ThVTMOaQbGQxiqUKlrf8ZC06D/view" target="_blank" rel="noopener">Reading/Writing Companion Units 5-6</a><a href="https://drive.google.com/file/d/1gCeJM2gnOB8pxHbAmS65ZsBZjGEgfZo7/view" target="_blank" rel="noopener">Literature Anthology</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=360" target="_blank" rel="noopener">Practice Book Wk 1 · p.360</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=374" target="_blank" rel="noopener">Practice Book Wk 2 · p.374</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=388" target="_blank" rel="noopener">Practice Book Wk 3 · p.388</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=402" target="_blank" rel="noopener">Practice Book Wk 4 · p.402</a><a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view#page=416" target="_blank" rel="noopener">Practice Book Wk 5 · p.416</a></div>
+        </div>
+      </div>
+    </div>
+    <p class="g3note"><b>How the genre studies were matched.</b> Each Teacher Edition part was checked from its own pages: the Grade 3 code in its title where present, the unit number printed inside, and the genre words in its opening pages. The order agrees with the genre list in the Grade 3 pacing guide. Unit 3's pacing guide lists only "Expository Text, Folktale"; its third part (3C) is expository again.</p>
+  </section>
+
+
+  <section id="weeks">
+    <div class="shead">
+      <div class="t"><h2>Week by week</h2><span class="cap">Units 1–3, week by week, from the district's Grade 3 Week at a Glance for Quarters 1 and 2.</span></div>
+      <span class="count">18 weeks · to 1/22</span>
+    </div>
+    <div class="g3scroll"><table class="g3wk">
+      <thead><tr><th>Dates</th><th>Unit · genre (as written)</th><th>Essential question</th><th>Testing</th></tr></thead>
+      <tbody>
+        <tr><td class="dt">8/27 – 9/1</td><td><b>Unit 1</b> · Narrative Nonfiction</td><td>How do people from different countries contribute to a community?</td><td><span style="opacity:.6;">—</span></td></tr>
+        <tr><td class="dt">9/8 – 9/11</td><td><b>Unit 1</b> · Narrative Nonfiction</td><td>How do people from different countries contribute to a community?</td><td><span class="ts">QPS Assessment 9/8-9/11</span></td></tr>
+        <tr><td class="dt">9/14 – 9/18</td><td><b>Unit 1</b> · Narrative Nonfiction and Realistic Fiction</td><td>What can traditions teach you about cultures?<details><summary style="cursor:pointer; font-size:.8rem;">Readings &amp; pages</summary><div style="font-size:.8rem; margin-top:.3rem;">Day 9-10 REREAD RWC 23</div></details></td><td><span style="opacity:.6;">—</span></td></tr>
+        <tr><td class="dt">9/22 – 9/25</td><td><b>Unit 1</b> · Realistic Fiction</td><td>What can traditions teach you about cultures?</td><td><span class="ts">DIBELS BOY Assessment (9/22-10/7)</span></td></tr>
+        <tr><td class="dt">9/28 – 10/2</td><td><b>Unit 1</b> · Realistic Fiction and Argumentative Text</td><td>How do landmarks help us understand our country’s story?</td><td><span class="ts">DIBELS BOY Assessment 9/22-10/7</span><span class="ts">FIAB Interim Opportunity 1 Making and Supporting Inferences Literary 9/28-10/2</span></td></tr>
+        <tr><td class="dt">10/5 – 10/9</td><td><b>Unit 1</b> · Argumentative Text and EWP Narrative Essay Day 1 and 2</td><td>How does trying our best help us grow?</td><td><span class="ts">DIBELS BOY Assessment 9/22-10/7</span></td></tr>
+        <tr><td class="dt">10/13 – 10/16</td><td><b>Unit 2</b> · Expository Text</td><td>How do people make government work?<details><summary style="cursor:pointer; font-size:.8rem;">Readings &amp; pages</summary><div style="font-size:.8rem; margin-top:.3rem;">Day 1 Blast Back Article &quot;Let’s Vote On It” and Intro Video: TE 20-21 Interactive Read: “All About Elections” T23 Day 1 Talk About RWC p. 102-103</div></details></td><td><span style="opacity:.6;">—</span></td></tr>
+        <tr><td class="dt">10/19 – 10/23</td><td><b>Unit 2</b> · Expository Text</td><td>How do people make government work?<details><summary style="cursor:pointer; font-size:.8rem;">Readings &amp; pages</summary><div style="font-size:.8rem; margin-top:.3rem;">Day 2 READ Shared Reading: &quot;Every Vote Counts&quot; TE 24-29 ACT Box T26, 27, 28, 29 Day 3 REREAD Shared Reading: &quot;Every Vote Counts&quot; T32-33, T34-35, Day 4 REREAD Shared Reading: &quot;Every Vote Counts&quot; T36-37, T38-39, T40-41 Day 5 and 6 Anchor Text: Vote! TE 45A-45V READ Skill questions, ACT Box T45B, 45C, ACT Box T45E 💡 T45F ACT Box T45G ACT Box T45I ACT Box T45K ACT Box T45M 💡 T45N ACT Box T45O ACT Box T45Q-R ACT Box T45S 💡 T45T Summarize TE45V, T46-47 Day 2 Shared Read p.104-109 READ Day 3 Shared Read REREAD p110-111, Day 3-4 REREAD p 112-113, p114-115</div></details></td><td><span class="ts">IAB: Read Literary Text Interim Opp 1 10/19-10/23</span></td></tr>
+        <tr><td class="dt">10/26 – 10/30</td><td><b>Unit 2</b> · Expository Text and Historical Fiction LAST WEEK OF THE QUARTER</td><td>Why do people immigrate to new places?<details><summary style="cursor:pointer; font-size:.8rem;">Readings &amp; pages</summary><div style="font-size:.8rem; margin-top:.3rem;">Day 7 and 8 Anchor Text: Vote! TE 45A-45V REREAD Skill questions, Stop and Check T45D, T45L, T45Q Day 9 Paired Selection: A Plan for the People T47A-47D READ and REREAD ACT Box T47A ACT Box T47C Day 10 Paired Selection: A Plan for the People T47A-47D Integrate: Connections 47D REREAD Analyze the Text TE 47D Author’s Craft T48-49 Week 3 starts Day 1 Blast Back Article &quot;Leaving Home” and Intro Video: T 120-121 Interactive Read: “Our Story Cloth” T123 Day 7 and 8 Analyze Text p 118-120 Day 8 RWC p 121 Day 10 RWC p 122-124 Week 3 starts Day 1Talk About It RWC 136-137</div></details></td><td><span style="opacity:.6;">—</span></td></tr>
+        <tr><td class="dt">11/2 – 11/6</td><td><b>Unit 2</b> · Historical Fiction FIRST WEEK of QUARTER 2</td><td>Why do people immigrate to new places?<details><summary style="cursor:pointer; font-size:.8rem;">Readings &amp; pages</summary><div style="font-size:.8rem; margin-top:.3rem;">Day 2 READ Shared Reading: &quot;Sailing to America&quot; TE 122-129 Make Predictions TE125, TE126, TE127, TE128, Think Aloud Make Predictions TE125 Vocab TE 124, 125 ACT Box Connection of Ideas TE127, TE128 Day 3 REREAD Shared Reading: &quot;Sailing to America&quot; TE 122-129 Theme TE125, TE126, TE127, TE 128, TE129 Think Aloud Theme TE125 Day 4 REREAD Shared Reading: &quot;Sailing to America&quot; TE 122-129 Craft &amp; Structure TE138-139 Day 5 Anchor Text: The Castle on Hester Street TE 145A-145R READ Make Predictions TE145D, TE145J, TE145L, TE145M, Stop and Check TE145H, TE124I ACT Box Prior Knowledge TE145B ACT Box Sentence Structure TE145E, TE145M ACT Box Connection of ideas TE145G 💡 Inferences T145F, 141H Day 2 Shared Read p. 138-1143 READ TE 122-129 Vocab RWC p 144-145 TE130-131 Make Predictions p146 TE132-133 Day 3 Shared Read REREAD Events and Illustrations p.147 TE 134-135, Theme p148-149, TE136-137 Day 4 Shared Read REREAD Craft and Structure p.139-143 TE138-139</div></details></td><td><span style="opacity:.6;">—</span></td></tr>
+        <tr><td class="dt">11/9 – 11/13</td><td><b>Unit 2</b> · Historical Fiction</td><td>Why do people immigrate to new places?<details><summary style="cursor:pointer; font-size:.8rem;">Readings &amp; pages</summary><div style="font-size:.8rem; margin-top:.3rem;">Day 6 Anchor Text: The Castle on Hester Street TE 145A-145R READ Theme TE145C, TE145E, TE145G, T145K, 145O Vocabulary T145E, T145L, T145 Stop and Check T145P ACT Box Connection of Ideas TE145O ACT Box Vocabulary 145K Day 7 Anchor Text: The Castle on Hester Street TE 145A-145R REREAD Author’s Craft TE145F, TE145H, TE145J, TE145L, TE145N, TE145Q Spotlight on Idioms TE145F Day 8 Anchor Text: The Castle on Hester Street TE 145A-145R REREAD Author’s Craft TE145F, TE145H, TE145J, TE145L, TE145N, TE145Q Respond to Writing TE146-147 Day 9 Paired Selection: &quot;Next Stop, America!&quot; TE147A-147D READ Visualize TE147B Main Idea TE147C ACT Box Vocabulary TE147A -147B Day 10 Paired Selection: &quot;Next Stop, America!&quot; TE147A-147D Author Craft: Cause and Effect TE147B, TE147C Author&#x27;s Craft TE148-149 Day 8 Anchor Text Analyze Text RWC 152-154 TE 145R Day 10 Paired Selection RWC p 156-158 TE147D Author&#x27;s Craft p. 159 TE148-149</div></details></td><td><span class="ts">Progress Monitoring DIBELS 11/9</span></td></tr>
+        <tr><td class="dt">11/16 – 11/24</td><td><b>Unit 2</b> · Poetry</td><td>How do people figure things out?<details><summary style="cursor:pointer; font-size:.8rem;">Readings &amp; pages</summary><div style="font-size:.8rem; margin-top:.3rem;">Day 1 Talk About It TE218-219 Background Video TE218 and Blast Back Assignment: “I Spy with My Little Eyes” TE219 Introduce Genre TE220 Interactive Read “New Bike, Old Bike” TE221 Day 2 READ Shared Reading: &quot;Empanada Day&quot; and &quot;Cold Feet&quot; and &quot;Our Washing Machine&quot; and &quot;Bugged&quot; TE 222-225 Alliteration/ Rhyme TE223 Think Aloud Alliteration TE223 TE224, TE225, Vocabulary: Similes / Context Clues TE223, Think Aloud Simile TE223, TE225 ACT Box Vocabulary TE224 Day 3 REREAD Share Read &quot;Empanada Day&quot; and &quot;Cold Feet&quot; and &quot;Our Washing Machine&quot; and &quot;Bugged&quot; TE 222-225 Point of View TE223, TE224, TE225 Think Aloud Point of View TE223 Literary Elements TE228-229 Day 4 REREAD Shared Reading: &quot;Empanada Day&quot; and &quot;Cold Feet&quot; and &quot;Our Washing Machine&quot; and &quot;Bugged&quot; TE 222-225 Point of View TE232-233 Author&#x27;s Craft TE234-235 💡Make Inferences T235 Day 5 Anchor Text: &quot;The Inventor Thinks Up Helicopters&quot; and &quot;Ornithopter&quot; TE 241A-241D READ Skill questions Literary Elements Rhyme TE241B ACT Box Genre/Simile T241B ACT Box Vocab T241C Point of View T241C Author&#x27;s Craft TE241B, 241C Analyze the Text TE 241D Day 6 and 7 Catch-up or Thanksgiving Readings Day 1Talk About It RWC 162-163 TE218-219 Day 2 Shared Read p. 164-167 READ TE 222-225 Vocab p. 168-169 TE 226-227 Day 3 Shared Read REREAD Alliteration and Rhyme p. 170 TE 228-229 Day 4 Shared Read REREAD Comprehension Point of View p172-173, TE232-233 Craft and structure p 165-167, TE230-231 Day 5 Anchor Text Analyze the Text RWC p.176-177 TE241D</div></details></td><td><span style="opacity:.6;">—</span></td></tr>
+        <tr><td class="dt">11/30 – 12/4</td><td><b>Unit 2</b> · EWP: Expository Essay</td><td></td><td><span class="ts">Progress Monitoring DIBELS 11/30</span></td></tr>
+        <tr><td class="dt">12/7 – 12/11</td><td><b>Unit 3</b> · Realistic Fiction</td><td>What do we know about the Earth and its neighbors?<details><summary style="cursor:pointer; font-size:.8rem;">Readings &amp; pages</summary><div style="font-size:.8rem; margin-top:.3rem;">Day 1 Talk About It TE 20-21 Intro Video TE20 Blast Back! “Eyes in the Sky” TE21 Introduce the Genre TE22 Interactive Read “Our Home the Solar System” TE23 Day 2 READ Shared Reading: &quot;Earth and Its Neighbors&quot; TE 24-29 Day 1 Talk About RWC p. viii-1 TE 21 Day 2 Shared Read p. 2-7 READ TE24-29</div></details></td><td><span class="ts">FIAB: Make &amp; Support Inferences in Informational Text Interim Opp 1 12/7-12/11</span></td></tr>
+        <tr><td class="dt">12/14 – 12/22</td><td><b>Unit 3</b> · Realistic Fiction</td><td>What do we know about the Earth and its neighbors?<details><summary style="cursor:pointer; font-size:.8rem;">Readings &amp; pages</summary><div style="font-size:.8rem; margin-top:.3rem;">Think Aloud TE25 Summarize and Main Idea ACT Box Organization TE26</div></details></td><td><span style="opacity:.6;">—</span></td></tr>
+        <tr><td class="dt">1/4 – 1/8</td><td><b>Unit 3</b> · Biography</td><td>What makes different animals unique?</td><td><span style="opacity:.6;">—</span></td></tr>
+        <tr><td class="dt">1/11 – 1/15</td><td><b>Unit 3</b> · Biography</td><td>What makes different animals unique?</td><td><span class="ts">DIBELS MOY 1/11-1/25</span><span class="ts">IAB: Read Informational Text Interim Opp 1 1/11-1/15</span></td></tr>
+        <tr><td class="dt">1/19 – 1/22</td><td><b>Unit 3</b> · Argumentative Text</td><td>How is each event in history unique?</td><td><span class="ts">DIBELS MOY 1/11-1/25</span></td></tr>
+      </tbody>
+    </table></div>
+    <p class="g3note"><b>Where the Week at a Glance and the pacing guide disagree.</b>
+      (1) The Q1 file starts Unit 2 on 10/13 (writing-project days 3–5 plus an Expository week); the pacing guide starts it on 10/19.
+      (2) The Q2 file labels Unit 3's weeks "Realistic Fiction", "Biography" and "Argumentative Text", but its Week 1 shared read is the expository text "Earth and Its Neighbors", and the pacing guide and Teacher Edition give Unit 3 as Expository / Folktale / Expository. Weeks 3–5 have no readings filled in.
+      (3) The Q1 file ends BOY DIBELS on 10/7; the Literacy Curriculum Timeline ends it on 10/6.
+      The genre labels above are copied as written. When the Grade 3 folder was read on Dec 1, it held Week at a Glance files for Quarters 1 and 2 only; Units 4–6 are on this page at the unit level.</p>
+  </section>
+
+
+  <section id="phonics">
+    <div class="shead">
+      <div class="t"><h2>Foundational skills</h2><span class="cap">Each unit's phonics from the Grade 3 pacing guide, with its Wonders decodable passages; small-group phonics is in the HILL toolkit.</span></div>
+      <span class="count">where phonics is</span>
+    </div>
+    <div class="qgrid">
+      <div class="qcard" style="--qc:var(--q1)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 1 · whole group</span><span class="mo" style="font-size:1.15rem;">Community and Culture</span></div>
+        <div class="body">
+          <ul class="g3list"><li>Short vowels: a, i</li><li>Short vowels: e, o, u</li><li>Final e</li><li>Long a: ay, ai, a_e, ea, eigh, ei, ey</li><li>Long o: o, ow, o_e, oa, oe</li></ul>
+          <div class="g3h">Wonders decodable passages · 16</div>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/1QfZR9f-6AyMxxn4e8m6qReK9hXRiarqN/view" target="_blank" rel="noopener">Bad Dog</a><a href="https://drive.google.com/file/d/1ypwpz8E3zdo0U9XRBIFExyRYzwBb5qq6/view" target="_blank" rel="noopener">Camping with Dad</a><a href="https://drive.google.com/file/d/1RfLEymKG_wq2AyG2BAAcT725nmSZJm9a/view" target="_blank" rel="noopener">Eight at Last</a><a href="https://drive.google.com/file/d/1R6wZ9qEXf8w8iuoRYEbI20RVbQoo-TvS/view" target="_blank" rel="noopener">Fun Classes</a><a href="https://drive.google.com/file/d/10da-1IxCO2KBWth3tvTk-aHWJw78XbQk/view" target="_blank" rel="noopener">Going Fishing</a><a href="https://drive.google.com/file/d/1PokTdH6U4AdJH3ZUh0ga6noxdtGBsPH6/view" target="_blank" rel="noopener">Great Grandma Gail</a><a href="https://drive.google.com/file/d/1kDPFJszTt25Ni4QPnRFD37l7h1yQ6Gqk/view" target="_blank" rel="noopener">Ice Fishing with Jake</a><a href="https://drive.google.com/file/d/1OVP1h6jOuPqIfkp5_7JJcZo1BbKp8CWR/view" target="_blank" rel="noopener">Kit is In</a><a href="https://drive.google.com/file/d/1ISGYHkRRn0MFHfiiCgctJ2gnx5zUXADD/view" target="_blank" rel="noopener">Making a Dog Listen</a><a href="https://drive.google.com/file/d/1CTJEkPFOcORIZx2xVj1PWHYoJcPSHqjB/view" target="_blank" rel="noopener">My Mom</a><a href="https://drive.google.com/file/d/1QDJ_eK5FdQR3BlG5Wb-1bQktP0kFZ6jW/view" target="_blank" rel="noopener">Paint Jobs</a><a href="https://drive.google.com/file/d/1_ET9safk2ElsfZJgRanKfcx1I5O4XQHx/view" target="_blank" rel="noopener">Pet Hen</a><a href="https://drive.google.com/file/d/11lGWwBu0YpdszI1d-rd_5qWMZlJHCvFe/view" target="_blank" rel="noopener">Pick Liz</a><a href="https://drive.google.com/file/d/1-U8u0X27O8JGENgEGEzn6kuZxXPFATR1/view" target="_blank" rel="noopener">Planning a Trip</a><a href="https://drive.google.com/file/d/1uQWuu7zrz_NAVgUCMxLWCEoKy0t0hTff/view" target="_blank" rel="noopener">The Lake</a><a href="https://drive.google.com/file/d/1ZBWCuO0dyUPAuAJeVLmU4GJwZt7B3Avs/view" target="_blank" rel="noopener">Tug</a></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q1)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 2 · whole group</span><span class="mo" style="font-size:1.15rem;">How People Shape Their World</span></div>
+        <div class="body">
+          <ul class="g3list"><li>Long i: I, ie, igh, i_e, y;</li><li>Long u: u, u_e, ew</li><li>Long e: e, ea, ee, e_e, ie, ey, y</li><li>Words with Silent Letters</li><li>Three-Letter Blends</li></ul>
+          <div class="g3h">Wonders decodable passages · 20</div>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/1sqioofnuxucGTf7mstIyO26wAX3IHm4d/view" target="_blank" rel="noopener">A Fairy Tale</a><a href="https://drive.google.com/file/d/1a0U30K31H_Bi_GRtvB-6skru1mSYJOMT/view" target="_blank" rel="noopener">A New Game</a><a href="https://drive.google.com/file/d/1Pd8S7hc84QO6HLvZuBFKbZ1F2WCYyVco/view" target="_blank" rel="noopener">Baby Animals</a><a href="https://drive.google.com/file/d/1VLWysu0QenpfJ4g1owb1YCxS7v24f8J8/view" target="_blank" rel="noopener">Baking Pies</a><a href="https://drive.google.com/file/d/1td0HvfLHOQx1r26oPlU6LO8WFCMNdHXj/view" target="_blank" rel="noopener">Bobbie Likes Bugs</a><a href="https://drive.google.com/file/d/1p_Rj6W-2fsSA2XhoVPOgrhOcoPId0K7p/view" target="_blank" rel="noopener">Dog Pictures</a><a href="https://drive.google.com/file/d/1yB4hf09Z5LlLc6eQX4nKGjq08okmlues/view" target="_blank" rel="noopener">Guessing Game</a><a href="https://drive.google.com/file/d/1fRL3ntzVDVjcTUcfLx4BxlVgidN5s1ln/view" target="_blank" rel="noopener">Gus</a><a href="https://drive.google.com/file/d/1GCTAKV5DODAPhuFvvcZeT0AqlBR1kooe/view" target="_blank" rel="noopener">Huge Balloons</a><a href="https://drive.google.com/file/d/1zH4oY5_qx7keHxrhDfb9ae56-t49ukb8/view" target="_blank" rel="noopener">Mikes Kite</a><a href="https://drive.google.com/file/d/1bHEzhPn4Q-5QMCb0W-396rbe8zINinjc/view" target="_blank" rel="noopener">My Bunny Story</a><a href="https://drive.google.com/file/d/19ht6IqGSg-GFCDVPhRWDkbvfypkfHOao/view" target="_blank" rel="noopener">New Tune</a><a href="https://drive.google.com/file/d/18s6D-zO1Fji7t77Ni1SNOKlhLLZYeeYd/view" target="_blank" rel="noopener">Sharks</a><a href="https://drive.google.com/file/d/1KZyYg0i7oczit4CDsC5NtoLxISek8Llk/view" target="_blank" rel="noopener">Skateboarding</a><a href="https://drive.google.com/file/d/1PH8Fjde_1N7YVLuD_UeS3oh90Mc2U5go/view" target="_blank" rel="noopener">Sounds</a><a href="https://drive.google.com/file/d/1-qT2Axg_V6WewpdIaoJaILvjZp70Qrkg/view" target="_blank" rel="noopener">Sweet Peaches</a><a href="https://drive.google.com/file/d/1xvDt6JMV85uKw_Dk25Or_1VLpMYZ0YaE/view" target="_blank" rel="noopener">Tashas Fish</a><a href="https://drive.google.com/file/d/1ava9ozkg55GfGzqrCcnxwSld_KBC6T-u/view" target="_blank" rel="noopener">The Black Mamba</a><a href="https://drive.google.com/file/d/13_EVrnBiAqRHRKaoy6YNNb5TPgiQNbzX/view" target="_blank" rel="noopener">The Hike</a><a href="https://drive.google.com/file/d/1kvMCyj7AWx34oP8M861frEI95On8g8P8/view" target="_blank" rel="noopener">The Squid</a></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q2)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 3 · whole group</span><span class="mo" style="font-size:1.15rem;">Exploring the Natural and Human World</span></div>
+        <div class="body">
+          <ul class="g3list"><li>r-Controlled Vowels</li><li>Prefixes: pre-, dis-, mis-</li><li>Diphthongs /oi/ and /ou/</li></ul>
+          <div class="g3h">Wonders decodable passages · 14</div>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/1KG6EvLDBl2UL9yXQMyFUMIrS3XecEyHr/view" target="_blank" rel="noopener">Earl the Bird</a><a href="https://drive.google.com/file/d/1QOnPa9c1gv8HXNuUKXCBa2Bew_ejLzTC/view" target="_blank" rel="noopener">A Good Duck</a><a href="https://drive.google.com/file/d/1twF6japrjg6KnpY3vJPGgKi8If0JJ-Cg/view" target="_blank" rel="noopener">A Good Plan</a><a href="https://drive.google.com/file/d/1WrtvVUQf28KcCT0BCwPOUnx61oYcrnoQ/view" target="_blank" rel="noopener">A Tree Can Share</a><a href="https://drive.google.com/file/d/16IF4gWiHD9yw8UnUJBHiIG9ayNScs_ym/view" target="_blank" rel="noopener">A Turn in the Race</a><a href="https://drive.google.com/file/d/1596g07PoG-gXofaWWdd36zeq67hL13qO/view" target="_blank" rel="noopener">Before Fall</a><a href="https://drive.google.com/file/d/13spzQ7egjHfw_iYhR5q3-rutE18sjdEK/view" target="_blank" rel="noopener">Color INCOMPLETE</a><a href="https://drive.google.com/file/d/1dUDcqmtoz159I7WRJSQzCdwy296e3WlC/view" target="_blank" rel="noopener">Joy Looks for Mouse</a><a href="https://drive.google.com/file/d/11CMYd0MjtBW8yvJq-Mn5Y7fZfVlzE8p4/view" target="_blank" rel="noopener">Kia and Mia at Home</a><a href="https://drive.google.com/file/d/11ddqzt227kznqL6aEB7SjmZN2etmJneR/view" target="_blank" rel="noopener">Not Fair</a><a href="https://drive.google.com/file/d/1a4BOVjvL42QMxfySakoCRGf95eNpx4RZ/view" target="_blank" rel="noopener">Snow</a><a href="https://drive.google.com/file/d/1TWPR5ed6r8NfIYjwayJnBgc86Q54EPhW/view" target="_blank" rel="noopener">The Long Walk</a><a href="https://drive.google.com/file/d/1GDFIOOTya5wp0qrS7reHhyv29tv1k0d6/view" target="_blank" rel="noopener">The Phone Call</a><a href="https://drive.google.com/file/d/1I_CuuOy_gBQHq8IqODabIJcPCWfS9aNP/view" target="_blank" rel="noopener">Today is the Day INCOMPLETE</a></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q3)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 4 · whole group</span><span class="mo" style="font-size:1.15rem;">Adapting, Learning, and Leading by Example</span></div>
+        <div class="body">
+          <ul class="g3list"><li>/ü/: oo, ew, u_e, ue, u, ui, ou; /u/: oo, ou</li><li>Plural Words</li><li>Variant Vowel /ô/</li><li>Homophones</li><li>Soft c and g</li></ul>
+          <div class="g3h">Wonders decodable passages · 16</div>
+          <div class="g3chips"><a href="https://drive.google.com/file/d/14GRRV-YUaBxB7UDKmcjpV6PXftvQZPg0/view" target="_blank" rel="noopener">By the Sea</a><a href="https://drive.google.com/file/d/1d9453AX7vcCkijO8lDJEYZjDsTz8ylTn/view" target="_blank" rel="noopener">A Special Painting</a><a href="https://drive.google.com/file/d/1a-e22-aQ7dJ8Y00mc6TKVwlV07vGRjKw/view" target="_blank" rel="noopener">Charlies Seafood Place</a><a href="https://drive.google.com/file/d/1cnpb59NNPKY_cXZkaR7BTRzg6bfwZIF1/view" target="_blank" rel="noopener">Food for Birds</a><a href="https://drive.google.com/file/d/1qz-NYxXt63nrcLhvyu-I4p18bQ5N4PLe/view" target="_blank" rel="noopener">Frogs and Toads</a><a href="https://drive.google.com/file/d/18FX5j3OU3nEf_Ts7ldjpS0T9Ls0gfvD2/view" target="_blank" rel="noopener">Hurry Pet</a><a href="https://drive.google.com/file/d/1RE1LrdWdz49OHDAFRBOmRDJs6qu_OkEM/view" target="_blank" rel="noopener">Mountain Roads</a><a href="https://drive.google.com/file/d/1y12_F6uF6U0H0S251Dh2mR6M8usdlCip/view" target="_blank" rel="noopener">Museums</a><a href="https://drive.google.com/file/d/1cqIXQ7iw1HbLoTWF-B_Ys1IuDq66Vg-K/view" target="_blank" rel="noopener">Sick Boy</a><a href="https://drive.google.com/file/d/1Di5Nc-5doPUonvuOkCHQfyx6mxbzDB4l/view" target="_blank" rel="noopener">Soup for Lunch</a><a href="https://drive.google.com/file/d/1yXgaETZAASKVSXMba7VxT7mMType206b/view" target="_blank" rel="noopener">Telescopes</a><a href="https://drive.google.com/file/d/1J0TmEiWPUa_zZua4PKV5QUlIDg3Ii1TV/view" target="_blank" rel="noopener">The Bears</a><a href="https://drive.google.com/file/d/1taeWkcH0Z7f88XgQEY7Kgt9qiZ7vb1_d/view" target="_blank" rel="noopener">The Birdhouse</a><a href="https://drive.google.com/file/d/1nFjfS78v_QKyZkE6vgLc8_UVGpv43Z9P/view" target="_blank" rel="noopener">The Deer</a><a href="https://drive.google.com/file/d/1jVImcxx_Py4_v7A1MHRVj-7DJA4JUcUF/view" target="_blank" rel="noopener">The Virginia Quarter</a><a href="https://drive.google.com/file/d/1K2NnuKqFjjHDHLy8r8DMnLhcq11t3UAg/view" target="_blank" rel="noopener">Which Dog</a></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q3)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 5 · whole group</span><span class="mo" style="font-size:1.15rem;">Responsible Choices and Resources</span></div>
+        <div class="body">
+          <ul class="g3list"><li>Compound Words</li><li>Inflectional Endings</li><li>Syllabication: Closed Syllables</li><li>Inflectional Endings, y to i</li><li>Open Syllables</li></ul>
+          <div class="g3h">Wonders decodable passages · 0</div>
+          <div class="g3chips"><span>no Unit 5 passages in the district folder</span></div>
+        </div>
+      </div>
+      <div class="qcard" style="--qc:var(--q4)">
+        <div class="top" style="flex-direction:column; align-items:flex-start; gap:.1rem;"><span class="q">Unit 6 · whole group</span><span class="mo" style="font-size:1.15rem;">Setting Goals and Finding Joy</span></div>
+        <div class="body">
+          <ul class="g3list"><li>Prefixes</li><li>Consonant + le Syllables</li><li>Vowel-team Syllables</li><li>r-Controlled Vowel Syllables</li></ul>
+          <div class="g3h">Wonders decodable passages · 0</div>
+          <div class="g3chips"><span>no Unit 6 passages in the district folder</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="g3note"><b>Also here:</b> <a href="https://drive.google.com/file/d/1tB8xGyJ75ml18IOzqVoNo6i09jqtNxa_/view" target="_blank" rel="noopener">Decodable passages with skill list</a> · <a href="https://drive.google.com/file/d/1wgbXC1k6JVnoGbooNBXKSDwHMEEJWEer/view" target="_blank" rel="noopener">All Grade 3 decodable passages</a> · small-group routines and the HILL decodable readers in the <a href="grade3-routines.html">Small-Group Toolkit</a>. The Unit 5 and Unit 6 folders of the district's decodable-passage set were empty when copied.</p>
+  </section>
+
+
+  <section id="standards">
+    <div class="shead">
+      <div class="t"><h2>The standards</h2><span class="cap">The Grade 3 ELA strands, each opening its official Common Core text, and each unit's priority standards.</span></div>
+      <span class="count">CCSS · Grade 3</span>
+    </div>
+    <div class="g3grid"><a class="g3strand" href="https://www.thecorestandards.org/ELA-Literacy/RL/3/" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:.3rem; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--q1); border-radius:12px; padding:.95rem 1.05rem; text-decoration:none;"><div style="display:flex; align-items:baseline; gap:.5rem;"><span style="font-family:'Fraunces',serif; font-size:1.5rem; color:var(--q1); line-height:1;">RL.3</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint); margin-left:auto;">5 priority</span></div><div style="font-size:.98rem; color:var(--ink); font-weight:500;">Reading: Literature</div><div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--q1); margin-top:.2rem;">read the standards →</div></a><a class="g3strand" href="https://www.thecorestandards.org/ELA-Literacy/RI/3/" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:.3rem; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--q1); border-radius:12px; padding:.95rem 1.05rem; text-decoration:none;"><div style="display:flex; align-items:baseline; gap:.5rem;"><span style="font-family:'Fraunces',serif; font-size:1.5rem; color:var(--q1); line-height:1;">RI.3</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint); margin-left:auto;">7 priority</span></div><div style="font-size:.98rem; color:var(--ink); font-weight:500;">Reading: Informational Text</div><div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--q1); margin-top:.2rem;">read the standards →</div></a><a class="g3strand" href="https://www.thecorestandards.org/ELA-Literacy/RF/3/" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:.3rem; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--q4); border-radius:12px; padding:.95rem 1.05rem; text-decoration:none;"><div style="display:flex; align-items:baseline; gap:.5rem;"><span style="font-family:'Fraunces',serif; font-size:1.5rem; color:var(--q4); line-height:1;">RF.3</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint); margin-left:auto;">1 priority</span></div><div style="font-size:.98rem; color:var(--ink); font-weight:500;">Reading: Foundational Skills</div><div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--q4); margin-top:.2rem;">read the standards →</div></a><a class="g3strand" href="https://www.thecorestandards.org/ELA-Literacy/W/3/" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:.3rem; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--q2); border-radius:12px; padding:.95rem 1.05rem; text-decoration:none;"><div style="display:flex; align-items:baseline; gap:.5rem;"><span style="font-family:'Fraunces',serif; font-size:1.5rem; color:var(--q2); line-height:1;">W.3</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint); margin-left:auto;">3 priority</span></div><div style="font-size:.98rem; color:var(--ink); font-weight:500;">Writing</div><div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--q2); margin-top:.2rem;">read the standards →</div></a><a class="g3strand" href="https://www.thecorestandards.org/ELA-Literacy/L/3/" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:.3rem; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--q3); border-radius:12px; padding:.95rem 1.05rem; text-decoration:none;"><div style="display:flex; align-items:baseline; gap:.5rem;"><span style="font-family:'Fraunces',serif; font-size:1.5rem; color:var(--q3); line-height:1;">L.3</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint); margin-left:auto;">12 priority</span></div><div style="font-size:.98rem; color:var(--ink); font-weight:500;">Language</div><div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--q3); margin-top:.2rem;">read the standards →</div></a><a class="g3strand" href="https://www.thecorestandards.org/ELA-Literacy/SL/3/" target="_blank" rel="noopener" style="display:flex; flex-direction:column; gap:.3rem; background:var(--surface); border:1px solid var(--line); border-top:3px solid var(--q3); border-radius:12px; padding:.95rem 1.05rem; text-decoration:none;"><div style="display:flex; align-items:baseline; gap:.5rem;"><span style="font-family:'Fraunces',serif; font-size:1.5rem; color:var(--q3); line-height:1;">SL.3</span><span style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--ink-faint); margin-left:auto;">taught all year</span></div><div style="font-size:.98rem; color:var(--ink); font-weight:500;">Speaking & Listening</div><div style="font-family:'IBM Plex Mono',monospace; font-size:10.5px; color:var(--q3); margin-top:.2rem;">read the standards →</div></a></div>
+    <div class="g3scroll" style="margin-top:1.2rem;"><table class="g3wk">
+      <thead><tr><th>Unit</th><th>Title</th><th>Reading priority standards</th><th>Writing &amp; language</th></tr></thead>
+      <tbody>
+        <tr><td class="dt">Unit 1</td><td>Community and Culture</td><td><div class="g3chips"><span>RL.3.3</span><span>RL.3.4</span><span>RI.3.1</span><span>RI.3.2</span><span>RI.3.3</span><span>RI.3.4</span><span>RI.3.8</span><span>RF.3.3c</span></div></td><td><div class="g3chips"><span>W.3.3</span><span>L.3.1f</span><span>L.3.1h</span><span>L.3.1i</span><span>L.3.2f</span></div></td></tr>
+        <tr><td class="dt">Unit 2</td><td>How People Shape Their World</td><td><div class="g3chips"><span>RL.3.1</span><span>RL.3.4</span><span>RL.3.5</span><span>RL.3.6</span><span>RI.3.1</span><span>RI.3.2</span><span>RI.3.3</span><span>RI.3.4</span><span>RI.3.5</span><span>RI.3.6</span></div></td><td><div class="g3chips"><span>W.3.2</span><span>L.3.1b</span><span>L.3.1c</span><span>L.3.1i</span><span>L.3.2d</span><span>L.3.2f</span></div></td></tr>
+        <tr><td class="dt">Unit 3</td><td>Exploring the Natural and Human World</td><td><div class="g3chips"><span>RL.3.1</span><span>RL.3.3</span><span>RL.3.4</span><span>RI.3.1</span><span>RI.3.3</span><span>RI.3.4</span><span>RI.3.5</span><span>RI.3.6</span></div></td><td><div class="g3chips"><span>W.3.1</span><span>L.3.1a</span><span>L.3.1d</span><span>L.3.1e</span><span>L.3.1f</span><span>L.3.2c</span></div></td></tr>
+        <tr><td class="dt">Unit 4</td><td>Adapting, Learning, and Leading by Example</td><td><div class="g3chips"><span>RL.3.1</span><span>RL.3.3</span><span>RL.3.4</span><span>RL.3.5</span><span>RL.3.6</span><span>RI.3.1</span><span>RI.3.4</span><span>RI.3.6</span><span>RI.3.8</span></div></td><td><div class="g3chips"><span>W.3.3</span><span>L.3.1a</span><span>L.3.1b</span><span>L.3.1d</span><span>L.3.1e</span><span>L.3.1h</span><span>L.3.1i</span></div></td></tr>
+        <tr><td class="dt">Unit 5</td><td>Responsible Choices and Resources</td><td><div class="g3chips"><span>RL.3.4</span><span>RL.3.6</span><span>RI.3.1</span><span>RI.3.3</span><span>RI.3.4</span><span>RI.3.6</span><span>RI.3.8</span></div></td><td><div class="g3chips"><span>W.3.2</span><span>L.3.1a</span><span>L.3.1e</span><span>L.3.1f</span><span>L.3.2d</span></div></td></tr>
+        <tr><td class="dt">Unit 6</td><td>Setting Goals and Finding Joy</td><td><div class="g3chips"><span>RL.3.1</span><span>RL.3.3</span><span>RL.3.4</span><span>RL.3.5</span><span>RL.3.6</span><span>RI.3.1</span><span>RI.3.3</span><span>RI.3.4</span></div></td><td><div class="g3chips"><span>W.3.2</span><span>L.3.1a</span><span>L.3.1g</span><span>L.3.1i</span></div></td></tr>
+      </tbody>
+    </table></div>
+    <p class="g3note">Codes as listed in the Grade 3 pacing guide. Its RI.3.4 line says "a grade 4 topic"; the official RI.3.4 says "grade 3", so the codes link to the official text rather than repeating the guide's wording.</p>
+  </section>
+
+
+  <footer class="foot">
+    <div class="fh">Source documents · district Curriculum Warehouse (copies on this computer)</div>
+    <div class="links">
+      <a href="https://drive.google.com/file/d/1uUYYb3w1eIbto1c8TpLlJ6RHQMIqREGu/view" target="_blank" rel="noopener"><span class="arw">→</span> Grade 3 ELA Pacing Guide 2026–27</a>
+      <a href="https://drive.google.com/file/d/10avuUK8jUHLZZpbJlEddlVzhpRkwkNhJ/view" target="_blank" rel="noopener"><span class="arw">→</span> Grade 3 Week at a Glance · Quarter 1</a>
+      <a href="https://drive.google.com/file/d/1gJBzL8i75CmIFd0-3foQGGhILhGLiMrh/view" target="_blank" rel="noopener"><span class="arw">→</span> Grade 3 Week at a Glance · Quarter 2</a>
+      <a href="https://drive.google.com/file/d/19y1abN1Ur8nUMvJNQBCM5S9sc05QX75P/view" target="_blank" rel="noopener"><span class="arw">→</span> Grade 3 Unit 1 plan</a>
+      <a href="https://drive.google.com/file/d/1hJyFpn6HMuxL2lHckEiwM72wI1iqvoru/view" target="_blank" rel="noopener"><span class="arw">→</span> Grade 3 Unit 2 plan</a>
+      <a href="https://drive.google.com/file/d/1IMYzxa5590-eln4chbXWl9SCirTDPQN8/view" target="_blank" rel="noopener"><span class="arw">→</span> 2026–27 Literacy Curriculum Timeline (all grades)</a>
+      <a href="https://drive.google.com/file/d/1EyctFS-PAI0UePVY7jyRAGdtMH1stWw_/view" target="_blank" rel="noopener"><span class="arw">→</span> Instructional Framework, Grades 3–6</a>
+      <a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view" target="_blank" rel="noopener"><span class="arw">→</span> Wonders Practice Book, Grade 3</a>
+      <a href="https://drive.google.com/file/d/1CFycHvO2hoelJ3N8GJ53N3Dw1tnj3Jck/view" target="_blank" rel="noopener"><span class="arw">→</span> Wonders Practice Book, Grade 3 · annotated (answers)</a>
+      <a href="https://drive.google.com/file/d/1AQu9MaKBd6SmYqniqtnqfbKoOyhvNozX/view" target="_blank" rel="noopener"><span class="arw">→</span> Wonders Reading/Writing Companion, Grade 3 · Units 1–2</a>
+      <a href="https://drive.google.com/file/d/1-iexY6dIkaf3iG8bSWd3vJfHSmWnksfS/view" target="_blank" rel="noopener"><span class="arw">→</span> Wonders Reading/Writing Companion, Grade 3 · Units 3–4</a>
+      <a href="https://drive.google.com/file/d/1M7FNOK3ThVTMOaQbGQxiqUKlrf8ZC06D/view" target="_blank" rel="noopener"><span class="arw">→</span> Wonders Reading/Writing Companion, Grade 3 · Units 5–6</a>
+      <a href="https://drive.google.com/file/d/1gCeJM2gnOB8pxHbAmS65ZsBZjGEgfZo7/view" target="_blank" rel="noopener"><span class="arw">→</span> Wonders Literature Anthology, Grade 3</a>
+    </div>
+    <p class="prov"><b>How this was built.</b> Read by <code>tools/build-literacy.py</code> from the district's Word originals, downloaded from the Curriculum Warehouse on Dec 1, 2026: the Grade 3 ELA pacing guide (units, dates, skills, genres, writing, phonics and standards) and the Grade 3 Week at a Glance for Quarters 1 and 2 (weeks). Test windows come from the IAB &amp; FIAB Calendar and the Assessments page. Practice Book: the Grade 3 Wonders Practice Book and its annotated version, downloaded Dec 1, 2026 (both print Grade 3; each week&rsquo;s link opens the page headed &ldquo;Grade 3 • Unit n • Week n&rdquo;). Student books: the Grade 3 Reading/Writing Companion (Units 1–2, 3–4, 5–6) and Literature Anthology, the &ldquo;Accessible PDFs&rdquo; under eBooks in the Wonders Resource Library, downloaded Dec 1, 2026. Each prints its Grade 3 title, and the Grade 3 Week at a Glance readings (&ldquo;Gary the Dreamer&rdquo;, &ldquo;Earth and Its Neighbors&rdquo;) are in them. Built Dec 1, 2026.</p>
+  </footer>
+
+</div>
+</body>
+</html>

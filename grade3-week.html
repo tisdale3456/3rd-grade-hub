@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 3 · This Week</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#2C524C; --on-brand:#FFFFFF;
+    --lit:#46579E; --math:#BC5A38; --sci:#2E7D6B;
+    --q1:#46579E; --q2:#A9761F; --q3:#BC5A38; --q4:#57843A;
+    --now:#2C524C; --now-tint:#E4EDEA;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#7FB3AA; --on-brand:#12211E;
+      --lit:#8C9AD8; --math:#E38A65; --sci:#6FC0AC;
+      --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+      --now:#7FB3AA; --now-tint:#20302C;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#7FB3AA; --on-brand:#12211E;
+    --lit:#8C9AD8; --math:#E38A65; --sci:#6FC0AC;
+    --q1:#8C9AD8; --q2:#D6A94F; --q3:#E38A65; --q4:#8FBE6E;
+    --now:#7FB3AA; --now-tint:#20302C;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3rem) clamp(1rem,4vw,1.8rem) 4rem;}
+  h1,h2{font-family:"Fraunces","Georgia",serif; font-weight:500; margin:0; text-wrap:balance;}
+  a{color:var(--brand); text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:3px;}
+  
+  .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .kicker .dot{width:6px;height:6px;border-radius:50%;background:var(--brand);}
+  h1.big{font-size:clamp(2.2rem,6vw,3.3rem); line-height:1.03; margin:.45rem 0 .2rem; letter-spacing:-.01em;}
+  .lede{color:var(--ink-soft); max-width:60ch; margin-bottom:1.6rem;}
+  
+  .now-card{background:var(--surface); border:1px solid var(--line); border-left:5px solid var(--now); border-radius:14px; padding:1.1rem 1.3rem 1.2rem; box-shadow:var(--shadow); margin-bottom:2.4rem;}
+  .now-card .tag{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--now); font-weight:500;}
+  .now-card h2{font-size:1.5rem; margin:.2rem 0 .1rem;}
+  .now-card .wsub{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink-faint); margin-bottom:.9rem;}
+  .now-grid{display:grid; grid-template-columns:1fr 1fr; gap:.9rem;}
+  .nb{border-radius:10px; padding:.7rem .85rem; background:var(--surface-2); border:1px solid var(--line-soft);}
+  .nb .h{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:.3rem;}
+  .nb.lit .h{color:var(--lit);} .nb.math .h{color:var(--math);}
+  .nb .v{font-size:.95rem; color:var(--ink);}
+  .now-assess{margin-top:.9rem; font-size:.88rem;}
+  .now-assess .pill{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:11.5px; background:var(--now-tint); color:var(--now); border:1px solid color-mix(in srgb,var(--now) 30%,transparent); border-radius:20px; padding:.15rem .6rem; margin:.15rem .3rem .15rem 0;}
+  .now-assess .none{color:var(--ink-faint); font-style:italic;}
+  
+  .actual-card{background:var(--surface); border:1px dashed var(--line); border-left:5px solid var(--q2); border-radius:14px; padding:1.05rem 1.3rem 1.1rem; margin:-1.4rem 0 2.4rem;}
+  .actual-card.on{border-left-color:var(--q4); border-style:solid;}
+  .actual-card.behind{border-left-color:var(--q3); border-style:solid;}
+  .actual-card .ahead{display:flex; align-items:baseline; justify-content:space-between; gap:.8rem; flex-wrap:wrap; margin-bottom:.8rem;}
+  .actual-card .atag{font-family:"IBM Plex Mono",monospace; font-size:11.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); font-weight:500;}
+  .drift{font-family:"IBM Plex Mono",monospace; font-size:11.5px; padding:.15rem .6rem; border-radius:20px; border:1px solid var(--line); color:var(--ink-faint); background:var(--surface-2);}
+  .drift.on{color:var(--q4); border-color:color-mix(in srgb,var(--q4) 45%,transparent); background:color-mix(in srgb,var(--q4) 10%,var(--surface));}
+  .drift.behind{color:var(--q3); border-color:color-mix(in srgb,var(--q3) 45%,transparent); background:color-mix(in srgb,var(--q3) 10%,var(--surface));}
+  .drift.aheadof{color:var(--q1); border-color:color-mix(in srgb,var(--q1) 45%,transparent); background:color-mix(in srgb,var(--q1) 10%,var(--surface));}
+  .anote{margin-top:.75rem; font-size:.85rem; color:var(--ink-faint); line-height:1.5;}
+  .anote b{color:var(--ink-soft); font-weight:500;}
+  
+  .qband{display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:baseline; margin:2.2rem 0 .2rem; padding:.6rem .9rem; border-radius:10px 10px 0 0; background:color-mix(in srgb,var(--qc) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--qc) 28%,transparent); border-bottom:none;}
+  .qband .qn{font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--qc); font-weight:500;}
+  .qband .qx{font-size:12.5px; color:var(--ink-soft);}
+  .qband .qx b{color:var(--ink); font-weight:500;}
+  .q1{--qc:var(--q1)} .q2{--qc:var(--q2)} .q3{--qc:var(--q3)} .q4{--qc:var(--q4)}
+  
+  .wtable{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:0 0 12px 12px; overflow:hidden;}
+  .whead th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); text-align:left; font-weight:500; padding:.6rem .85rem; border-bottom:1px solid var(--line);}
+  .wk td{padding:.7rem .85rem; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:.92rem;}
+  .wk:last-child td{border-bottom:none;}
+  .wkdate{white-space:nowrap; width:8.5rem;}
+  .wkdate b{font-family:"IBM Plex Mono",monospace; font-size:12.5px; color:var(--ink); font-variant-numeric:tabular-nums;}
+  .wkdate span{display:block; font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--ink-faint); margin-top:.1rem;}
+  .litc, .mathc{color:var(--ink-soft);}
+  .litc b, .mathc b{color:var(--ink); font-weight:500;}
+  .mathc .dt{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint); display:block; margin-top:.1rem;}
+  .assess{display:inline-block; font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.02em; padding:.12rem .45rem; border-radius:6px; margin-top:.35rem; margin-right:.25rem; background:color-mix(in srgb,var(--ink) 6%,var(--surface)); border:1px solid var(--line); color:var(--ink);}
+  .assess.lit{border-color:color-mix(in srgb,var(--lit) 40%,transparent); color:var(--lit);}
+  .assess.math{border-color:color-mix(in srgb,var(--math) 40%,transparent); color:var(--math);}
+  .assess.sci{border-color:color-mix(in srgb,var(--sci) 40%,transparent); color:var(--sci);}
+  .gap td{color:var(--ink-faint); font-style:italic; background:color-mix(in srgb,var(--ink) 3%,var(--surface));}
+  .wk.past td{opacity:.5;}
+  .wk.now{background:var(--now-tint); box-shadow:inset 4px 0 0 var(--now);}
+  .wk.now td{opacity:1;}
+  .wk.now .wkdate b{color:var(--now);}
+  .wk .youare{display:none; font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--now); font-weight:500;}
+  .wk.now .youare{display:block; margin-top:.2rem;}
+  
+  .foot{border-top:1px solid var(--line); margin-top:3rem; padding-top:1.3rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:76ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+  
+  @media (max-width:720px){
+    .now-grid{grid-template-columns:1fr;}
+    .wkdate{width:auto;} .whead .h-lit,.whead .h-math{display:none;}
+  }
+  </style>
+<style>
+  /* Grade 3 additions (not on the Grade 4 page) */
+  .wtable td{overflow-wrap:anywhere;}
+  @media (max-width:600px){.wtable{table-layout:fixed;} .wtable th:first-child,.wtable td.wkdate{width:4.6rem;}}
+  .g3note{font-size:.84rem;color:var(--ink-soft);line-height:1.55;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--q3);border-radius:10px;padding:.75rem .95rem;margin:.9rem 0 1.2rem;}
+  .g3note b{color:var(--ink);font-weight:600;}
+  .g3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;}
+  .g3grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .g3chips{display:flex;flex-wrap:wrap;gap:4px 6px;margin:.35rem 0 .2rem;}
+  .g3chips span,.g3chips a{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);background:var(--surface-2);text-decoration:none;}
+  .g3chips a{color:var(--brand,var(--q1));}
+  .g3list{margin:.3rem 0 .5rem;padding-left:1.1rem;font-size:.86rem;color:var(--ink-soft);line-height:1.5;}
+  .g3h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:.7rem 0 .2rem;}
+  .g3wk{width:100%;border-collapse:collapse;font-size:.86rem;}
+  .g3wk th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);}
+  .g3wk td{padding:.55rem .5rem;border-bottom:1px solid var(--line-soft,var(--line));vertical-align:top;color:var(--ink-soft);line-height:1.45;}
+  .g3wk td b{color:var(--ink);font-weight:600;}
+  .g3wk .dt{white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink);}
+  .g3wk .ts{display:inline-block;margin:.15rem .25rem 0 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--q2) 14%,transparent);color:var(--ink);}
+  .g3scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  @media (max-width:760px){.g3grid,.g3grid.two{grid-template-columns:1fr;} .g3wk{font-size:.82rem;}}
+</style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 3 week-at-a-glance for literacy and math across the whole 2026-27 year, with the current school week highlighted automatically.</h2>
+
+  <div class="kicker"><span class="dot"></span> Grade 3 · Literacy &amp; Math</div>
+  <h1 class="big">Where you are this week</h1>
+  <p class="lede">What the district's Grade 3 plans say each week should hold, for both subjects, with every testing window. The current school week is marked when the page opens.</p>
+  <p class="lede" style="font-size:.85rem;"><b>Reading materials:</b> <a href="grade3-literacy.html#inside">Teacher Edition parts and Practice Book weeks by unit</a> · <a href="https://drive.google.com/file/d/1Sf_WyS7DutIb4YeuUtmz14v09trJIPfu/view" target="_blank" rel="noopener">Practice Book</a> (<a href="https://drive.google.com/file/d/1CFycHvO2hoelJ3N8GJ53N3Dw1tnj3Jck/view" target="_blank" rel="noopener">annotated</a>) · Companion <a href="https://drive.google.com/file/d/1AQu9MaKBd6SmYqniqtnqfbKoOyhvNozX/view" target="_blank" rel="noopener">Units 1–2</a>, <a href="https://drive.google.com/file/d/1-iexY6dIkaf3iG8bSWd3vJfHSmWnksfS/view" target="_blank" rel="noopener">3–4</a>, <a href="https://drive.google.com/file/d/1M7FNOK3ThVTMOaQbGQxiqUKlrf8ZC06D/view" target="_blank" rel="noopener">5–6</a> · <a href="https://drive.google.com/file/d/1gCeJM2gnOB8pxHbAmS65ZsBZjGEgfZo7/view" target="_blank" rel="noopener">Literature Anthology</a><br><b>Math:</b> <a href="grade3-math.html#lessons">every module and its lessons</a></p>
+
+  <div class="now-card" id="nowcard">
+    <div class="tag" id="nowtag">The plan says</div>
+    <h2 id="nowweek">—</h2>
+    <div class="wsub" id="nowdates">reading today's date…</div>
+    <div class="now-grid">
+      <div class="nb lit"><div class="h">Literacy</div><div class="v" id="nowlit">—</div></div>
+      <div class="nb math"><div class="h">Math</div><div class="v" id="nowmath">—</div></div>
+    </div>
+    <div class="now-assess" id="nowassess"></div>
+  </div>
+
+  <div class="qband q1">
+    <span class="qn">Quarter 1 · through Nov 7</span>
+    <span class="qx"><b>Literacy:</b> Units 1–2</span>
+    <span class="qx"><b>Math:</b> Modules 0, 9, 10, 1, 2, 3</span>
+  </div>
+  <table class="wtable">
+    <thead class="whead"><tr><th>Week</th><th class="h-lit">Literacy</th><th class="h-math">Math</th></tr></thead>
+    <tbody>
+      <tr class="wk" data-mon="2026-08-24" data-fri="2026-08-28" data-lit="Unit 1 · Narrative Nonfiction" data-math="Module 0: Place Value/Number Sense Review" data-assess="">
+        <td class="wkdate"><b>Aug 24 – 28</b><span>Week 1</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 1</b> · Narrative Nonfiction <span class="dt">EQ: How do people from different countries contribute to a community?</span></td>
+        <td class="mathc"><b>Module 0</b> · Place Value/Number Sense Review<span class="dt">Aug 27 – Sep 2 · begins Aug 27</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-08-31" data-fri="2026-09-04" data-lit="Unit 1 · Narrative Nonfiction" data-math="Module 0: Place Value/Number Sense Review → Module 9: Addition/Subtraction Strategies" data-assess="">
+        <td class="wkdate"><b>Aug 31 – Sep 4</b><span>Week 2</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 1</b> · Narrative Nonfiction <span class="dt">EQ: How do people from different countries contribute to a community?</span></td>
+        <td class="mathc"><b>Module 0</b> · Place Value/Number Sense Review<span class="dt">Aug 27 – Sep 2 · ends Sep 2</span> <b>Module 9</b> · Addition/Subtraction Strategies<span class="dt">Sep 3 – 11 · begins Sep 3</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-09-07" data-fri="2026-09-11" data-lit="Unit 1 · Narrative Nonfiction" data-math="Module 9: Addition/Subtraction Strategies" data-assess="QPS 9/8 – 9/11">
+        <td class="wkdate"><b>Sep 7 – 11</b><span>Week 3</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 1</b> · Narrative Nonfiction <span class="dt">EQ: How do people from different countries contribute to a community?</span><br><span class="assess lit">QPS 9/8 – 9/11</span></td>
+        <td class="mathc"><b>Module 9</b> · Addition/Subtraction Strategies<span class="dt">Sep 3 – 11</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-09-14" data-fri="2026-09-18" data-lit="Unit 1 · Narrative Nonfiction and Realistic Fiction" data-math="Module 10: Add/Sub within 1,000" data-assess="">
+        <td class="wkdate"><b>Sep 14 – 18</b><span>Week 4</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 1</b> · Narrative Nonfiction and Realistic Fiction <span class="dt">EQ: What can traditions teach you about cultures?</span></td>
+        <td class="mathc"><b>Module 10</b> · Add/Sub within 1,000<span class="dt">Sep 14 – 29</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-09-21" data-fri="2026-09-25" data-lit="Unit 1 · Realistic Fiction" data-math="Module 10: Add/Sub within 1,000" data-assess="BOY DIBELS 9/22 – 10/6">
+        <td class="wkdate"><b>Sep 21 – 25</b><span>Week 5</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 1</b> · Realistic Fiction <span class="dt">EQ: What can traditions teach you about cultures?</span><br><span class="assess lit">BOY DIBELS 9/22 – 10/6</span></td>
+        <td class="mathc"><b>Module 10</b> · Add/Sub within 1,000<span class="dt">Sep 14 – 29</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-09-28" data-fri="2026-10-02" data-lit="Unit 1 · Realistic Fiction and Argumentative Text" data-math="Module 10: Add/Sub within 1,000 → Module 1: Understand Multiplication" data-assess="BOY DIBELS 9/22 – 10/6 · Reading FIAB · Make &amp; Support Inferences — Literary 9/28 – 10/2">
+        <td class="wkdate"><b>Sep 28 – Oct 2</b><span>Week 6</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 1</b> · Realistic Fiction and Argumentative Text <span class="dt">EQ: How do landmarks help us understand our country’s story?</span><br><span class="assess lit">BOY DIBELS 9/22 – 10/6</span><br><span class="assess lit">Reading FIAB · Make &amp; Support Inferences — Literary 9/28 – 10/2</span></td>
+        <td class="mathc"><b>Module 10</b> · Add/Sub within 1,000<span class="dt">Sep 14 – 29 · ends Sep 29</span> <b>Module 1</b> · Understand Multiplication<span class="dt">Sep 30 – Oct 13 · begins Sep 30</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-10-05" data-fri="2026-10-09" data-lit="Unit 1 · Argumentative Text and EWP Narrative Essay Day 1 and 2" data-math="Module 1: Understand Multiplication" data-assess="BOY DIBELS 9/22 – 10/6">
+        <td class="wkdate"><b>Oct 5 – 9</b><span>Week 7</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 1</b> · Argumentative Text and EWP Narrative Essay Day 1 and 2 <span class="dt">EQ: How does trying our best help us grow?</span><br><span class="assess lit">BOY DIBELS 9/22 – 10/6</span></td>
+        <td class="mathc"><b>Module 1</b> · Understand Multiplication<span class="dt">Sep 30 – Oct 13</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-10-12" data-fri="2026-10-16" data-lit="Unit 2 · Expository Text" data-math="Module 1: Understand Multiplication → Module 2: Relate Multiplication and Area" data-assess="">
+        <td class="wkdate"><b>Oct 12 – 16</b><span>Week 8</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 2</b> · Expository Text <span class="dt">EQ: How do people make government work?</span></td>
+        <td class="mathc"><b>Module 1</b> · Understand Multiplication<span class="dt">Sep 30 – Oct 13 · ends Oct 13</span> <b>Module 2</b> · Relate Multiplication and Area<span class="dt">Oct 14 – 27 · begins Oct 14</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-10-19" data-fri="2026-10-23" data-lit="Unit 2 · Expository Text" data-math="Module 2: Relate Multiplication and Area" data-assess="Reading IAB · Read Literary Text 10/19 – 10/23">
+        <td class="wkdate"><b>Oct 19 – 23</b><span>Week 9</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 2</b> · Expository Text <span class="dt">EQ: How do people make government work?</span><br><span class="assess lit">Reading IAB · Read Literary Text 10/19 – 10/23</span></td>
+        <td class="mathc"><b>Module 2</b> · Relate Multiplication and Area<span class="dt">Oct 14 – 27</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-10-26" data-fri="2026-10-30" data-lit="Unit 2 · Expository Text and Historical Fiction LAST WEEK OF THE QUARTER" data-math="Module 2: Relate Multiplication and Area → Module 3: Multiplication Strategies" data-assess="Math FIAB · Number &amp; Operations in Base Ten 10/27 – 11/2">
+        <td class="wkdate"><b>Oct 26 – 30</b><span>Week 10</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 2</b> · Expository Text and Historical Fiction LAST WEEK OF THE QUARTER <span class="dt">EQ: Why do people immigrate to new places?</span></td>
+        <td class="mathc"><b>Module 2</b> · Relate Multiplication and Area<span class="dt">Oct 14 – 27 · ends Oct 27</span> <b>Module 3</b> · Multiplication Strategies<span class="dt">Oct 28 – Nov 9 · begins Oct 28</span><br><span class="assess math">Math FIAB · Number &amp; Operations in Base Ten 10/27 – 11/2</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-11-02" data-fri="2026-11-06" data-lit="Unit 2 · Historical Fiction FIRST WEEK of QUARTER 2" data-math="Module 3: Multiplication Strategies" data-assess="Math FIAB · Number &amp; Operations in Base Ten 10/27 – 11/2">
+        <td class="wkdate"><b>Nov 2 – 6</b><span>Week 11</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 2</b> · Historical Fiction FIRST WEEK of QUARTER 2 <span class="dt">EQ: Why do people immigrate to new places?</span></td>
+        <td class="mathc"><b>Module 3</b> · Multiplication Strategies<span class="dt">Oct 28 – Nov 9</span><br><span class="assess math">Math FIAB · Number &amp; Operations in Base Ten 10/27 – 11/2</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="qband q2">
+    <span class="qn">Quarter 2 · Nov 10 – Jan 23</span>
+    <span class="qx"><b>Literacy:</b> Units 2–3</span>
+    <span class="qx"><b>Math:</b> Modules 4, 5, 6, 7, 8</span>
+  </div>
+  <table class="wtable">
+    <thead class="whead"><tr><th>Week</th><th class="h-lit">Literacy</th><th class="h-math">Math</th></tr></thead>
+    <tbody>
+      <tr class="wk" data-mon="2026-11-09" data-fri="2026-11-13" data-lit="Unit 2 · Historical Fiction" data-math="Module 3: Multiplication Strategies → Module 4: Multiplication Properties" data-assess="Science Quarterly Assessment 11/9 – 11/13">
+        <td class="wkdate"><b>Nov 9 – 13</b><span>Week 12</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 2</b> · Historical Fiction <span class="dt">EQ: Why do people immigrate to new places?</span></td>
+        <td class="mathc"><b>Module 3</b> · Multiplication Strategies<span class="dt">Oct 28 – Nov 9 · ends Nov 9</span> <b>Module 4</b> · Multiplication Properties<span class="dt">Nov 9 – 24</span><br><span class="assess math">Science Quarterly Assessment 11/9 – 11/13</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-11-16" data-fri="2026-11-20" data-lit="Unit 2 · Poetry" data-math="Module 4: Multiplication Properties" data-assess="">
+        <td class="wkdate"><b>Nov 16 – 20</b><span>Week 13</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 2</b> · Poetry <span class="dt">EQ: How do people figure things out?</span></td>
+        <td class="mathc"><b>Module 4</b> · Multiplication Properties<span class="dt">Nov 9 – 24</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-11-23" data-fri="2026-11-27" data-lit="Unit 2 · Poetry" data-math="Module 4: Multiplication Properties → Module 5: Multiples of 10" data-assess="">
+        <td class="wkdate"><b>Nov 23 – 27</b><span>Week 14</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 2</b> · Poetry <span class="dt">EQ: How do people figure things out?</span></td>
+        <td class="mathc"><b>Module 4</b> · Multiplication Properties<span class="dt">Nov 9 – 24 · ends Nov 24</span> <b>Module 5</b> · Multiples of 10<span class="dt">Nov 25 – Dec 8 · begins Nov 25</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-11-30" data-fri="2026-12-04" data-lit="Unit 2 · EWP: Expository Essay" data-math="Module 5: Multiples of 10" data-assess="">
+        <td class="wkdate"><b>Nov 30 – Dec 4</b><span>Week 15</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 2</b> · EWP: Expository Essay</td>
+        <td class="mathc"><b>Module 5</b> · Multiples of 10<span class="dt">Nov 25 – Dec 8</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-12-07" data-fri="2026-12-11" data-lit="Unit 3 · Realistic Fiction" data-math="Module 5: Multiples of 10 → Module 6: Understand Division" data-assess="Reading FIAB · Make &amp; Support Inferences — Informational 12/7 – 12/11">
+        <td class="wkdate"><b>Dec 7 – 11</b><span>Week 16</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 3</b> · Realistic Fiction <span class="dt">EQ: What do we know about the Earth and its neighbors?</span><br><span class="assess lit">Reading FIAB · Make &amp; Support Inferences — Informational 12/7 – 12/11</span></td>
+        <td class="mathc"><b>Module 5</b> · Multiples of 10<span class="dt">Nov 25 – Dec 8 · ends Dec 8</span> <b>Module 6</b> · Understand Division<span class="dt">Dec 9 – 22 · begins Dec 9</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-12-14" data-fri="2026-12-18" data-lit="Unit 3 · Realistic Fiction" data-math="Module 6: Understand Division" data-assess="">
+        <td class="wkdate"><b>Dec 14 – 18</b><span>Week 17</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 3</b> · Realistic Fiction <span class="dt">EQ: What do we know about the Earth and its neighbors?</span></td>
+        <td class="mathc"><b>Module 6</b> · Understand Division<span class="dt">Dec 9 – 22</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-12-21" data-fri="2026-12-25" data-lit="Unit 3 · Realistic Fiction" data-math="Module 6: Understand Division" data-assess="Math IAB · Operations &amp; Algebraic Thinking 12/22 – 1/8">
+        <td class="wkdate"><b>Dec 21 – 25</b><span>Week 18</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 3</b> · Realistic Fiction <span class="dt">EQ: What do we know about the Earth and its neighbors?</span></td>
+        <td class="mathc"><b>Module 6</b> · Understand Division<span class="dt">Dec 9 – 22 · ends Dec 22</span><br><span class="assess math">Math IAB · Operations &amp; Algebraic Thinking 12/22 – 1/8</span></td>
+      </tr>
+      <tr class="wk" data-mon="2026-12-28" data-fri="2027-01-01" data-lit="" data-math="" data-assess="Math IAB · Operations &amp; Algebraic Thinking 12/22 – 1/8">
+        <td class="wkdate"><b>Dec 28 – Jan 1</b><span>Week 19</span><span class="youare">You are here</span></td>
+        <td class="litc"><span class="none">No Week at a Glance row this week</span></td>
+        <td class="mathc"><span class="none">No module scheduled in the Grade 3 math pacing guide</span><br><span class="assess math">Math IAB · Operations &amp; Algebraic Thinking 12/22 – 1/8</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-01-04" data-fri="2027-01-08" data-lit="Unit 3 · Biography" data-math="Module 7: Multiplication and Division" data-assess="Math IAB · Operations &amp; Algebraic Thinking 12/22 – 1/8">
+        <td class="wkdate"><b>Jan 4 – 8</b><span>Week 20</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 3</b> · Biography <span class="dt">EQ: What makes different animals unique?</span></td>
+        <td class="mathc"><b>Module 7</b> · Multiplication and Division<span class="dt">Jan 4 – 21</span><br><span class="assess math">Math IAB · Operations &amp; Algebraic Thinking 12/22 – 1/8</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-01-11" data-fri="2027-01-15" data-lit="Unit 3 · Biography" data-math="Module 7: Multiplication and Division" data-assess="Reading IAB · Read Informational Text 1/11 – 1/15 · MOY DIBELS 1/11 – 1/25">
+        <td class="wkdate"><b>Jan 11 – 15</b><span>Week 21</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 3</b> · Biography <span class="dt">EQ: What makes different animals unique?</span><br><span class="assess lit">Reading IAB · Read Informational Text 1/11 – 1/15</span><br><span class="assess lit">MOY DIBELS 1/11 – 1/25</span></td>
+        <td class="mathc"><b>Module 7</b> · Multiplication and Division<span class="dt">Jan 4 – 21</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-01-18" data-fri="2027-01-22" data-lit="Unit 3 · Argumentative Text" data-math="Module 7: Multiplication and Division → Module 8: Apply Multiplication and Division" data-assess="MOY DIBELS 1/11 – 1/25">
+        <td class="wkdate"><b>Jan 18 – 22</b><span>Week 22</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 3</b> · Argumentative Text <span class="dt">EQ: How is each event in history unique?</span><br><span class="assess lit">MOY DIBELS 1/11 – 1/25</span></td>
+        <td class="mathc"><b>Module 7</b> · Multiplication and Division<span class="dt">Jan 4 – 21 · ends Jan 21</span> <b>Module 8</b> · Apply Multiplication and Division<span class="dt">Jan 22 – Feb 4 · begins Jan 22</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="qband q3">
+    <span class="qn">Quarter 3 · Jan 26 – Apr 2</span>
+    <span class="qx"><b>Literacy:</b> Units 4–5</span>
+    <span class="qx"><b>Math:</b> Modules 12, 13, 15, 16, 17, 18</span>
+  </div>
+  <table class="wtable">
+    <thead class="whead"><tr><th>Week</th><th class="h-lit">Literacy</th><th class="h-math">Math</th></tr></thead>
+    <tbody>
+      <tr class="wk" data-mon="2027-01-25" data-fri="2027-01-29" data-lit="Unit 4: Adapting, Learning, and Leading by Example" data-math="Module 8: Apply Multiplication and Division" data-assess="MOY DIBELS 1/11 – 1/25 · QPS 1/25 – 1/29 · Science Quarterly Assessment 1/25 – 1/29">
+        <td class="wkdate"><b>Jan 25 – 29</b><span>Week 23</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 4</b> · week 1 · Adapting, Learning, and Leading by Example<br><span class="assess lit">MOY DIBELS 1/11 – 1/25</span><br><span class="assess lit">QPS 1/25 – 1/29</span></td>
+        <td class="mathc"><b>Module 8</b> · Apply Multiplication and Division<span class="dt">Jan 22 – Feb 4</span><br><span class="assess math">Science Quarterly Assessment 1/25 – 1/29</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-02-01" data-fri="2027-02-05" data-lit="Unit 4: Adapting, Learning, and Leading by Example" data-math="Module 8: Apply Multiplication and Division → Module 12: Time Measurement" data-assess="Math FIAB · Multiply &amp; Divide within 100 2/4 – 2/10">
+        <td class="wkdate"><b>Feb 1 – 5</b><span>Week 24</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 4</b> · week 2 · Adapting, Learning, and Leading by Example</td>
+        <td class="mathc"><b>Module 8</b> · Apply Multiplication and Division<span class="dt">Jan 22 – Feb 4 · ends Feb 4</span> <b>Module 12</b> · Time Measurement<span class="dt">Feb 5 – 16 · begins Feb 5</span><br><span class="assess math">Math FIAB · Multiply &amp; Divide within 100 2/4 – 2/10</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-02-08" data-fri="2027-02-12" data-lit="Unit 4: Adapting, Learning, and Leading by Example" data-math="Module 12: Time Measurement" data-assess="Math FIAB · Multiply &amp; Divide within 100 2/4 – 2/10">
+        <td class="wkdate"><b>Feb 8 – 12</b><span>Week 25</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 4</b> · week 3 · Adapting, Learning, and Leading by Example</td>
+        <td class="mathc"><b>Module 12</b> · Time Measurement<span class="dt">Feb 5 – 16</span><br><span class="assess math">Math FIAB · Multiply &amp; Divide within 100 2/4 – 2/10</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-02-15" data-fri="2027-02-19" data-lit="Unit 4: Adapting, Learning, and Leading by Example" data-math="Module 12: Time Measurement → Module 13: Understand Fractions" data-assess="">
+        <td class="wkdate"><b>Feb 15 – 19</b><span>Week 26</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 4</b> · week 4 · Adapting, Learning, and Leading by Example</td>
+        <td class="mathc"><b>Module 12</b> · Time Measurement<span class="dt">Feb 5 – 16 · ends Feb 16</span> <b>Module 13</b> · Understand Fractions<span class="dt">Feb 17 – Mar 3 · begins Feb 17</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-02-22" data-fri="2027-02-26" data-lit="Unit 4: Adapting, Learning, and Leading by Example" data-math="Module 13: Understand Fractions" data-assess="">
+        <td class="wkdate"><b>Feb 22 – 26</b><span>Week 27</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 4</b> · week 5 · Adapting, Learning, and Leading by Example</td>
+        <td class="mathc"><b>Module 13</b> · Understand Fractions<span class="dt">Feb 17 – Mar 3</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-03-01" data-fri="2027-03-05" data-lit="Unit 4: Adapting, Learning, and Leading by Example" data-math="Module 13: Understand Fractions → Module 15: Compare Fractions" data-assess="Reading FIAB · Research: Use Evidence 3/1 – 3/5">
+        <td class="wkdate"><b>Mar 1 – 5</b><span>Week 28</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 4</b> · week 6 · Adapting, Learning, and Leading by Example<br><span class="assess lit">Reading FIAB · Research: Use Evidence 3/1 – 3/5</span></td>
+        <td class="mathc"><b>Module 13</b> · Understand Fractions<span class="dt">Feb 17 – Mar 3 · ends Mar 3</span> <b>Module 15</b> · Compare Fractions<span class="dt">Mar 4 – 11 · begins Mar 4</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-03-08" data-fri="2027-03-12" data-lit="Unit 5: Responsible Choices and Resources" data-math="Module 15: Compare Fractions → Module 16: Equivalent Fractions" data-assess="">
+        <td class="wkdate"><b>Mar 8 – 12</b><span>Week 29</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 5</b> · week 1 · Responsible Choices and Resources</td>
+        <td class="mathc"><b>Module 15</b> · Compare Fractions<span class="dt">Mar 4 – 11 · ends Mar 11</span> <b>Module 16</b> · Equivalent Fractions<span class="dt">Mar 12 – 18 · begins Mar 12</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-03-15" data-fri="2027-03-19" data-lit="Unit 5: Responsible Choices and Resources" data-math="Module 16: Equivalent Fractions → Module 17: Liquid Volume and Mass" data-assess="Reading IAB · Research 3/15 – 3/19 · Math FIAB · Number &amp; Operations — Fractions 3/18 – 3/24">
+        <td class="wkdate"><b>Mar 15 – 19</b><span>Week 30</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 5</b> · week 2 · Responsible Choices and Resources<br><span class="assess lit">Reading IAB · Research 3/15 – 3/19</span></td>
+        <td class="mathc"><b>Module 16</b> · Equivalent Fractions<span class="dt">Mar 12 – 18 · ends Mar 18</span> <b>Module 17</b> · Liquid Volume and Mass<span class="dt">Mar 19 – 26 · begins Mar 19</span><br><span class="assess math">Math FIAB · Number &amp; Operations — Fractions 3/18 – 3/24</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-03-22" data-fri="2027-03-26" data-lit="Unit 5: Responsible Choices and Resources" data-math="Module 17: Liquid Volume and Mass" data-assess="Math FIAB · Number &amp; Operations — Fractions 3/18 – 3/24">
+        <td class="wkdate"><b>Mar 22 – 26</b><span>Week 31</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 5</b> · week 3 · Responsible Choices and Resources</td>
+        <td class="mathc"><b>Module 17</b> · Liquid Volume and Mass<span class="dt">Mar 19 – 26</span><br><span class="assess math">Math FIAB · Number &amp; Operations — Fractions 3/18 – 3/24</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-03-29" data-fri="2027-04-02" data-lit="Unit 5: Responsible Choices and Resources" data-math="Module 18: Represent/Interpret Data" data-assess="">
+        <td class="wkdate"><b>Mar 29 – Apr 2</b><span>Week 32</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 5</b> · week 4 · Responsible Choices and Resources</td>
+        <td class="mathc"><b>Module 18</b> · Represent/Interpret Data<span class="dt">Mar 29 – Apr 9</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="qband q4">
+    <span class="qn">Quarter 4 · Apr 13 – Jun 17</span>
+    <span class="qx"><b>Literacy:</b> Units 5–6</span>
+    <span class="qx"><b>Math:</b> Modules 11, 14, 19, 20</span>
+  </div>
+  <table class="wtable">
+    <thead class="whead"><tr><th>Week</th><th class="h-lit">Literacy</th><th class="h-math">Math</th></tr></thead>
+    <tbody>
+      <tr class="wk" data-mon="2027-04-05" data-fri="2027-04-09" data-lit="Unit 5: Responsible Choices and Resources" data-math="Module 18: Represent/Interpret Data" data-assess="Science Quarterly Assessment 4/5 – 4/9 · Math IAB · Measurement &amp; Data 4/9 – 4/22">
+        <td class="wkdate"><b>Apr 5 – 9</b><span>Week 33</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 5</b> · week 5 · Responsible Choices and Resources</td>
+        <td class="mathc"><b>Module 18</b> · Represent/Interpret Data<span class="dt">Mar 29 – Apr 9</span><br><span class="assess math">Science Quarterly Assessment 4/5 – 4/9</span><br><span class="assess math">Math IAB · Measurement &amp; Data 4/9 – 4/22</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-04-12" data-fri="2027-04-16" data-lit="April Break (no school)" data-math="April Break (no school)" data-assess="Math IAB · Measurement &amp; Data 4/9 – 4/22">
+        <td class="wkdate"><b>Apr 12 – 16</b><span>Week 34</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>April Break</b> · no school, per the Grade 3 math pacing guide</td>
+        <td class="mathc"><b>April Break</b> · no school<br><span class="assess math">Math IAB · Measurement &amp; Data 4/9 – 4/22</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-04-19" data-fri="2027-04-23" data-lit="Unit 5: Responsible Choices and Resources" data-math="SBAC Performance Task Practice → Module 11: Understand Perimeter" data-assess="Math IAB · Measurement &amp; Data 4/9 – 4/22 · SBAC Performance Task practice 4/19">
+        <td class="wkdate"><b>Apr 19 – 23</b><span>Week 35</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 5</b> · week 7 · Responsible Choices and Resources</td>
+        <td class="mathc"><b>SBAC Performance Task Practice</b> · Apr 19 <b>Module 11</b> · Understand Perimeter<span class="dt">Apr 20 – 29 · begins Apr 20</span><br><span class="assess math">Math IAB · Measurement &amp; Data 4/9 – 4/22</span><br><span class="assess math">SBAC Performance Task practice 4/19</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-04-26" data-fri="2027-04-30" data-lit="Unit 6: Setting Goals and Finding Joy" data-math="Module 11: Understand Perimeter → Module 14: Shapes, Fractions, Area" data-assess="">
+        <td class="wkdate"><b>Apr 26 – 30</b><span>Week 36</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 6</b> · week 1 · Setting Goals and Finding Joy</td>
+        <td class="mathc"><b>Module 11</b> · Understand Perimeter<span class="dt">Apr 20 – 29 · ends Apr 29</span> <b>Module 14</b> · Shapes, Fractions, Area<span class="dt">Apr 30 – May 10 · begins Apr 30</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-05-03" data-fri="2027-05-07" data-lit="Unit 6: Setting Goals and Finding Joy" data-math="Module 14: Shapes, Fractions, Area" data-assess="">
+        <td class="wkdate"><b>May 3 – 7</b><span>Week 37</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 6</b> · week 2 · Setting Goals and Finding Joy</td>
+        <td class="mathc"><b>Module 14</b> · Shapes, Fractions, Area<span class="dt">Apr 30 – May 10</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-05-10" data-fri="2027-05-14" data-lit="Unit 6: Setting Goals and Finding Joy" data-math="Module 14: Shapes, Fractions, Area → Module 19: Two-Dimensional Shapes" data-assess="">
+        <td class="wkdate"><b>May 10 – 14</b><span>Week 38</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 6</b> · week 3 · Setting Goals and Finding Joy</td>
+        <td class="mathc"><b>Module 14</b> · Shapes, Fractions, Area<span class="dt">Apr 30 – May 10 · ends May 10</span> <b>Module 19</b> · Two-Dimensional Shapes<span class="dt">May 11 – 24 · begins May 11</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-05-17" data-fri="2027-05-21" data-lit="Unit 6: Setting Goals and Finding Joy" data-math="Module 19: Two-Dimensional Shapes" data-assess="EOY DIBELS 5/17 – 5/28">
+        <td class="wkdate"><b>May 17 – 21</b><span>Week 39</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 6</b> · week 4 · Setting Goals and Finding Joy<br><span class="assess lit">EOY DIBELS 5/17 – 5/28</span></td>
+        <td class="mathc"><b>Module 19</b> · Two-Dimensional Shapes<span class="dt">May 11 – 24</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-05-24" data-fri="2027-05-28" data-lit="Unit 6: Setting Goals and Finding Joy" data-math="Module 19: Two-Dimensional Shapes → Module 20: Categorize 2D Shapes" data-assess="EOY DIBELS 5/17 – 5/28 · QPS 5/27 – 6/1">
+        <td class="wkdate"><b>May 24 – 28</b><span>Week 40</span><span class="youare">You are here</span></td>
+        <td class="litc"><b>Unit 6</b> · week 5 · Setting Goals and Finding Joy<br><span class="assess lit">EOY DIBELS 5/17 – 5/28</span><br><span class="assess lit">QPS 5/27 – 6/1</span></td>
+        <td class="mathc"><b>Module 19</b> · Two-Dimensional Shapes<span class="dt">May 11 – 24 · ends May 24</span> <b>Module 20</b> · Categorize 2D Shapes<span class="dt">May 25 – Jun 4 · begins May 25</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-05-31" data-fri="2027-06-04" data-lit="Unit 6: Setting Goals and Finding Joy → June: EOY or Extension Projects; Continue Small Group Foundational Skills" data-math="Module 20: Categorize 2D Shapes" data-assess="QPS 5/27 – 6/1">
+        <td class="wkdate"><b>May 31 – Jun 4</b><span>Week 41</span><span class="youare">You are here</span></td>
+        <td class="litc">Unit 6 ends Jun 1 → June: EOY or Extension Projects; Continue Small Group Foundational Skills<br><span class="assess lit">QPS 5/27 – 6/1</span></td>
+        <td class="mathc"><b>Module 20</b> · Categorize 2D Shapes<span class="dt">May 25 – Jun 4</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-06-07" data-fri="2027-06-11" data-lit="June: EOY or Extension Projects; Continue Small Group Foundational Skills" data-math="" data-assess="">
+        <td class="wkdate"><b>Jun 7 – 11</b><span>Week 42</span><span class="youare">You are here</span></td>
+        <td class="litc">EOY or Extension Projects; Continue Small Group Foundational Skills</td>
+        <td class="mathc"><span class="none">No module scheduled in the Grade 3 math pacing guide</span></td>
+      </tr>
+      <tr class="wk" data-mon="2027-06-14" data-fri="2027-06-18" data-lit="June: EOY or Extension Projects; Continue Small Group Foundational Skills" data-math="" data-assess="">
+        <td class="wkdate"><b>Jun 14 – 18</b><span>Week 43</span><span class="youare">You are here</span></td>
+        <td class="litc">EOY or Extension Projects; Continue Small Group Foundational Skills</td>
+        <td class="mathc"><span class="none">No module scheduled in the Grade 3 math pacing guide</span></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p class="lede" style="font-size:.8rem; margin-top:1.6rem;"><b>Sources.</b> Literacy: the Grade 3 Week at a Glance for Quarters 1–2 (Units 1–3, genre labels as written there; see the notes on the <a href="grade3-literacy.html#weeks">Literacy page</a>), then the unit dates in the Grade 3 ELA pacing guide. Math: the Grade 3 Mathematics Pacing Guide 2026–27. Testing: the <a href="grade3-assessment.html">Assessments page</a> and the <a href="grade3-interim-calendar.html">IAB &amp; FIAB Calendar</a>. A week with no module or Week at a Glance row has no dates in either plan; the plans don't name those weeks. Built Dec 1, 2026 by <code>tools/build-week.py</code>.</p>
+</div>
+<script>
+(function(){
+  try{
+    var today=new Date(); today.setHours(12,0,0,0);
+    var rows=[].slice.call(document.querySelectorAll('tr.wk'));
+    var cur=null, next=null;
+    rows.forEach(function(r){
+      var mon=new Date(r.dataset.mon+'T00:00:00'), fri=new Date(r.dataset.fri+'T23:59:59');
+      if(today>=mon && today<=fri && !cur){ cur=r; }
+      else if(today>fri){ r.classList.add('past'); }
+      else if(today<mon && !next){ next=r; }
+    });
+    var target=cur||next||rows[rows.length-1];
+    if(target) target.classList.add('now');
+    function txt(id,v){var el=document.getElementById(id); if(el) el.textContent=v;}
+    if(target){
+      txt('nowtag', cur?'This week':(next?'Next school week':'After this calendar'));
+      txt('nowweek', target.querySelector('.wkdate b').textContent);
+      txt('nowdates', target.querySelector('.wkdate span').textContent + (cur?'':' · not in session yet'));
+      txt('nowlit', target.dataset.lit||'—');
+      txt('nowmath', target.dataset.math||'—');
+      var a=(target.dataset.assess||'').trim(), box=document.getElementById('nowassess');
+      if(box){
+        box.innerHTML='';
+        if(a){ a.split(' · ').forEach(function(p){ if(!p.trim()) return; var s=document.createElement('span'); s.className='pill'; s.textContent=p.trim(); box.appendChild(s); }); }
+        else { var x=document.createElement('span'); x.className='none'; x.textContent='No district testing scheduled this week.'; box.appendChild(x); }
+      }
+    }
+  }catch(err){
+    var d=document.getElementById('nowdates'); if(d) d.textContent='(live week highlight unavailable — the full track is below)';
+  }
+})();
+</script>
+</body>
+</html>

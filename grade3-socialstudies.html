@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 3 Social Studies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Public+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+  <style>
+  :root{
+    --ground:#F3F1EA; --surface:#FBFAF5; --surface-2:#FFFFFF;
+    --ink:#23252C; --ink-soft:#565A64; --ink-faint:#8B8E97;
+    --line:#E4DFD3; --line-soft:#EEEAE0;
+    --brand:#A9761F; --on-brand:#FFFFFF;
+    --u1:#46579E; --u2:#A9761F; --u3:#BC5A38;
+    --draft:#BC5A38; --warn:#A9761F;
+    --shadow:0 1px 2px rgba(35,37,44,.04), 0 6px 20px rgba(35,37,44,.05);
+    --maxw:1000px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+      --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+      --line:#3A392F; --line-soft:#312F27;
+      --brand:#D6A94F; --on-brand:#2A1F0A;
+      --u1:#8C9AD8; --u2:#D6A94F; --u3:#E38A65;
+      --draft:#E38A65; --warn:#D6A94F;
+      --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#1A1B18; --surface:#222320; --surface-2:#282925;
+    --ink:#EDEAE0; --ink-soft:#B0AEA3; --ink-faint:#7E7C73;
+    --line:#3A392F; --line-soft:#312F27;
+    --brand:#D6A94F; --on-brand:#2A1F0A;
+    --u1:#8C9AD8; --u2:#D6A94F; --u3:#E38A65;
+    --draft:#E38A65; --warn:#D6A94F;
+    --shadow:0 1px 2px rgba(0,0,0,.2), 0 8px 26px rgba(0,0,0,.28);
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--ground); color:var(--ink); font-family:"Public Sans",system-ui,sans-serif; font-size:16px; line-height:1.55; -webkit-font-smoothing:antialiased;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:clamp(1.4rem,4vw,3.2rem) clamp(1.1rem,4vw,2rem) 4rem;}
+  h1,h2,h3,h4{font-family:"Fraunces","Georgia",serif; font-weight:500; text-wrap:balance; margin:0;}
+  a{color:var(--brand); text-decoration:none;}
+  a:hover{text-decoration:underline; text-underline-offset:3px;}
+  :focus-visible{outline:2px solid var(--brand); outline-offset:2px; border-radius:4px;}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);}
+
+  .mast{border-bottom:1px solid var(--line); padding-bottom:1.4rem; margin-bottom:1.6rem;}
+  .mast .kicker{display:flex; align-items:center; gap:.6rem; color:var(--brand); font-family:"IBM Plex Mono",monospace; font-size:12px; letter-spacing:.14em; text-transform:uppercase;}
+  .mast .kicker .dot{width:6px; height:6px; border-radius:50%; background:var(--brand);}
+  .mast h1{font-size:clamp(2.2rem,6vw,3.5rem); line-height:1.02; margin:.45rem 0 .25rem; letter-spacing:-.01em;}
+  .mast .sub{font-size:1.02rem; color:var(--ink-soft); max-width:64ch;}
+  .mast .meta{display:flex; flex-wrap:wrap; gap:.5rem .9rem; margin-top:1rem; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+  .mast .meta b{color:var(--ink-soft); font-weight:500;}
+
+  .draftbar{display:flex; align-items:flex-start; gap:.6rem; background:color-mix(in srgb,var(--draft) 12%,var(--surface)); border:1px solid color-mix(in srgb,var(--draft) 35%,transparent); border-radius:12px; padding:.8rem 1.1rem; margin-bottom:1.2rem; font-size:.88rem; color:var(--ink-soft); line-height:1.55;}
+  .draftbar .lbl{color:var(--draft); font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; flex:none;}
+  .draftbar ul{margin:.4rem 0 0; padding-left:1.1rem;}
+  .draftbar li{margin-bottom:.2rem;}
+  .draftbar li b{color:var(--ink);}
+
+  section{margin-bottom:3rem;}
+  .shead{display:flex; align-items:baseline; justify-content:space-between; gap:1rem; flex-wrap:wrap; margin-bottom:1.2rem; padding-bottom:.6rem; border-bottom:1px solid var(--line);}
+  .shead h2{font-size:1.6rem;}
+  .shead .cap{color:var(--ink-soft); font-size:.9rem; max-width:56ch;}
+  .count{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink-faint);}
+
+  .ugrid{display:grid; grid-template-columns:repeat(3,1fr); gap:.9rem;}
+  .ucard{background:var(--surface); border:1px solid var(--line); border-radius:14px; box-shadow:var(--shadow); overflow:hidden; border-top:3px solid var(--uc);}
+  .ucard .top{padding:.9rem 1.1rem; border-bottom:1px solid var(--line-soft);}
+  .ucard .top .un{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--uc); font-weight:500;}
+  .ucard .top .ut{font-family:"Fraunces",serif; font-size:1.2rem; color:var(--ink); margin-top:.2rem;}
+  .ucard .top .ud{font-size:12px; color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; margin-top:.3rem;}
+  .ucard .body{padding:.8rem 1.1rem 1rem;}
+  .ucard .body ol{margin:0; padding-left:1.1rem; font-size:.86rem; color:var(--ink-soft); line-height:1.6;}
+  .ucard .body ol li{margin-bottom:.15rem;}
+  .ucard .body .stdct{margin-top:.5rem; font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--ink-faint);}
+
+  table{width:100%; border-collapse:collapse; background:var(--surface); border:1px solid var(--line); border-radius:12px; overflow:hidden;}
+  thead th{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); text-align:left; font-weight:500; padding:.6rem .85rem; border-bottom:1px solid var(--line);}
+  td{padding:.65rem .85rem; border-bottom:1px solid var(--line-soft); vertical-align:top; font-size:.88rem;}
+  tr:last-child td{border-bottom:none;}
+  .mo{font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--ink); white-space:nowrap; font-weight:500; width:6rem;}
+  .un{font-family:"IBM Plex Mono",monospace; font-size:10px; letter-spacing:.04em; text-transform:uppercase; padding:.1rem .4rem; border-radius:5px; border:1px solid var(--uc); color:var(--uc); white-space:nowrap;}
+  .chk{font-size:.78rem; color:var(--ink-faint); font-style:italic;}
+
+  /* ---- unit deep-dive ---- */
+  .udeep{border:1px solid var(--line); border-radius:16px; overflow:hidden; box-shadow:var(--shadow); margin-bottom:1.4rem;}
+  .udeep .uhead{background:color-mix(in srgb,var(--uc) 10%,var(--surface)); border-bottom:1px solid color-mix(in srgb,var(--uc) 28%,var(--line)); padding:1rem 1.3rem;}
+  .udeep .uhead .un{border-color:var(--uc); color:var(--uc);}
+  .udeep .uhead h3{font-size:1.35rem; margin-top:.25rem;}
+  .udeep .uhead .ud2{font-size:.86rem; color:var(--ink-soft); margin-top:.3rem;}
+  .udeep .ubody{padding:1.1rem 1.3rem 1.3rem; background:var(--surface-2);}
+  .udeep .ublock{margin-bottom:1.3rem;}
+  .udeep .ublock:last-child{margin-bottom:0;}
+  .udeep .ublock h4{font-family:"IBM Plex Mono",monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:.6rem;}
+
+  .stditem{display:flex; gap:.7rem; padding:.4rem 0; border-bottom:1px solid var(--line-soft); font-size:.84rem;}
+  .stditem:last-child{border-bottom:none;}
+  .stditem .sc{flex:none; width:6.2rem; font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--uc); font-weight:500;}
+  .stditem .sd{color:var(--ink-soft); line-height:1.5;}
+
+  .eqlist{margin:0; padding-left:1.2rem; font-size:.9rem; color:var(--ink-soft); line-height:1.7;}
+  .eqlist li{margin-bottom:.2rem;}
+  .eqcut{color:var(--ink-faint); font-style:italic;}
+
+  .tlist{display:flex; flex-direction:column;}
+  .titem{display:flex; gap:.85rem; padding:.85rem 0; border-bottom:1px solid var(--line-soft);}
+  .titem:last-child{border-bottom:none;}
+  .titem .tk{flex:none; width:1.9rem; height:1.9rem; margin-top:.1rem; border-radius:7px; display:grid; place-items:center; font-family:"IBM Plex Mono",monospace; font-size:12px; font-weight:500; color:var(--uc); background:color-mix(in srgb,var(--uc) 13%,var(--surface)); border:1px solid color-mix(in srgb,var(--uc) 26%,transparent);}
+  .titem .tx{flex:1; min-width:0; display:flex; flex-direction:column; gap:.35rem;}
+  .titem .tt{font-size:.95rem; color:var(--ink); font-weight:500;}
+  .titem .tstd{font-family:"IBM Plex Mono",monospace; font-size:10.5px; color:var(--ink-faint);}
+  .titem .tobj{font-size:.82rem; color:var(--ink-soft); line-height:1.5;}
+  .titem .tres{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.15rem;}
+  .res{font-family:"IBM Plex Mono",monospace; font-size:10.5px; padding:.22rem .55rem; border-radius:6px; background:var(--surface); border:1px dashed var(--line); color:var(--ink-faint);}
+
+  .vocgrid{display:grid; grid-template-columns:1fr; gap:.55rem;}
+  .vocrow{font-size:.83rem; line-height:1.6;}
+  .vocrow b{color:var(--ink); font-weight:500;}
+  .vocrow span{color:var(--ink-soft);}
+
+  .aplan{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:.7rem;}
+  .acard{background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:.7rem .85rem;}
+  .acard h5{font-family:"IBM Plex Mono",monospace; font-size:10.5px; letter-spacing:.06em; text-transform:uppercase; color:var(--uc); margin:0 0 .35rem;}
+  .acard p{font-size:.8rem; color:var(--ink-soft); margin:0; line-height:1.5;}
+
+  .u3empty{background:color-mix(in srgb,var(--u3) 8%,var(--surface-2)); border:1px dashed color-mix(in srgb,var(--u3) 40%,var(--line)); border-radius:10px; padding:.9rem 1.1rem; font-size:.86rem; color:var(--ink-soft); line-height:1.6;}
+  .u3empty b{color:var(--u3);}
+
+  .folder{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-top:2.2rem; box-shadow:var(--shadow);}
+  .folder h3{font-size:1.05rem; margin-bottom:.6rem;}
+  .fl{display:flex; flex-direction:column;}
+  .fl a{display:flex; align-items:baseline; gap:.5rem; padding:.55rem .2rem; border-bottom:1px solid var(--line-soft); font-size:.9rem;}
+  .fl a:last-child{border-bottom:none;}
+  .fl a .arw{color:var(--ink-faint); font-family:"IBM Plex Mono",monospace; font-size:11px;}
+
+  .foot{border-top:1px solid var(--line); margin-top:1.6rem; padding-top:1.3rem; font-size:.82rem; color:var(--ink-faint); line-height:1.6; max-width:78ch;}
+  .foot b{color:var(--ink-soft); font-weight:500;}
+
+  @media (max-width:760px){
+    .ugrid{grid-template-columns:1fr;}
+    .stditem{flex-direction:column; gap:.15rem;}
+    .titem{flex-direction:column;}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .mast{animation:rise .5s cubic-bezier(.2,.7,.2,1) both;}
+    @keyframes rise{from{opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;}}
+  }
+  </style>
+<!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
+<script>
+(function(){try{var t=localStorage.getItem('hq-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+</script>
+<style>
+  .hq-theme{position:fixed; right:14px; bottom:14px; z-index:60; display:inline-flex; align-items:center; gap:.4rem;
+    font:500 12px/1 "IBM Plex Mono",ui-monospace,Menlo,monospace; letter-spacing:.04em; color:var(--ink-soft,#4a4a44);
+    background:var(--surface,#fbfaf5); border:1px solid var(--line,#d9d5c8); border-radius:999px; padding:.5rem .8rem;
+    box-shadow:0 2px 10px rgba(0,0,0,.14); cursor:pointer;}
+  .hq-theme:hover{color:var(--ink,#23221e);}
+  .hq-theme:focus-visible{outline:2px solid var(--brand,#46579E); outline-offset:2px;}
+  .hq-theme .ic{font-size:14px; line-height:1;}
+  @media print{.hq-theme{display:none;}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var MODES=['auto','light','dark'], ICON={auto:'◐', light:'☀', dark:'☾'}, NAME={auto:'Auto', light:'Light', dark:'Dark'};
+  function saved(){ try{ var t=localStorage.getItem('hq-theme'); return (t==='light'||t==='dark') ? t : 'auto'; }catch(e){ return 'auto'; } }
+  function apply(m){ var r=document.documentElement; if(m==='auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m); }
+  var cur=saved(), b=document.createElement('button');
+  b.type='button'; b.className='hq-theme';
+  function show(){
+    var nx=MODES[(MODES.indexOf(cur)+1)%3];
+    b.innerHTML='<span class="ic" aria-hidden="true">'+ICON[cur]+'</span>'+NAME[cur];
+    b.setAttribute('aria-label', 'Color theme: '+NAME[cur]+(cur==='auto'?' (follows your computer)':'')+'. Click for '+NAME[nx]+'.');
+    b.title=b.getAttribute('aria-label');
+  }
+  b.addEventListener('click', function(){
+    cur=MODES[(MODES.indexOf(cur)+1)%3];
+    try{ if(cur==='auto') localStorage.removeItem('hq-theme'); else localStorage.setItem('hq-theme', cur); }catch(e){}
+    apply(cur); show();
+  });
+  window.addEventListener('storage', function(ev){ if(ev.key==='hq-theme'){ cur=saved(); apply(cur); show(); } });
+  show(); document.body.appendChild(b);
+});
+</script>
+<!-- hq-theme-switch:end -->
+<style>
+  /* Grade 3 additions (not on the Grade 4 page) */
+  .g3note{font-size:.84rem;color:var(--ink-soft);line-height:1.55;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--q3);border-radius:10px;padding:.75rem .95rem;margin:.9rem 0 1.2rem;}
+  .g3note b{color:var(--ink);font-weight:600;}
+  .g3grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;}
+  .g3grid.two{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .g3chips{display:flex;flex-wrap:wrap;gap:4px 6px;margin:.35rem 0 .2rem;}
+  .g3chips span,.g3chips a{font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;color:var(--ink-soft);background:var(--surface-2);text-decoration:none;}
+  .g3chips a{color:var(--brand,var(--q1));}
+  .g3list{margin:.3rem 0 .5rem;padding-left:1.1rem;font-size:.86rem;color:var(--ink-soft);line-height:1.5;}
+  .g3h{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:.7rem 0 .2rem;}
+  .g3wk{width:100%;border-collapse:collapse;font-size:.86rem;}
+  .g3wk th{font-family:'IBM Plex Mono',monospace;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-faint);text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line);}
+  .g3wk td{padding:.55rem .5rem;border-bottom:1px solid var(--line-soft,var(--line));vertical-align:top;color:var(--ink-soft);line-height:1.45;}
+  .g3wk td b{color:var(--ink);font-weight:600;}
+  .g3wk .dt{white-space:nowrap;font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink);}
+  .g3wk .ts{display:inline-block;margin:.15rem .25rem 0 0;font-family:'IBM Plex Mono',monospace;font-size:10.5px;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--q2) 14%,transparent);color:var(--ink);}
+  .g3scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  @media (max-width:760px){.g3grid,.g3grid.two{grid-template-columns:1fr;} .g3wk{font-size:.82rem;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2 class="sr-only">Grade 3 Social Studies year at a glance, read from the district's Grade 3 Social Studies pacing calendar and its Unit Planning Organizers for Units 1 and 2.</h2>
+  <header class="mast">
+    <div class="kicker"><span class="dot"></span> Bridgeport Public Schools · Social Studies</div>
+    <h1>Grade 3 Social Studies</h1>
+    <p class="sub">Connecticut, unit by unit: state government, then the state&rsquo;s cultures and environments, then its geography and economy. Standards, essential questions, topic-by-topic objectives and teaching resources come from the district&rsquo;s own planning documents.</p>
+    <div class="meta"><span><b>Units</b> 3 across the year</span><span><b>Source</b> Grade 3 Social Studies folder (Pacing Calendar + Unit Planning Organizers), SY 2026&ndash;27</span></div>
+  </header>
+  <div class="draftbar">
+    <span class="lbl">Read carefully</span>
+    <div>Gaps in the district folder, carried through rather than papered over:
+      <ul>
+        <li><b>Unit 3 has no Unit Planning Organizer</b> in the Grade 3 folder (read Dec 1, 2026), so it appears only at the pacing-calendar level.</li>
+        <li><b>Unit 1&rsquo;s organizer lists Unit 3&rsquo;s standards</b> in its priority-standards box (geography, economics and history codes). Its topics are civics, matching the pacing calendar&rsquo;s Unit 1 codes, so those are used here.</li>
+        <li>The pacing calendar gives quarters only, with no month-by-month dates.</li>
+      </ul>
+    </div>
+  </div>
+
+  <section id="units">
+    <div class="shead"><div><h2>The three units</h2><span class="cap">Quarters and priority standards from the district&rsquo;s 2026&ndash;27 Grade 3 Pacing Calendar.</span></div><span class="count">Q1 &ndash; Q4</span></div>
+    <div class="ugrid">
+      <div class="ucard" style="--uc:var(--u1);">
+        <div class="top"><div class="un">Unit 1 &middot; Quarter 1</div><div class="ut">State Constitution and Connecticut Government</div><div class="ud">6 topics</div></div>
+        <div class="body"><div class="g3chips"><span>3.Civ.1.a</span><span>3.Civ.2.a</span><span>3.Civ.4.a</span><span>3.Civ.4.b</span><span>3.Civ.5.a</span><span>3.Civ.6.a</span><span>3.Civ.6.b</span><span>3.Civ.12.a</span><span>3.Civ.13.a</span><span>3.Eco.12.a</span></div><div class="stdct">10 priority standards (pacing calendar)</div></div>
+      </div>
+      <div class="ucard" style="--uc:var(--u2);">
+        <div class="top"><div class="un">Unit 2 &middot; Quarter 2&ndash;3</div><div class="ut">Cultural and Environmental Characteristics of the State of Connecticut</div><div class="ud">6 topics</div></div>
+        <div class="body"><div class="g3chips"><span>3.Geo.3.a</span><span>3.Geo.4.a</span><span>3.Geo.4.b</span><span>3.His.2.a</span><span>3.His.2.b</span><span>3.His.3.a</span><span>3.His.10.a</span><span>3.His.11.a</span></div><div class="stdct">8 priority standards (pacing calendar)</div></div>
+      </div>
+      <div class="ucard" style="--uc:var(--u3);">
+        <div class="top"><div class="un">Unit 3 &middot; Quarter 3&ndash;4</div><div class="ut">Diverse geographical and economic landscapes of Connecticut</div><div class="ud">no Planning Organizer yet</div></div>
+        <div class="body"><div class="g3chips"><span>3.Geo.2.a</span><span>3.Geo.6.a</span><span>3.Geo.8.a</span><span>3.Eco.3.a</span><span>3.Eco.9.a</span><span>3.Eco.13.a</span><span>3.His.1.a</span><span>3.His.9.a</span><span>3.His.12a</span></div><div class="stdct">9 priority standards (pacing calendar)</div></div>
+      </div>
+    </div>
+    <div class="g3note"><b>How progress is measured, quarter by quarter (pacing calendar)</b><ul class="g3list"><li><b>Quarter 1</b> &mdash; Exit tickets; Quick oral checks or partner discussions; Short quizzes or matching activities; Simple performance task</li><li><b>Quarter 2</b> &mdash; Map labeling activities; Exit tickets; Short written responses or drawings; Class discussion or “turn and talk” prompts; Mini; project</li><li><b>Quarter 3</b> &mdash; Map labeling; Exit tickets; Sorting or matching activities; Short project</li><li><b>Quarter 4</b> &mdash; Map labeling; Exit tickets; Sorting or matching activities; Short project</li></ul></div>
+  </section>
+
+  <section id="unit1">
+    <div class="shead"><div><h2>Unit 1, in full</h2><span class="cap">Everything in the district&rsquo;s Unit Planning Organizer for Unit 1: standards, essential questions, all 6 topics, vocabulary and the culminating task.</span></div></div>
+    <div class="udeep" style="--uc:var(--u1);">
+      <div class="uhead"><span class="un">Unit 1</span><h3>State Constitution and Connecticut Government</h3><div class="ud2">Grade 3 &middot; Social Studies &middot; <a href="https://drive.google.com/file/d/1OO-8auEC-NYJCvnz9u04-ER6-YLEbbUH/view" target="_blank" rel="noopener">Planning Organizer (PDF)</a></div></div>
+      <div class="ubody">
+        <div class="ublock"><h4>Priority standards</h4><div class="g3chips"><span>3.Civ.1.a</span><span>3.Civ.2.a</span><span>3.Civ.4.a</span><span>3.Civ.4.b</span><span>3.Civ.5.a</span><span>3.Civ.6.a</span><span>3.Civ.6.b</span><span>3.Civ.12.a</span><span>3.Civ.13.a</span><span>3.Eco.12.a</span></div><p class="sd" style="font-size:.82rem; margin:.4rem 0 0;">From the pacing calendar. The Unit 1 organizer&rsquo;s priority-standards box lists 3.Geo.2.a, 3.Geo.6.a, 3.Geo.8.a, 3.Eco.3.a, 3.Eco.9.a, 3.Eco.13.a, 3.His.1.a, 3.His.9.a, 3.His.12.a instead, which the pacing calendar assigns to Unit 3.</p></div>
+        <div class="ublock"><h4>Supporting standards</h4><div class="stditem"><span class="sc">3.Inq.3.a</span><span class="sd">Gather relevant information about Connecticut history.</span></div><div class="stditem"><span class="sc">3.Inq.3.c</span><span class="sd">Use evidence to develop claims in response to a compelling question about a significant person or event in Connecticut history.</span></div><div class="stditem"><span class="sc">3.Inq.4.b</span><span class="sd">Construct explanations using reasoning, correct sequence, examples, and details with relevant information and data.</span></div><div class="stditem"><span class="sc">3.Inq.4.c</span><span class="sd">Critique arguments and explanations.</span></div><div class="stditem"><span class="sc">3.Inq.4.d</span><span class="sd">Present a summary of arguments and explanations to others using print, oral, and digital technologies.</span></div></div>
+        <div class="ublock"><h4>Essential questions</h4><ul class="g3list"><li>What is the impact of governmental decisions made at the state and local levels?</li><li>Is it possible to make political decisions that are “fair” to all people?</li><li>How can individual citizens impact Connecticut’s government?</li></ul></div>
+        <div class="ublock"><h4>Big ideas</h4><p class="sd" style="font-size:.9rem; line-height:1.55;">The required understandings for this unit include: The government works best when people understand how it works and take part in it. People and communities have the right to govern themselves, and laws are created through a process that helps make decisions fair and organized. Rules for a country and a state are created in similar ways to protect people’s rights and help everyone live and work together. Working together helps people solve problems, but it also requires compromise and is not always fair for everyone. People help make laws, and laws help shape how people live and solve problems in their communities. Communities use money collected from taxes to pay for the services people need.</p></div>
+        <div class="ublock"><h4>Topic 1: Responsibilities and Powers of Government</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.Civ.1 3.Civ.2</p><ul class="g3list"><li>Identify the responsibilities and powers of government officials at the state and local levels. Being able to distinguish what government officials can and must do in both their town (e.g., alderperson, council member, mayor) and the state (e.g., governor, legislator, judge) lays the groundwork for students to understand the separation of powers under the U.S. Constitution and the way the powers of the state and national government work together to create and enforce laws.</li><li>Explain how democracy relies on the responsible participation of individuals and groups within school, local, and state communities (e.g., advocacy, census, compromise, jury duty, taxes, voting). When students understand that the responsible participation of the people within a community is essential for democracy then they become more aware of the concept of citizenship and the rights and responsibilities of community members.</li></ul><div class="g3chips"><span>Identify</span><span>Explain</span><span>Compare</span><span>Describe</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;"><a href="https://portal.ct.gov/government/" target="_blank" rel="noopener">portal.ct.gov/government/</a> · The Purpose of Government for Kids - YouTube · State Constitution and Government · Reading Materials found: · Pebble Go: Social Studies: Government · <a href="https://www.ducksters.com/history/us_government/democracy.php" target="_blank" rel="noopener">ducksters.com/history/us_government/democracy.ph</a> - Democracy</p></details></div><div class="ublock"><h4>Topic 2: Explain the Sovereignty of The Northeastern Woodland Native American Tribes</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.Civ.4a 3.Civ.4b</p><ul class="g3list"><li>Explain the significance of the sovereignty of Northeastern Woodland Native American tribes of Connecticut. Being able to define sovereignty and explain the particular importance of self-governance to the Eastern Pequot, Golden Hill Paugussett, Mashantucket Pequot, Mohegan, and Schaghticoke peoples of Connecticut will allow students to consider the connection between land and identity.</li><li>Explain how a bill becomes a law in Connecticut. Doing so engages them with fundamental concepts of American democracy, like separation of powers, civic participation, fairness, and advocacy.</li></ul><div class="g3chips"><span>Sovereignty</span><span>Northeastern Woodland Native American Tribes</span><span>Organize</span><span>Bill</span><span>Law</span><span>Origin</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;">PebbleGo Next · Super teacher · Tribal Sovereignty in Connecticut · Bing Videos How a Bill Becomes a Law · How Laws are Made · <a href="https://bensguide.gpo.gov/" target="_blank" rel="noopener">bensguide.gpo.gov/</a> game for how a bill becomes a law</p></details></div><div class="ublock"><h4>Topic 3: Compare the Connecticut Constitution to the U.S. Constitution</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.Civ.5a</p><ul class="g3list"><li>Compare the origins, functions, and structures of the Constitution of the State of Connecticut to those of the United States Constitution. Being able to explain the similarities and differences between the elements of the two constitutions (e.g., amendments, branches of government, preamble) will provide students with an understanding of two foundational documents and allow them to consider the rights and responsibilities of citizens of Connecticut and the United States. Additionally, students must be able to compare the origins, functions and structures of the Constitution of the State of Connecticut to those of the United States Constitution through a lends of equity and inclusivity.</li></ul><div class="g3chips"><span>Constitution</span><span>Amendments</span><span>Branches of government</span><span>Preamble</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;"><a href="https://goopenct.org/courseware/lesson/1710/overview" target="_blank" rel="noopener">goopenct.org/courseware/lesson/1710/overview</a> · National Constitution Center - <a href="https://constitutioncenter.org/education/classroom-resource-library/filter/lesson-plans" target="_blank" rel="noopener">constitutioncenter.org/education/classroom-resou</a> · National Archives - <a href="https://civics.archives.gov/sites/default/files/2022-08/The%20Constitution%20and%20Our%20Community%20Teacher%20Guide.pdf" target="_blank" rel="noopener">civics.archives.gov/sites/default/files/2022-08/</a> · <a href="https://www.gilderlehrman.org/curriculum/elementary/united-states-constitution" target="_blank" rel="noopener">gilderlehrman.org/curriculum/elementary/united-s</a> · <a href="https://www.annenbergclassroom.org/teaching-the-constitution/" target="_blank" rel="noopener">annenbergclassroom.org/teaching-the-constitution</a></p></details></div><div class="ublock"><h4>Topic 4: Benefits and Challenges of Cooperation</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.Civ.6a 3.Civ.6b</p><ul class="g3list"><li>Students will:</li><li>Describe how people benefit from and face challenges working together in various settings to address problems. By doing so, they consider the costs and benefits of cooperation and compromise (e.g., within a family, schools, or workplace) and can contemplate the role of collaboration in our society.</li><li>Describe ways in which families and communities in early United States History were organized to promote mutual benefit and address challenges. By relating how early American families and communities were organized, students will show how factors like gender roles and social tradition affected the formation of Indigenous, European, and Black communities. Analyzing family and community structures will enable students to evaluate historical inequalities.</li></ul><div class="g3chips"><span>Benefits</span><span>Challenges</span><span>Cooperation</span><span>Compromise</span><span>Collaboration</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;">Cooperation and Collaboration Lesson Plan: All Subjects | Any Age | Any Learning Environment | Open Source and Free-shared · <a href="https://www.globetrottinkids.com/sharing-many-cultures-elementary-classroom/" target="_blank" rel="noopener">globetrottinkids.com/sharing-many-cultures-eleme</a></p></details></div><div class="ublock"><h4>Topic 5: How People Help Make Rules and Laws &amp; How Connecticut Laws Address Public Needs and Concerns</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.Civ.12a 3.Civ.13a</p><ul class="g3list"><li>Explain how people influence rules and laws in Connecticut and how rules and laws influence people. By explaining how rules/laws and people influence each other, students gain an understanding of topics like taxes, regulation, advocacy, lobbying, and protest.</li><li>Describe how Connecticut laws address public needs and concerns. By illustrating how laws can meet people’s needs in areas such as education, safety, and the environment, students come to understand the importance of applying laws fairly.</li></ul><div class="g3chips"><span>Rules</span><span>Influences</span><span>Laws</span><span>Influence</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;">Empowering Students’ “Civic Voices” in Local and State Government: Elementary · Empowering Students’ “Civic Voices” in Local and StateGovernment: Elementary - TeachIt | Connecticut History In The Classroom (teachitct.org)</p></details></div><div class="ublock"><h4>Topic 6: How Community Services are Paid for</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.Eco.12a</p><ul class="g3list"><li>Students will:</li><li>Explain how services in communities are paid for by local, state, and federal taxes. By explaining how different types of taxes (e.g., income tax, local and state budgets, property tax, sales tax) pay for different community needs, students develop their understanding of fundamental economic concepts such as budgets and needs vs. wants.</li></ul><div class="g3chips"><span>Laws</span><span>Taxes (income,</span><span>property and</span><span>sales)</span><span>Local</span><span>Federal</span><span>Budgets</span><span>Economic</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;">Investigating Taxes and Community Services in Connecticut - TeachIt | Connecticut History In The Classroom</p></details></div>
+        <div class="ublock"><h4>Demonstration of learning</h4><p class="sd" style="font-size:.9rem; line-height:1.55;">Connecting with Government Officials: Conduct a class interview with one of your local government officials or one of your representatives in the state legislature. Create a class list of questions that you would like to ask the government official that will be coming to your class. After the government official visits, the class, students break into small groups to decide what they learned from the government official or legislator and what they would like to learn more about that the government official discussed. Taking Informed Action: Conduct a poll in your class, grade or school on what students think the most significant problem facing the class, school or grade is. Have each member of the class construct a letter/email to the principal or other school leader discussing the problem and what the student thinks a solution to this problem would be. The teacher must review with the class beforehand how a communication of this nature should be written. Responses to the class emails should be shared and discussed with the class. Comparing state and national government: The teacher should take small snippets of the Connecticut state Constitution and the national Constitution that explain the system of government in Connecticut and in the United States. Analyzing these documents in either a crosswalk or through small group reading, students should analyze the major similarities and differences between the two forms of government. Students engage in a collaborative discussion that answers the following compelling question: Are State Constitutions more committed to protecting the rights of individuals than the U.S Constitution? Government is People: Creating a Symposium of Local Government Speakers - TeachIt | Connecticut History In The Classroom (teachitct.org) Empowering Students’ “Civic Voices” in Local and State Government: Elementary - TeachIt | Connecticut History In The Classroom (teachitct.org)</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="unit2">
+    <div class="shead"><div><h2>Unit 2, in full</h2><span class="cap">Everything in the district&rsquo;s Unit Planning Organizer for Unit 2: standards, essential questions, all 6 topics, vocabulary and the culminating task.</span></div></div>
+    <div class="udeep" style="--uc:var(--u2);">
+      <div class="uhead"><span class="un">Unit 2</span><h3>Cultural and Environmental Characteristics of the State of Connecticut</h3><div class="ud2">Grade 3 &middot; Social Studies &middot; <a href="https://drive.google.com/file/d/1LwqhVs5gKGKpORL8Jp6eV9hkgCydaekm/view" target="_blank" rel="noopener">Planning Organizer (PDF)</a></div></div>
+      <div class="ubody">
+        <div class="ublock"><h4>Priority standards</h4><div class="stditem"><span class="sc">3.Geo.3.a</span><span class="sd">Use both local and state maps of Connecticut to describe location of cultural and environmental characteristics over time (e.g., civic spaces, economic centers, place, population density, settlement patterns, waterways).</span></div><div class="stditem"><span class="sc">3.Geo.4.a</span><span class="sd">Explain the impact of diverse cultures within a local community and throughout Connecticut (e.g., art, businesses, foodways, language, music, religion)</span></div><div class="stditem"><span class="sc">3.Geo.4.b</span><span class="sd">Explain the ways in which Northeastern Woodland Native American tribes and ethnic enclaves of Connecticut have worked to preserve their cultural identity over time (e.g., museums, celebration of festivals, community centers).</span></div><div class="stditem"><span class="sc">3.His.2.a</span><span class="sd">Compare the regional and cultural characteristics of Northeastern Woodland Native American tribes of Connecticut, present and past (e.g., customs, locations of tribal territories, material culture, oral histories will enable students to better understand the roots of the land, where we came from and how Native American Tribes are thriving today.)</span></div><div class="stditem"><span class="sc">3.His.2.b</span><span class="sd">Describe the lived experiences of diverse cultural groups by comparing life in specific historical time periods to life in Connecticut today (e.g., industry, local customs, migration, trade, traditions).</span></div><div class="stditem"><span class="sc">3.His.3.a</span><span class="sd">Generate questions about individuals and groups who represented communities committed to change in Connecticut (e.g., Thomas Hooker, Nathan Hale, Rev. James W. C. Pennington, Sarah Harris and Prudence Crandall, Noah Webster, Sengbe Pieh, Laura Wheeler Waring, Yung Wing, Thirman Milner, María Colón Sánchez, Harriet Beecher Stowe, Bessie M. Delaney and Sadie Delaney).</span></div><div class="stditem"><span class="sc">3.His.10.a</span><span class="sd">Compare information provided by different historical sources about an event or issue in Connecticut&#x27;s history (e.g., patents, advertisements, paintings, illustrations, artifacts, newspaper articles, monuments, secondary sources).</span></div><div class="stditem"><span class="sc">3.His.11.a</span><span class="sd">Make inferences about the intended audience and purpose of a variety of historical sources from information within the source itself (e.g., diary entries, historical markers, letters, seals, symbols).</span></div></div>
+        <div class="ublock"><h4>Supporting standards</h4><div class="stditem"><span class="sc">3.Inq.1.a</span><span class="sd">Explain why compelling questions about Connecticut and Local History are important to others (e.g., peers, adults).</span></div><div class="stditem"><span class="sc">3.Inq.1.b</span><span class="sd">Explain how supporting questions help answer compelling questions in an inquiry about Connecticut history.</span></div><div class="stditem"><span class="sc">3.Inq.3.b</span><span class="sd">Identify evidence from multiple sources in response to a compelling question about Connecticut history.</span></div><div class="stditem"><span class="sc">3.Inq.4.f</span><span class="sd">Use a range of deliberative and democratic procedures to evaluate and implement strategies to address problems in classrooms and schools.</span></div></div>
+        <div class="ublock"><h4>Essential questions</h4><ul class="g3list"><li>How has our local community and its diverse groups of citizens contributed to Connecticut’s story, past and present?</li><li>Does Connecticut have a state identity?</li><li>If so, in what ways is that identity inclusive of all residents?</li><li>In what ways has our town and Connecticut changed and/or stayed the same over time?</li><li>What is the significance of Connecticut’s contribution to America’s story?</li></ul></div>
+        <div class="ublock"><h4>Big ideas</h4><p class="sd" style="font-size:.9rem; line-height:1.55;">The required understandings for this unit include: The use of both local and state maps of Connecticut helps to describe the location of cultural and environmental characteristics over time. The diverse cultures within a local community throughout Connecticut have impacted Connecticut’s culture. There are ways in which Northeastern Woodland Native American tribes and ethnic enclaves of Connecticut have worked to preserve their cultural identity over time. There are regional and cultural characteristics of each Northeastern Woodland Native American tribes of Connecticut, present and past. It is important to investigate the lived experiences of diverse cultural groups such as Asian American/Pacific Islander, Latino/ Puerto Rican, Irish, Polish, German, Italian and Blacks/ African American. There are distinct individuals and groups who represent communities committed to change in Connecticut.</p></div>
+        <div class="ublock"><h4>Topic 1: Connecticut Through Time: Mapping Cultural and Environmental Change</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.Geo.3a</p><ul class="g3list"><li>Use both local and state maps of Connecticut to describe the locations of cultural and environmental characteristics at different points in time. Understanding the importance of geographic features (like civic spaces and waterways) and phenomena (like population density and settlement patterns) will enable students to describe major geographic features of the local area and the state, where people have lived and why and how these things have changed over time. Students must analyze various state and local maps, such as a map of all the territory inhabited by native tribes in Connecticut before the tribes had contact with European.</li></ul><div class="g3chips"><span>Explain</span><span>Describe</span><span>Compare</span><span>Generate</span><span>Local</span><span>Environmental</span><span>Cultural</span><span>Landscape</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;">Need maps of Connecticut and Bridgeport over time: · -CT Historical Maps · -Explore CT Maps over time · - Explore BPT Maps · -BPT Maps and Archives · Connecticut - Colonial, Revolutionary, Industrial | Britannica · Exploring Communities: Using Historic Maps to Learn about the Past - TeachIt | Connecticut History In The Classroom</p></details></div><div class="ublock"><h4>Topic 2: Impact of Diverse Cultures in Connecticut</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.Geo.4a 3.His.2.b</p><ul class="g3list"><li>Explain the impact of diverse cultures within a local community and throughout Connecticut. Identifying and explaining different types of cultural traditions, art, businesses, foodways, language, music, and belief systems will provide students with a foundation to recognize and appreciate the ways in which diverse cultures have contributed to Connecticut’s story.</li><li>Describe the lived experiences of diverse cultural groups by comparing life in specific historical time periods to life in Connecticut today. Understanding the lifestyles, customs, and traditions of groups within Connecticut during the chosen historical time periods will enable students to compare life in the past with life in Connecticut today.</li></ul><div class="g3chips"><span>Explain</span><span>Describe</span><span>Cultural</span><span>Diverse</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;">Cultural Communities in Connecticut Present and Past · TeachItCT Cultural Communities Lesson · CT Museum Educator Resources · GoOpenCT Unit Overview</p></details></div><div class="ublock"><h4>Topic 3: Cultural Preservation in Native American and Ethnic Enclaves in Connecticut</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.Geo.4b</p><ul class="g3list"><li>Explain the ways in which Northeastern Woodland Native American tribes and ethnic enclaves of Connecticut have worked to preserve their cultural identity over time. Understanding the ways in which institutions and traditions such as museums, festivals, and community centers help keep diverse cultures vibrant and relevant which enables students to demonstrate ways in which a variety of cultures contribute to a state identity.</li></ul><div class="g3chips"><span>Ethnic enclaves</span><span>Cultural identity</span><span>Preserve</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;">Indigenous Communities of Connecticut · Mohegan Tribe - · Mashantucket (Western) Pequot Tribal Nation · Golden Hill Paugussett Indian Reservation · Schaghticoke Tribal Nation · Eastern Pequot Tribal Nation · Free Learning Resources for Native American Heritage Month</p></details></div><div class="ublock"><h4>Topic 4: Northeastern Woodland Native American Tribes Regional and Cultural Characteristics</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.His.2a</p><ul class="g3list"><li>Students will:</li><li>Compare the regional and cultural characteristics of Northeastern Woodland Native American tribes of Connecticut, present and past. Understanding characteristics like customs, location of territories, material culture, and oral histories will enable students to better understand the roots of the land, where they came from and how Native American Tribes are sustaining their heritage today. Students might evaluate the role that racism played in shaping the experiences of Indigenous peoples.</li></ul><div class="g3chips"><span>Academic</span><span>Explain</span><span>Compare</span><span>Regional</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;"><a href="https://www.native-languages.org/woodland.htm" target="_blank" rel="noopener">native-languages.org/woodland.htm</a> <a href="https://www.pequotmuseum.org" target="_blank" rel="noopener">pequotmuseum.org</a> · <a href="https://teachitct.org/lessons/indigenous-communities-of-connecticut/" target="_blank" rel="noopener">teachitct.org/lessons/indigenous-communities-of-</a> · <a href="https://www.native-languages.org/connecticut.htm" target="_blank" rel="noopener">native-languages.org/connecticut.htm</a></p></details></div><div class="ublock"><h4>Topic 5: Individuals that Contributed to Change in Connecticut</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.His.3a</p><ul class="g3list"><li>Generate questions about individuals and groups who represent communities committed to change in Connecticut. When students generate these questions about these individuals and groups, it encourages students to inquire about significant people in the past.</li></ul><div class="g3chips"><span>Generate</span><span>Represent</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;">Making a Difference: Individuals in Connecticut History - TeachIt | Connecticut History In The Classroom (teachitct.org) · <a href="https://connecticuthistory.org/people/" target="_blank" rel="noopener">connecticuthistory.org/people/</a> · <a href="https://cthistoryforkids.org/" target="_blank" rel="noopener">cthistoryforkids.org/</a> · <a href="https://mrnussbaum.com/connecticut-people-and-history" target="_blank" rel="noopener">mrnussbaum.com/connecticut-people-and-history</a></p></details></div><div class="ublock"><h4>Topic 6: Historical Sources about Events in Connecticut</h4><p class="sd" style="margin:.2rem 0;"><b>Standards:</b> 3.His.10a</p><ul class="g3list"><li>Students will:</li><li>Compare information provided by different historical sources about an event or issue in Connecticut&#x27;s history. When students compare information provided by different sources, they can thoroughly examine multiple perspectives.</li><li>Make inferences about the intended audience and purpose of a variety of historical sources from information within the source itself. When students make inferences about the intended audience and purpose of a variety of sources, they practice the ability to draw conclusions based on evidence.</li></ul><div class="g3chips"><span>Compare</span><span>Inferences</span><span>Historical sources</span><span>Intended Audience</span></div><details><summary style="cursor:pointer; font-size:.82rem;">Teaching resources (from the organizer)</summary><p style="font-size:.82rem; line-height:1.5;"><a href="https://connecticuthistory.org" target="_blank" rel="noopener">connecticuthistory.org</a> then click topic · Primary Source Galleries - TeachIt | Connecticut History In The Classroom (teachitct.org)</p></details></div>
+        <div class="ublock"><h4>Demonstration of learning</h4><p class="sd" style="font-size:.9rem; line-height:1.55;">Map Skills and Geography Create a labeled map or 3D model of Connecticut Culture and Community Create a poster, infographic, or presentation on cultural impact Share learning through a gallery walk or short explanation Native American Tribes and Cultural Identity Create a slideshow or poster about a tribe Compare tribes using a Venn diagram or timeline Historical Comparisons (Past vs Present) Create a T-chart or short journal comparing past and present life Inquiry and Questioning (Change Makers) Generate questions and display them (Wonder Wall) Research a historical figure and present findings Historical Sources and Evidence Compare sources using a Venn diagram Analyze sources or create a mini exhibit Inference and Interpretation Explain a source’s purpose using writing or discussion Use “I see / I think / It means” charts Collaborative and Discussion-Based Participate in discussions, group presentations, or debates Technology-Based Products Create slideshows, videos, digital posters, or multimedia projects</p></div>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot"><b>Where this comes from.</b> Read by <code>tools/build-socialstudies.py</code> from the district&rsquo;s Grade 3 Social Studies Pacing Calendar and Unit 1 and Unit 2 Planning Organizers (Word originals, downloaded from the Curriculum Warehouse on Dec 1, 2026). Files: <a href="https://drive.google.com/file/d/1Kjph5nsiiGm3eywuy7R2spBX2qlX79p3/view" target="_blank" rel="noopener">Pacing Calendar</a> · <a href="https://drive.google.com/file/d/1OO-8auEC-NYJCvnz9u04-ER6-YLEbbUH/view" target="_blank" rel="noopener">Unit 1 organizer</a> · <a href="https://drive.google.com/file/d/1LwqhVs5gKGKpORL8Jp6eV9hkgCydaekm/view" target="_blank" rel="noopener">Unit 2 organizer</a>. Built Dec 1, 2026.</p>
+</div>
+</body>
+</html>
