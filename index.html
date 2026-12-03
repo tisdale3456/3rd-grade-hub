@@ -151,56 +151,17 @@ document.addEventListener('DOMContentLoaded', function(){
     <p class="sub">One place for the Grade 3 year: literacy and math from the district's own Grade 3 plans, this week on one track, every test window and what each test asks, and the small-group toolkit.</p>
   </header>
 
-  <a class="now tests" id="nowcard" href="grade3-assessment.html">
+  <a class="now" id="nowcard" href="grade3-week.html">
     <div class="tag"><span class="live"></span> <span id="nowtag">This week</span></div>
-    <div class="wk" id="nowweek">Nov 30 – Dec 4</div>
-    <div class="dates" id="nowdates">as of Dec 2, 2026</div>
+    <div class="wk" id="nowweek">Week 15</div>
+    <div class="dates" id="nowdates">Nov 30 – Dec 4</div>
+    <div class="lanes">
+      <div class="lane lit"><div class="lh">Literacy</div><div class="lv" id="nowlit">Unit 2 · EWP: Expository Essay</div></div>
+      <div class="lane math"><div class="lh">Math</div><div class="lv" id="nowmath">Module 5: Multiples of 10</div></div>
+    </div>
     <div class="assess" id="nowassess"><span class="lbl">Testing</span><span class="none">none this week</span></div>
-    <div class="go">Open every Grade 3 testing window →</div>
+    <div class="go">Open the full week-by-week track →</div>
   </a>
-
-  <div class="eyebrow">SBAC and testing</div>
-  <div class="cards" style="margin-bottom:2.2rem;">
-    <a class="card sbac" href="grade3-interim-calendar.html">
-      <div class="ci">🗓️</div>
-      <h3>IAB &amp; FIAB Calendar</h3>
-      <div class="cd">Grade 3 reading and math interim blocks on one month-by-month calendar, each on its district test window, plus a list of every window for Grades 3–6.</div>
-      <div class="cmeta"><span class="m">11 Grade 3 blocks</span><span class="m">Grades 3–6 list</span></div>
-      <div class="open">Open →</div>
-    </a>
-    <a class="card sbac" href="grade3-sbac-guide.html">
-      <div class="ci">📘</div>
-      <h3>SBAC Guide (plain)</h3>
-      <div class="cd">The short version, in plain words: what each Grade 3 test checks, when it is, and what to teach first.</div>
-      <div class="cmeta"><span class="m">plain language</span><span class="m">start here</span></div>
-      <div class="open">Open →</div>
-    </a>
-    <a class="card week" href="grade3-assessment.html">
-      <div class="ci">📋</div>
-      <h3>Assessments</h3>
-      <div class="cd">Every testing window — DIBELS, QPS, FIAB, IAB, SBAC, Science Quarterly — with what each one measures and which is next.</div>
-      <div class="cmeta"><span class="m">21 windows</span><span class="m">live marker</span></div>
-      <div class="open">Open →</div>
-    </a>
-  </div>
-
-  <div class="eyebrow">Small groups</div>
-  <div class="cards" style="margin-bottom:2.2rem;">
-    <a class="card lit" href="grade3-routines.html">
-      <div class="ci">🧰</div>
-      <h3>Small-Group Toolkit</h3>
-      <div class="cd">Everything from HILL&#x27;s small-group training (Grades 3–6) in one place: which plan fits each group, the steps to teach, every routine with its card and videos, and the files.</div>
-      <div class="cmeta"><span class="m">3 plans</span><span class="m">15 routines</span><span class="m">14 files</span></div>
-      <div class="open">Open →</div>
-    </a>
-    <a class="card lit" href="open.html#f=1/8a2b78d3c5325e85de8291f824bc1c38&amp;t=HILL%20Training%20Notes" data-hq-private="1" title="Opens with the hub password">
-      <div class="ci">📝</div>
-      <h3>🔒 HILL Training Notes</h3>
-      <div class="cd">A teacher&#x27;s summary of HILL&#x27;s six Small Group Training courses for the intermediate grades, course by course.</div>
-      <div class="cmeta"><span class="m">6 courses</span></div>
-      <div class="open">Open →</div>
-    </a>
-  </div>
 
   <div class="eyebrow">The three views</div>
   <div class="cards" style="margin-bottom:2.2rem;">
@@ -227,8 +188,8 @@ document.addEventListener('DOMContentLoaded', function(){
     </a>
   </div>
 
-  <div class="eyebrow">Teaching resources and other subjects</div>
-  <div class="cards">
+  <div class="eyebrow">Teaching resources</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
     <a class="card math" href="grade3-unitplans.html">
       <div class="ci">📐</div>
       <h3>Unit Plans</h3>
@@ -243,6 +204,10 @@ document.addEventListener('DOMContentLoaded', function(){
       <div class="cmeta"><span class="m">100 lessons</span><span class="m">20 modules</span></div>
       <div class="open">Open →</div>
     </a>
+  </div>
+
+  <div class="eyebrow">Other subjects</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
     <a class="card sci" href="grade3-science.html">
       <div class="ci">🔬</div>
       <h3>Science</h3>
@@ -259,29 +224,71 @@ document.addEventListener('DOMContentLoaded', function(){
     </a>
   </div>
 
-  <p class="foot"><b>Where this comes from.</b> Test windows: the district's ELA Grades 3–8 FIAB/IAB/SBAC schedule (updated 7/29/2026) and Math IAB Schedule 26.27 (read Nov 18, 2026). SBAC: the Grade 3 knowledge base and the Smarter Balanced item portal. Small groups: HILL for Literacy's Small Group Training for Intermediate Grades. Literacy, Math and This Week: the district's Grade 3 ELA and math pacing guides, Week at a Glance (Quarters 1–2) and module plans, from the Curriculum Warehouse (Dec 1, 2026). Lessons: the HMH Into Math Grade 3 Teacher Edition. Science: the district's Grade 3 science Scope &amp; Sequence (SY 2025–26). Social studies: the Grade 3 pacing calendar and Unit 1–2 planning organizers (2026–27). Unit plans: the 2026–27 module plans and the 2024–25 warehouse folders. Built Dec 2, 2026 by <code>tools/build-hub.py</code>.</p>
+  <div class="eyebrow">SBAC and testing</div>
+  <div class="cards" style="margin-bottom:2.2rem;">
+    <a class="card sbac" href="grade3-interim-calendar.html">
+      <div class="ci">🗓️</div>
+      <h3>IAB &amp; FIAB Calendar</h3>
+      <div class="cd">Grade 3 reading and math interim blocks on one month-by-month calendar, each on its district test window, plus a list of every window for Grades 3–6.</div>
+      <div class="cmeta"><span class="m">11 Grade 3 blocks</span><span class="m">Grades 3–6 list</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card sbac" href="grade3-sbac-guide.html">
+      <div class="ci">📘</div>
+      <h3>SBAC Guide</h3>
+      <div class="cd">The short version: what each Grade 3 test checks, when it is, and what to teach first.</div>
+      <div class="cmeta"><span class="m">start here</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card week" href="grade3-assessment.html">
+      <div class="ci">📋</div>
+      <h3>Assessments</h3>
+      <div class="cd">Every testing window — DIBELS, QPS, FIAB, IAB, SBAC, Science Quarterly — with what each one measures and which is next.</div>
+      <div class="cmeta"><span class="m">21 windows</span><span class="m">live marker</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <div class="eyebrow">Small groups</div>
+  <div class="cards">
+    <a class="card lit" href="grade3-routines.html">
+      <div class="ci">🧰</div>
+      <h3>Small-Group Toolkit</h3>
+      <div class="cd">Everything from HILL&#x27;s small-group training (Grades 3–6) in one place: which plan fits each group, the steps to teach, every routine with its card and videos, and the files.</div>
+      <div class="cmeta"><span class="m">3 plans</span><span class="m">15 routines</span><span class="m">14 files</span></div>
+      <div class="open">Open →</div>
+    </a>
+    <a class="card lit" href="open.html#f=1/8a2b78d3c5325e85de8291f824bc1c38&amp;t=HILL%20Training%20Notes" data-hq-private="1" title="Opens with the hub password">
+      <div class="ci">📝</div>
+      <h3>🔒 HILL Training Notes</h3>
+      <div class="cd">A teacher&#x27;s summary of HILL&#x27;s six Small Group Training courses for the intermediate grades, course by course.</div>
+      <div class="cmeta"><span class="m">6 courses</span></div>
+      <div class="open">Open →</div>
+    </a>
+  </div>
+
+  <p class="foot"><b>Where this comes from.</b> Test windows: the district's ELA Grades 3–8 FIAB/IAB/SBAC schedule (updated 7/29/2026) and Math IAB Schedule 26.27 (read Nov 18, 2026). SBAC: the Grade 3 knowledge base and the Smarter Balanced item portal. Small groups: HILL for Literacy's Small Group Training for Intermediate Grades. Literacy, Math and This Week: the district's Grade 3 ELA and math pacing guides, Week at a Glance (Quarters 1–2) and module plans, from the Curriculum Warehouse (Dec 1, 2026). Lessons: the HMH Into Math Grade 3 Teacher Edition. Science: the district's Grade 3 science Scope &amp; Sequence (SY 2025–26). Social studies: the Grade 3 pacing calendar and Unit 1–2 planning organizers (2026–27). Unit plans: the 2026–27 module plans and the 2024–25 warehouse folders. Built Dec 3, 2026 by <code>tools/build-hub.py</code>.</p>
 </div>
 <script>
 (function(){
-  var W=[["2026-09-08", "2026-09-11", "QPS"], ["2026-09-22", "2026-10-06", "BOY DIBELS"], ["2026-09-28", "2026-10-02", "Reading FIAB · Make & Support Inferences — Literary"], ["2026-10-19", "2026-10-23", "Reading IAB · Read Literary Text"], ["2026-10-27", "2026-11-02", "Math FIAB · Number & Operations in Base Ten"], ["2026-11-09", "2026-11-13", "Science Quarterly Assessment"], ["2026-12-07", "2026-12-11", "Reading FIAB · Make & Support Inferences — Informational"], ["2026-12-22", "2027-01-08", "Math IAB · Operations & Algebraic Thinking"], ["2027-01-11", "2027-01-15", "Reading IAB · Read Informational Text"], ["2027-01-11", "2027-01-25", "MOY DIBELS"], ["2027-01-25", "2027-01-29", "QPS"], ["2027-01-25", "2027-01-29", "Science Quarterly Assessment"], ["2027-02-04", "2027-02-10", "Math FIAB · Multiply & Divide within 100"], ["2027-03-01", "2027-03-05", "Reading FIAB · Research: Use Evidence"], ["2027-03-15", "2027-03-19", "Reading IAB · Research"], ["2027-03-18", "2027-03-24", "Math FIAB · Number & Operations — Fractions"], ["2027-04-05", "2027-04-09", "Science Quarterly Assessment"], ["2027-04-09", "2027-04-22", "Math IAB · Measurement & Data"], ["2027-04-19", "2027-04-19", "SBAC Performance Task practice"], ["2027-05-17", "2027-05-28", "EOY DIBELS"], ["2027-05-27", "2027-06-01", "QPS"]], FIRST="2026-08-24", LAST="2027-06-17";
-  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var W=[["2026-09-08", "2026-09-11", "QPS"], ["2026-09-22", "2026-10-06", "BOY DIBELS"], ["2026-09-28", "2026-10-02", "Reading FIAB · Make & Support Inferences — Literary"], ["2026-10-19", "2026-10-23", "Reading IAB · Read Literary Text"], ["2026-10-27", "2026-11-02", "Math FIAB · Number & Operations in Base Ten"], ["2026-11-09", "2026-11-13", "Science Quarterly Assessment"], ["2026-12-07", "2026-12-11", "Reading FIAB · Make & Support Inferences — Informational"], ["2026-12-22", "2027-01-08", "Math IAB · Operations & Algebraic Thinking"], ["2027-01-11", "2027-01-15", "Reading IAB · Read Informational Text"], ["2027-01-11", "2027-01-25", "MOY DIBELS"], ["2027-01-25", "2027-01-29", "QPS"], ["2027-01-25", "2027-01-29", "Science Quarterly Assessment"], ["2027-02-04", "2027-02-10", "Math FIAB · Multiply & Divide within 100"], ["2027-03-01", "2027-03-05", "Reading FIAB · Research: Use Evidence"], ["2027-03-15", "2027-03-19", "Reading IAB · Research"], ["2027-03-18", "2027-03-24", "Math FIAB · Number & Operations — Fractions"], ["2027-04-05", "2027-04-09", "Science Quarterly Assessment"], ["2027-04-09", "2027-04-22", "Math IAB · Measurement & Data"], ["2027-04-19", "2027-04-19", "SBAC Performance Task practice"], ["2027-05-17", "2027-05-28", "EOY DIBELS"], ["2027-05-27", "2027-06-01", "QPS"]], WK=[{"m": "2026-08-24", "f": "2026-08-28", "l": "Unit 1 · Narrative Nonfiction", "t": "Module 0: Place Value/Number Sense Review", "d": "Aug 24 – 28", "n": "Week 1"}, {"m": "2026-08-31", "f": "2026-09-04", "l": "Unit 1 · Narrative Nonfiction", "t": "Module 0: Place Value/Number Sense Review → Module 9: Addition/Subtraction Strategies", "d": "Aug 31 – Sep 4", "n": "Week 2"}, {"m": "2026-09-07", "f": "2026-09-11", "l": "Unit 1 · Narrative Nonfiction", "t": "Module 9: Addition/Subtraction Strategies", "d": "Sep 7 – 11", "n": "Week 3"}, {"m": "2026-09-14", "f": "2026-09-18", "l": "Unit 1 · Narrative Nonfiction and Realistic Fiction", "t": "Module 10: Add/Sub within 1,000", "d": "Sep 14 – 18", "n": "Week 4"}, {"m": "2026-09-21", "f": "2026-09-25", "l": "Unit 1 · Realistic Fiction", "t": "Module 10: Add/Sub within 1,000", "d": "Sep 21 – 25", "n": "Week 5"}, {"m": "2026-09-28", "f": "2026-10-02", "l": "Unit 1 · Realistic Fiction and Argumentative Text", "t": "Module 10: Add/Sub within 1,000 → Module 1: Understand Multiplication", "d": "Sep 28 – Oct 2", "n": "Week 6"}, {"m": "2026-10-05", "f": "2026-10-09", "l": "Unit 1 · Argumentative Text and EWP Narrative Essay Day 1 and 2", "t": "Module 1: Understand Multiplication", "d": "Oct 5 – 9", "n": "Week 7"}, {"m": "2026-10-12", "f": "2026-10-16", "l": "Unit 2 · Expository Text", "t": "Module 1: Understand Multiplication → Module 2: Relate Multiplication and Area", "d": "Oct 12 – 16", "n": "Week 8"}, {"m": "2026-10-19", "f": "2026-10-23", "l": "Unit 2 · Expository Text", "t": "Module 2: Relate Multiplication and Area", "d": "Oct 19 – 23", "n": "Week 9"}, {"m": "2026-10-26", "f": "2026-10-30", "l": "Unit 2 · Expository Text and Historical Fiction LAST WEEK OF THE QUARTER", "t": "Module 2: Relate Multiplication and Area → Module 3: Multiplication Strategies", "d": "Oct 26 – 30", "n": "Week 10"}, {"m": "2026-11-02", "f": "2026-11-06", "l": "Unit 2 · Historical Fiction FIRST WEEK of QUARTER 2", "t": "Module 3: Multiplication Strategies", "d": "Nov 2 – 6", "n": "Week 11"}, {"m": "2026-11-09", "f": "2026-11-13", "l": "Unit 2 · Historical Fiction", "t": "Module 3: Multiplication Strategies → Module 4: Multiplication Properties", "d": "Nov 9 – 13", "n": "Week 12"}, {"m": "2026-11-16", "f": "2026-11-20", "l": "Unit 2 · Poetry", "t": "Module 4: Multiplication Properties", "d": "Nov 16 – 20", "n": "Week 13"}, {"m": "2026-11-23", "f": "2026-11-27", "l": "Unit 2 · Poetry", "t": "Module 4: Multiplication Properties → Module 5: Multiples of 10", "d": "Nov 23 – 27", "n": "Week 14"}, {"m": "2026-11-30", "f": "2026-12-04", "l": "Unit 2 · EWP: Expository Essay", "t": "Module 5: Multiples of 10", "d": "Nov 30 – Dec 4", "n": "Week 15"}, {"m": "2026-12-07", "f": "2026-12-11", "l": "Unit 3 · Realistic Fiction", "t": "Module 5: Multiples of 10 → Module 6: Understand Division", "d": "Dec 7 – 11", "n": "Week 16"}, {"m": "2026-12-14", "f": "2026-12-18", "l": "Unit 3 · Realistic Fiction", "t": "Module 6: Understand Division", "d": "Dec 14 – 18", "n": "Week 17"}, {"m": "2026-12-21", "f": "2026-12-25", "l": "Unit 3 · Realistic Fiction", "t": "Module 6: Understand Division", "d": "Dec 21 – 25", "n": "Week 18"}, {"m": "2026-12-28", "f": "2027-01-01", "l": "Nothing listed for this week", "t": "Nothing listed for this week", "d": "Dec 28 – Jan 1", "n": "Week 19"}, {"m": "2027-01-04", "f": "2027-01-08", "l": "Unit 3 · Biography", "t": "Module 7: Multiplication and Division", "d": "Jan 4 – 8", "n": "Week 20"}, {"m": "2027-01-11", "f": "2027-01-15", "l": "Unit 3 · Biography", "t": "Module 7: Multiplication and Division", "d": "Jan 11 – 15", "n": "Week 21"}, {"m": "2027-01-18", "f": "2027-01-22", "l": "Unit 3 · Argumentative Text", "t": "Module 7: Multiplication and Division → Module 8: Apply Multiplication and Division", "d": "Jan 18 – 22", "n": "Week 22"}, {"m": "2027-01-25", "f": "2027-01-29", "l": "Unit 4: Adapting, Learning, and Leading by Example", "t": "Module 8: Apply Multiplication and Division", "d": "Jan 25 – 29", "n": "Week 23"}, {"m": "2027-02-01", "f": "2027-02-05", "l": "Unit 4: Adapting, Learning, and Leading by Example", "t": "Module 8: Apply Multiplication and Division → Module 12: Time Measurement", "d": "Feb 1 – 5", "n": "Week 24"}, {"m": "2027-02-08", "f": "2027-02-12", "l": "Unit 4: Adapting, Learning, and Leading by Example", "t": "Module 12: Time Measurement", "d": "Feb 8 – 12", "n": "Week 25"}, {"m": "2027-02-15", "f": "2027-02-19", "l": "Unit 4: Adapting, Learning, and Leading by Example", "t": "Module 12: Time Measurement → Module 13: Understand Fractions", "d": "Feb 15 – 19", "n": "Week 26"}, {"m": "2027-02-22", "f": "2027-02-26", "l": "Unit 4: Adapting, Learning, and Leading by Example", "t": "Module 13: Understand Fractions", "d": "Feb 22 – 26", "n": "Week 27"}, {"m": "2027-03-01", "f": "2027-03-05", "l": "Unit 4: Adapting, Learning, and Leading by Example", "t": "Module 13: Understand Fractions → Module 15: Compare Fractions", "d": "Mar 1 – 5", "n": "Week 28"}, {"m": "2027-03-08", "f": "2027-03-12", "l": "Unit 5: Responsible Choices and Resources", "t": "Module 15: Compare Fractions → Module 16: Equivalent Fractions", "d": "Mar 8 – 12", "n": "Week 29"}, {"m": "2027-03-15", "f": "2027-03-19", "l": "Unit 5: Responsible Choices and Resources", "t": "Module 16: Equivalent Fractions → Module 17: Liquid Volume and Mass", "d": "Mar 15 – 19", "n": "Week 30"}, {"m": "2027-03-22", "f": "2027-03-26", "l": "Unit 5: Responsible Choices and Resources", "t": "Module 17: Liquid Volume and Mass", "d": "Mar 22 – 26", "n": "Week 31"}, {"m": "2027-03-29", "f": "2027-04-02", "l": "Unit 5: Responsible Choices and Resources", "t": "Module 18: Represent/Interpret Data", "d": "Mar 29 – Apr 2", "n": "Week 32"}, {"m": "2027-04-05", "f": "2027-04-09", "l": "Unit 5: Responsible Choices and Resources", "t": "Module 18: Represent/Interpret Data", "d": "Apr 5 – 9", "n": "Week 33"}, {"m": "2027-04-12", "f": "2027-04-16", "l": "April Break (no school)", "t": "April Break (no school)", "d": "Apr 12 – 16", "n": "Week 34"}, {"m": "2027-04-19", "f": "2027-04-23", "l": "Unit 5: Responsible Choices and Resources", "t": "SBAC Performance Task Practice → Module 11: Understand Perimeter", "d": "Apr 19 – 23", "n": "Week 35"}, {"m": "2027-04-26", "f": "2027-04-30", "l": "Unit 6: Setting Goals and Finding Joy", "t": "Module 11: Understand Perimeter → Module 14: Shapes, Fractions, Area", "d": "Apr 26 – 30", "n": "Week 36"}, {"m": "2027-05-03", "f": "2027-05-07", "l": "Unit 6: Setting Goals and Finding Joy", "t": "Module 14: Shapes, Fractions, Area", "d": "May 3 – 7", "n": "Week 37"}, {"m": "2027-05-10", "f": "2027-05-14", "l": "Unit 6: Setting Goals and Finding Joy", "t": "Module 14: Shapes, Fractions, Area → Module 19: Two-Dimensional Shapes", "d": "May 10 – 14", "n": "Week 38"}, {"m": "2027-05-17", "f": "2027-05-21", "l": "Unit 6: Setting Goals and Finding Joy", "t": "Module 19: Two-Dimensional Shapes", "d": "May 17 – 21", "n": "Week 39"}, {"m": "2027-05-24", "f": "2027-05-28", "l": "Unit 6: Setting Goals and Finding Joy", "t": "Module 19: Two-Dimensional Shapes → Module 20: Categorize 2D Shapes", "d": "May 24 – 28", "n": "Week 40"}, {"m": "2027-05-31", "f": "2027-06-04", "l": "Unit 6: Setting Goals and Finding Joy → June: EOY or Extension Projects; Continue Small Group Foundational Skills", "t": "Module 20: Categorize 2D Shapes", "d": "May 31 – Jun 4", "n": "Week 41"}, {"m": "2027-06-07", "f": "2027-06-11", "l": "June: EOY or Extension Projects; Continue Small Group Foundational Skills", "t": "Nothing listed for this week", "d": "Jun 7 – 11", "n": "Week 42"}, {"m": "2027-06-14", "f": "2027-06-18", "l": "June: EOY or Extension Projects; Continue Small Group Foundational Skills", "t": "Nothing listed for this week", "d": "Jun 14 – 18", "n": "Week 43"}];
   function key(d){ var m=d.getMonth()+1, x=d.getDate(); return d.getFullYear()+'-'+(m<10?'0':'')+m+'-'+(x<10?'0':'')+x; }
   function txt(id,v){ var el=document.getElementById(id); if(el) el.textContent=v; }
   try{
-    var t=new Date(); t.setHours(12,0,0,0);
-    var wd=t.getDay(); if(wd===0) t.setDate(t.getDate()+1); if(wd===6) t.setDate(t.getDate()+2);
-    var mon=new Date(t); mon.setDate(t.getDate()-(t.getDay()-1)); var fri=new Date(mon); fri.setDate(mon.getDate()+4);
-    var ms=key(mon), fs=key(fri);
-    var label=MON[mon.getMonth()]+' '+mon.getDate()+' – '+(mon.getMonth()===fri.getMonth()?'':MON[fri.getMonth()]+' ')+fri.getDate();
-    txt('nowtag', (fs<FIRST||ms>LAST) ? 'Outside the school year' : (wd===0||wd===6 ? 'Next school week' : 'This week'));
-    txt('nowweek', label);
-    txt('nowdates', 'as of today');
+    var t=key(new Date()), cur=null, next=null;
+    for(var i=0;i<WK.length;i++){
+      if(t>=WK[i].m && t<=WK[i].f){ cur=WK[i]; break; }
+      if(t<WK[i].m){ next=WK[i]; break; }
+    }
+    var w=cur||next||WK[WK.length-1];
+    txt('nowtag', cur ? 'This week' : (next ? 'Next school week' : 'After this calendar'));
+    txt('nowweek', w.n); txt('nowdates', w.d); txt('nowlit', w.l); txt('nowmath', w.t);
     var box=document.getElementById('nowassess'); if(!box) return;
     box.innerHTML='<span class="lbl">Testing</span>';
     var n=0;
-    W.forEach(function(w){ if(w[0]<=fs && w[1]>=ms){ var s=document.createElement('span'); s.className='pill'; s.textContent=w[2]; box.appendChild(s); n++; } });
+    W.forEach(function(x){ if(x[0]<=w.f && x[1]>=w.m){ var s=document.createElement('span'); s.className='pill'; s.textContent=x[2]; box.appendChild(s); n++; } });
     if(!n){ var x=document.createElement('span'); x.className='none'; x.textContent='none this week'; box.appendChild(x); }
-  }catch(err){ txt('nowdates','(live week unavailable — open Assessments)'); }
+  }catch(err){ txt('nowdates','(live week unavailable — open the weekly track below)'); }
 })();
 </script>
 </body>
