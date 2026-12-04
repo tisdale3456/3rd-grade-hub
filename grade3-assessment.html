@@ -97,6 +97,23 @@
   @media (max-width:700px){ .gloss dl{grid-template-columns:1fr;} .dt{width:auto;} }
   </style>
 <style>/* Grade 3: keep the tables inside a phone screen */ td,th{overflow-wrap:anywhere;} @media (max-width:600px){table{table-layout:fixed;width:100%;}}</style>
+<style id="asm-extras">
+  button.lg{font-family:"IBM Plex Mono",monospace; cursor:pointer; line-height:inherit;}
+  button.lg:hover{background:color-mix(in srgb,var(--lc) 22%,var(--surface));}
+  button.lg[aria-pressed="true"]{background:var(--lc); color:var(--surface);}
+  .lghint{font-family:"IBM Plex Mono",monospace; font-size:11px; color:var(--ink-faint); margin:-1.4rem 0 2rem;}
+  tr.ev.off, tr.tbd.off, .qsec.off{display:none;}
+  .next .nt a, .next .nd a{color:inherit;}
+  .mats{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1.1rem 1.3rem; margin-bottom:2.2rem;}
+  .mats h2{font-family:"Fraunces",serif; font-weight:500; font-size:1.35rem; margin:0 0 .2rem; color:var(--ink);}
+  .mats .msub{font-size:.88rem; color:var(--ink-soft); margin:0 0 .8rem;}
+  .mats .mgrid{display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:.8rem 1.2rem;}
+  .mats .mg b{display:block; font-size:.92rem; color:var(--ink); margin-bottom:.3rem;}
+  .mats .mg div{font-family:"IBM Plex Mono",monospace; font-size:11.5px; line-height:1.9;}
+  .mats .mg a{white-space:nowrap;}
+  .mats .mg .pair{display:block;}
+  .mats .mg .pair a + a{color:var(--ink-faint); margin-left:.35rem;}
+</style>
 <style id="al-style">a.al{color:inherit;text-decoration:underline;text-decoration-style:dotted;text-decoration-thickness:1px;text-underline-offset:3px}a.al:hover,a.al:focus-visible{text-decoration-style:solid}</style>
 <!-- hq-theme-switch:start · Auto / Light / Dark button, remembered in this browser. Source: tools/theme-switch.html, added by tools/theme_switch.py -->
 <script>
@@ -147,11 +164,12 @@ document.addEventListener('DOMContentLoaded', function(){
   </header>
 
   <div class="legend">
-    <span class="lg s">Screener · all students</span>
-    <span class="lg i">Interim · tied to a unit</span>
-    <span class="lg m">Summative · state</span>
-    <span class="lg q">Science quarterly · district</span>
+    <button type="button" class="lg s" data-k="s" aria-pressed="false">Screener · all students</button>
+    <button type="button" class="lg i" data-k="i" aria-pressed="false">Interim · tied to a unit</button>
+    <button type="button" class="lg m" data-k="m" aria-pressed="false">Summative · state</button>
+    <button type="button" class="lg q" data-k="q" aria-pressed="false">Science quarterly · district</button>
   </div>
+  <p class="lghint" id="lghint">Tap a label to show only that kind of test.</p>
 
   <div class="next" id="nextcard">
     <div class="nh"><span class="live"></span><span id="ntag">Next up</span></div>
@@ -159,6 +177,12 @@ document.addEventListener('DOMContentLoaded', function(){
     <div class="nd" id="ndate">reading today's date…</div>
     <div class="nn" id="nnote"></div>
   </div>
+
+  <section class="mats" id="materials">
+    <h2>Testing materials</h2>
+    <p class="msub">Everything you need to give and score DIBELS, progress monitoring, fluency and QPS. Each student form has its scoring copy right after it.</p>
+    <div class="mgrid"><div class="mg"><b>DIBELS · benchmark (BOY · MOY · EOY)</b><div><span class="pair"><a href="open.html#f=1/e57ea3a57e52bfebbec9849682e917bb&amp;t=G3%20Benchmark%20StudentMaterials%20NWF-WRF-ORF" target="_blank" rel="noopener">Student materials (NWF, WRF, ORF)</a><a href="open.html#f=1/49ff08f41c06630a94a063563202f858&amp;t=G3%20Benchmark%20ScoringBooklet" target="_blank" rel="noopener">scoring booklet</a></span><span class="pair"><a href="open.html#f=3/548095d234e63c518bd6a43a0944f4f8&amp;t=G3%20Benchmark%20Maze%20StudentMaterials" target="_blank" rel="noopener">Maze student</a><a href="open.html#f=1/65f63554c956c3396c5c25f547043e73&amp;t=G3%20Benchmark%20Maze%20ScoringKey" target="_blank" rel="noopener">Maze key</a></span></div></div><div class="mg"><b>Progress monitoring · Oct 26, Nov 9, Nov 30</b><div><span class="pair"><a href="open.html#f=4/072b4d1dffb30eec61ba5349598b2530&amp;t=DIBELS%20QPS%20ProgressMonitoring%20Schedule%202026-27" target="_blank" rel="noopener">District schedule (DIBELS, QPS, progress monitoring)</a></span><span class="pair"><a href="open.html#f=1/0ba4ca547ba1e1078df28c79817369b9&amp;t=G3%20PM%20ORF%20StudentMaterials" target="_blank" rel="noopener">ORF student</a><a href="open.html#f=2/41b0c35189d058c1dc3063c6c9f366af&amp;t=G3%20PM%20ORF%20ScoringBooklet" target="_blank" rel="noopener">scoring</a></span><span class="pair"><a href="open.html#f=2/464d7c8c1acf0f96a6cff2b3a8515379&amp;t=G3%20PM%20NWF%20StudentMaterials" target="_blank" rel="noopener">NWF student</a><a href="open.html#f=3/e14755a10efc4763320363ce3dd4eb1e&amp;t=G3%20PM%20NWF%20ScoringBooklet" target="_blank" rel="noopener">scoring</a></span><span class="pair"><a href="open.html#f=1/ff91fd48470646aeb588faaa5d01787c&amp;t=G3%20PM%20WRF%20StudentMaterials" target="_blank" rel="noopener">WRF student</a><a href="open.html#f=2/7db352373d726531f9b4d02fb267ef9f&amp;t=G3%20PM%20WRF%20ScoringBooklet" target="_blank" rel="noopener">scoring</a></span><span class="pair"><a href="open.html#f=3/fdf62a461d0446d7bea62d7680b288ae&amp;t=G3%20PM%20Maze%20StudentBooklet" target="_blank" rel="noopener">Maze student</a><a href="open.html#f=1/b92f8891c95bafb7fe7b1b0ac1f2277d&amp;t=G3%20PM%20Maze%20KeyBooklet" target="_blank" rel="noopener">key</a></span></div></div><div class="mg"><b>Fluency · DIBELS ORF</b><div><span class="pair"><a href="open.html#f=1/e57ea3a57e52bfebbec9849682e917bb&amp;t=G3%20Benchmark%20StudentMaterials%20NWF-WRF-ORF" target="_blank" rel="noopener">Benchmark passages</a><a href="open.html#f=1/49ff08f41c06630a94a063563202f858&amp;t=G3%20Benchmark%20ScoringBooklet" target="_blank" rel="noopener">scoring booklet</a></span><span class="pair"><a href="open.html#f=1/0ba4ca547ba1e1078df28c79817369b9&amp;t=G3%20PM%20ORF%20StudentMaterials" target="_blank" rel="noopener">Progress monitoring passages</a><a href="open.html#f=2/41b0c35189d058c1dc3063c6c9f366af&amp;t=G3%20PM%20ORF%20ScoringBooklet" target="_blank" rel="noopener">scoring</a></span></div></div><div class="mg"><b>QPS · Sep, Jan, May–Jun</b><div><span class="pair"><a href="open.html#f=2/5e26c1669a1771d71bb7df4f05017dc5&amp;t=QPS%20Grades2-6%20AdminScoringGuide" target="_blank" rel="noopener">Admin &amp; scoring guide + student probe</a></span></div></div><div class="mg"><b>How to give and score DIBELS</b><div><span class="pair"><a href="open.html#f=3/627972fb8301e763ef99da2cb74977aa&amp;t=DIBELS8%20AdminScoringGuide%20National" target="_blank" rel="noopener">Administration &amp; scoring guide</a></span><span class="pair"><a href="open.html#f=1/5e90d84e3251d5f6b9466fea68e0f2a3&amp;t=DIBELS8%20AdminScoringGuide%20National%20p141-147" target="_blank" rel="noopener">Grade 3 composite score worksheet · p.141</a></span></div></div></div>
+  </section>
 
   <div class="qsec">
     <div class="qhead q1"><span class="qn"><a class="al" href="grade3-literacy.html#q1">Quarter 1</a></span><span class="qd">through Nov 7 · literary focus</span></div>
@@ -268,7 +292,7 @@ document.addEventListener('DOMContentLoaded', function(){
     </dl>
   </div>
 
-  <p class="foot"><b>Sources.</b> Reading windows: the Grade 3 rows of the district's <a href="open.html#f=3/ad96ce929d243fd71e9f8820db543fb2&amp;t=ELA%20FIAB%20IAB%20SBAC%20Schedule" target="_blank" rel="noopener"><i>ELA Grades 3–8 FIAB/IAB/SBAC Assessment Schedule</i></a> (updated 7/29/2026): Q1 Sep 28–Oct 2 / Oct 19–23, Q2 Dec 7–11 / Jan 11–15, Q3 Mar 1–5 / Mar 15–19, and only "SBAC May" in Q4. Math windows: the district's <i>Math IAB Schedule 26.27</i> (Curriculum Warehouse → Math → CURRICULUM 26-27; read Nov 18, 2026), as kept on the IAB &amp; FIAB Calendar; each opens the day its module ends. The April 19 SBAC practice date is in the Grades 3–6 math pacing guides. Science Quarterly Assessment windows: the Director of Science's district calendar invitations (sent Sep 8, 2026), for Grades 3–12. DIBELS measures: the <a href="open.html#f=2/c5755c34a9d52164524e256da5790395&amp;t=DIBELS8%20AdminScoringGuide%20National%20p129-140" target="_blank" rel="noopener">DIBELS 8th Edition Administration and Scoring Guide</a> (Univ. of Oregon, 2023), Table F.1 · p.129; timing p.40. DIBELS and QPS dates: the Grade 3 row of the district&rsquo;s <i>2026–27 Literacy Curriculum Timeline</i> (Curriculum Warehouse → ELA, changed Nov 5, 2026), the same dates as the Grade 4–6 rows. The Grade 3 Q1 Week at a Glance ends BOY DIBELS on Oct 7, one day later. The district&rsquo;s DIBELS/PM/QPS schedule lists Sep 8–11, Oct 19–23 and Oct 26 for Quarter 1 without saying which date is which test. Grade 3 DIBELS materials: dibels.uoregon.edu (University of Oregon), downloaded Dec 1, 2026 under its Educational Use Agreement: internal educational use only; not for sale or modification. Built Dec 3, 2026 by <code>tools/build-assessment.py</code>.</p>
+  <p class="foot"><b>Sources.</b> Reading windows: the Grade 3 rows of the district's <a href="open.html#f=3/ad96ce929d243fd71e9f8820db543fb2&amp;t=ELA%20FIAB%20IAB%20SBAC%20Schedule" target="_blank" rel="noopener"><i>ELA Grades 3–8 FIAB/IAB/SBAC Assessment Schedule</i></a> (updated 7/29/2026): Q1 Sep 28–Oct 2 / Oct 19–23, Q2 Dec 7–11 / Jan 11–15, Q3 Mar 1–5 / Mar 15–19, and only "SBAC May" in Q4. Math windows: the district's <i>Math IAB Schedule 26.27</i> (Curriculum Warehouse → Math → CURRICULUM 26-27; read Nov 18, 2026), as kept on the IAB &amp; FIAB Calendar; each opens the day its module ends. The April 19 SBAC practice date is in the Grades 3–6 math pacing guides. Science Quarterly Assessment windows: the Director of Science's district calendar invitations (sent Sep 8, 2026), for Grades 3–12. DIBELS measures: the <a href="open.html#f=2/c5755c34a9d52164524e256da5790395&amp;t=DIBELS8%20AdminScoringGuide%20National%20p129-140" target="_blank" rel="noopener">DIBELS 8th Edition Administration and Scoring Guide</a> (Univ. of Oregon, 2023), Table F.1 · p.129; timing p.40. DIBELS and QPS dates: the Grade 3 row of the district&rsquo;s <i>2026–27 Literacy Curriculum Timeline</i> (Curriculum Warehouse → ELA, changed Nov 5, 2026), the same dates as the Grade 4–6 rows. The Grade 3 Q1 Week at a Glance ends BOY DIBELS on Oct 7, one day later. The district&rsquo;s DIBELS/PM/QPS schedule lists Sep 8–11, Oct 19–23 and Oct 26 for Quarter 1 without saying which date is which test. Grade 3 DIBELS materials: dibels.uoregon.edu (University of Oregon), downloaded Dec 1, 2026 under its Educational Use Agreement: internal educational use only; not for sale or modification. Built Dec 4, 2026 by <code>tools/build-assessment.py</code>.</p>
 </div>
 <script>
 (function(){
@@ -284,13 +308,14 @@ document.addEventListener('DOMContentLoaded', function(){
     });
     var t=cur||next;
     function txt(id,v){var el=document.getElementById(id); if(el) el.textContent=v;}
+    function lnk(id,v,h){var el=document.getElementById(id); if(!el) return; el.textContent=''; if(!h){el.textContent=v; return;} var a=document.createElement('a'); a.className='al'; a.setAttribute('hr'+'ef', h); a.textContent=v; el.appendChild(a);}
     if(t){
       t.classList.add('nowrow');
       var name=t.querySelector('.nm').childNodes[0].textContent.trim();
       var sub=t.querySelector('.nm small');
       txt('ntag', cur?'Open now':'Next up');
-      txt('ntitle', name);
-      txt('ndate', t.querySelector('.dt').textContent + (cur?'  ·  window is open':''));
+      lnk('ntitle', name, t.id ? '#'+t.id : null);
+      var wk=t.querySelector('.dt a'); lnk('ndate', t.querySelector('.dt').textContent + (cur?'  ·  window is open':''), wk ? wk.getAttribute('href') : null);
       txt('nnote', sub?sub.textContent:'');
     } else {
       txt('ntag','All windows passed'); txt('ntitle','Year complete'); txt('ndate','');
@@ -298,6 +323,26 @@ document.addEventListener('DOMContentLoaded', function(){
   }catch(e){
     var d=document.getElementById('ndate'); if(d) d.textContent='(live marker unavailable — full calendar below)';
   }
+})();
+</script>
+<script id="asm-extras-js">
+(function(){
+  var btns=[].slice.call(document.querySelectorAll('button.lg')), hint=document.getElementById('lghint');
+  if(!btns.length) return;
+  var names={"s": "screener", "i": "interim", "m": "state summative", "q": "science quarterly"};
+  function show(k){
+    btns.forEach(function(b){ b.setAttribute('aria-pressed', b.dataset.k===k ? 'true' : 'false'); });
+    [].slice.call(document.querySelectorAll('tr.ev, tr.tbd')).forEach(function(r){
+      var tag=r.querySelector('.tag');
+      r.classList.toggle('off', !!k && !(tag && tag.classList.contains(k)));
+    });
+    [].slice.call(document.querySelectorAll('.qsec')).forEach(function(s){
+      var rows=s.querySelectorAll('tr.ev, tr.tbd'), on=s.querySelectorAll('tr.ev:not(.off), tr.tbd:not(.off)');
+      s.classList.toggle('off', !!k && rows.length>0 && on.length===0);
+    });
+    if(hint) hint.textContent = k ? 'Showing only ' + names[k] + ' tests. Tap the label again to show every test.' : 'Tap a label to show only that kind of test.';
+  }
+  btns.forEach(function(b){ b.addEventListener('click', function(){ show(b.getAttribute('aria-pressed')==='true' ? null : b.dataset.k); }); });
 })();
 </script>
 <details class="hq-whole-books" style="max-width:860px;margin:1.5rem auto 4.5rem;padding:0 1rem;font:13px/1.7 system-ui,sans-serif;color:var(--ink-soft,#565A64)"><summary style="cursor:pointer">Whole books (PDF)</summary><p style="margin:.4rem 0">The links above open only the pages they name. These open the whole book: <a href="open.html#f=3/627972fb8301e763ef99da2cb74977aa&amp;t=DIBELS8%20AdminScoringGuide%20National" target="_blank" rel="noopener" style="color:inherit">DIBELS8 AdminScoringGuide National</a></p></details>
