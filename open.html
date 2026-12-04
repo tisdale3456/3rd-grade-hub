@@ -39,7 +39,7 @@
 <iframe id="pdf" title="PDF"></iframe>
 <script>
 (function(){
-  var SALT='d751e8f907cf7f19315b0b744e3b8961', CHECK='f761b331264f339751a61d5cec614d6f', SITES=["https://tisdale3456.github.io/3rd-grade-files-1/", "https://tisdale3456.github.io/3rd-grade-files-2/", "https://tisdale3456.github.io/3rd-grade-files-3/"];
+  var SALT='d751e8f907cf7f19315b0b744e3b8961', CHECK='f761b331264f339751a61d5cec614d6f', SITES=["https://tisdale3456.github.io/3rd-grade-files-1/", "https://tisdale3456.github.io/3rd-grade-files-2/", "https://tisdale3456.github.io/3rd-grade-files-3/", "https://tisdale3456.github.io/3rd-grade-files-4/"];
   var $=function(i){ return document.getElementById(i); }, q=new URLSearchParams(location.hash.slice(1)), f=(q.get('f')||'').match(/^(\d+)\/([0-9a-f]{32})(?:\.(\d+))?$/), NAME='key-'+SALT.slice(0,12);
   if(q.get('t')){ document.title=q.get('t'); $('name').textContent=q.get('t'); }
   function hex(s){ var a=new Uint8Array(s.length/2); for(var i=0;i<a.length;i++) a[i]=parseInt(s.substr(i*2,2),16); return a; }
